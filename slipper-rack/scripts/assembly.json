@@ -12,11 +12,11 @@
    "params": {
     "p0": [
      0,
-     0
+     113.0
     ],
     "p1": [
      0,
-     -147.0
+     23.0
     ],
     "width": 80.0
    }
@@ -30,8 +30,26 @@
    "params": {
     "distance": 5.0,
     "operation": "new",
-    "body_name": "A_Top",
+    "body_name": "A_Hanger",
     "name": "A_Plate"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 16.0,
+    "width": 5.0,
+    "height": 84.0,
+    "corner": [
+     -8.0,
+     0,
+     -63.0
+    ],
+    "operation": "join",
+    "targets": [
+     "A_Hanger"
+    ],
+    "name": "A_Strap"
    }
   },
   {
@@ -47,39 +65,39 @@
     "points": [
      [
       0,
-      105.0
+      -21.0
      ],
      [
       5.0,
-      105.0
+      -21.0
      ],
      [
       24.0,
-      124.0
+      -2.0
      ],
      [
       24.0,
-      142.0
+      16.0
      ],
      [
       36.0,
-      142.0
+      16.0
      ],
      [
       36.0,
-      134.0
+      8.0
      ],
      [
       41.0,
-      134.0
+      8.0
      ],
      [
       41.0,
-      147.0
+      21.0
      ],
      [
       0,
-      147.0
+      21.0
      ]
     ],
     "closed": true
@@ -92,11 +110,11 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 36.0,
+    "distance": 16.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
-     "A_Top"
+     "A_Hanger"
     ],
     "name": "A_Hanger"
    }
@@ -108,7 +126,7 @@
      [
       0,
       41.0,
-      147.0
+      21.0
      ]
     ],
     "radius": 4,
@@ -122,7 +140,7 @@
      [
       0,
       41.0,
-      134.0
+      8.0
      ]
     ],
     "radius": 2,
@@ -137,12 +155,12 @@
     "base": [
      -18.0,
      5.0,
-     16.0
+     -97.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "A_Top"
+     "A_Hanger"
     ],
     "name": "A_PinNeck0"
    }
@@ -155,12 +173,12 @@
     "base": [
      -18.0,
      10.6,
-     16.0
+     -97.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "A_Top"
+     "A_Hanger"
     ],
     "name": "A_PinHead0"
    }
@@ -173,12 +191,12 @@
     "base": [
      18.0,
      5.0,
-     16.0
+     -97.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "A_Top"
+     "A_Hanger"
     ],
     "name": "A_PinNeck1"
    }
@@ -191,12 +209,12 @@
     "base": [
      18.0,
      10.6,
-     16.0
+     -97.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "A_Top"
+     "A_Hanger"
     ],
     "name": "A_PinHead1"
    }
@@ -208,12 +226,12 @@
      [
       -12.0,
       13.6,
-      16.0
+      -97.0
      ],
      [
       24.0,
       13.6,
-      16.0
+      -97.0
      ]
     ],
     "radius": 1,
@@ -224,553 +242,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "25.0",
-    "name": "A_HookSketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      36.0,
-      -111.0
-     ],
-     [
-      36.0,
-      -31.0
-     ],
-     [
-      -36.0,
-      -31.0
-     ],
-     [
-      -36.0,
-      -111.0
-     ],
-     [
-      -28.0,
-      -111.0
-     ],
-     [
-      -28.0,
-      -39.0
-     ],
-     [
-      28.0,
-      -39.0
-     ],
-     [
-      28.0,
-      -111.0
-     ]
-    ],
-    "closed": true
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l1",
-    "b": "l2",
-    "radius": 16.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l2",
-    "b": "l3",
-    "radius": 16.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l5",
-    "b": "l6",
-    "radius": 8.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l6",
-    "b": "l7",
-    "radius": 8.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l3",
-    "b": "l4",
-    "radius": 3.95
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l4",
-    "b": "l5",
-    "radius": 3.95
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l7",
-    "b": "l8",
-    "radius": 3.95
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l8",
-    "b": "l1",
-    "radius": 3.95
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 6.0,
-    "operation": "new",
-    "body_name": "A_HookBody",
-    "name": "A_Hook"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      32.0,
-      31.0,
-      111.0
-     ]
-    ],
-    "radius": 2,
-    "name": "A_HookRound"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": 42.0,
-    "height": 6.0,
-    "base": [
-     0,
-     25.0,
-     58.0
-    ],
-    "axis": "Y",
-    "operation": "new",
-    "body_name": "A_DiscBody",
-    "name": "A_Disc"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      0,
-      31.0,
-      79.0
-     ]
-    ],
-    "radius": 1.5,
-    "name": "A_DiscRound"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": 16.0,
-    "height": 21.0,
-    "base": [
-     0,
-     4.99,
-     58.0
-    ],
-    "axis": "Y",
-    "operation": "join",
-    "targets": [
-     "A_Top"
-    ],
-    "name": "A_Stem"
-   }
-  },
-  {
-   "command": "solid.combine",
-   "params": {
-    "target": "A_Top",
-    "tools": [
-     "A_HookBody",
-     "A_DiscBody"
-    ],
-    "operation": "join",
-    "name": "A_JoinHook"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XZ",
-    "name": "B_PlateSketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      -40.0,
-      60.0
-     ],
-     [
-      40.0,
-      60.0
-     ],
-     [
-      40.0,
-      12.0
-     ],
-     [
-      -40.0,
-      12.0
-     ]
-    ],
-    "closed": true
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l1",
-    "b": "l2",
-    "radius": 10.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l2",
-    "b": "l3",
-    "radius": 10.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l3",
-    "b": "l4",
-    "radius": 10.0
-   }
-  },
-  {
-   "command": "sketch.fillet",
-   "params": {
-    "a": "l4",
-    "b": "l1",
-    "radius": 10.0
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 5.0,
-    "operation": "new",
-    "body_name": "B_Link",
-    "name": "B_Plate"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "YZ",
-    "name": "B_TabSketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      0,
-      -23.3
-     ],
-     [
-      5.0,
-      -23.3
-     ],
-     [
-      10.3,
-      -18.0
-     ],
-     [
-      10.3,
-      25.799999999999997
-     ],
-     [
-      5.3,
-      25.799999999999997
-     ],
-     [
-      5.3,
-      -11.0
-     ],
-     [
-      5.0,
-      -11.0
-     ],
-     [
-      5.0,
-      -17.99
-     ],
-     [
-      0,
-      -17.99
-     ]
-    ],
-    "closed": true
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "distance": 60.0,
-    "direction": "symmetric",
-    "operation": "join",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_Tab"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XZ",
-    "name": "B_KeyholeSketch"
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     -18.0,
-     -6.0
-    ],
-    "diameter": 13.0
-   }
-  },
-  {
-   "command": "sketch.circle.center",
-   "params": {
-    "center": [
-     18.0,
-     -6.0
-    ],
-    "diameter": 13.0
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "through_all": true,
-    "direction": "symmetric",
-    "operation": "cut",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_Keyhole"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XZ",
-    "name": "B_KeySlotSketch"
-   }
-  },
-  {
-   "command": "sketch.slot.center_to_center",
-   "params": {
-    "p0": [
-     -18.0,
-     -6.0
-    ],
-    "p1": [
-     -18.0,
-     -16.0
-    ],
-    "width": 7.6
-   }
-  },
-  {
-   "command": "sketch.slot.center_to_center",
-   "params": {
-    "p0": [
-     18.0,
-     -6.0
-    ],
-    "p1": [
-     18.0,
-     -16.0
-    ],
-    "width": 7.6
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.extrude",
-   "params": {
-    "through_all": true,
-    "direction": "symmetric",
-    "operation": "cut",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_KeySlot"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      -30.0,
-      7.800000000000001,
-      25.799999999999997
-     ],
-     [
-      30.0,
-      7.800000000000001,
-      25.799999999999997
-     ]
-    ],
-    "radius": 12,
-    "name": "B_TabRound"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": 7.0,
-    "height": 5.6,
-    "base": [
-     -18.0,
-     5.0,
-     -44.0
-    ],
-    "axis": "Y",
-    "operation": "join",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_PinNeck0"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": 12.0,
-    "height": 3.0,
-    "base": [
-     -18.0,
-     10.6,
-     -44.0
-    ],
-    "axis": "Y",
-    "operation": "join",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_PinHead0"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": 7.0,
-    "height": 5.6,
-    "base": [
-     18.0,
-     5.0,
-     -44.0
-    ],
-    "axis": "Y",
-    "operation": "join",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_PinNeck1"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": 12.0,
-    "height": 3.0,
-    "base": [
-     18.0,
-     10.6,
-     -44.0
-    ],
-    "axis": "Y",
-    "operation": "join",
-    "targets": [
-     "B_Link"
-    ],
-    "name": "B_PinHead1"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      -12.0,
-      13.6,
-      -44.0
-     ],
-     [
-      24.0,
-      13.6,
-      -44.0
-     ]
-    ],
-    "radius": 1,
-    "name": "B_PinRound"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": "XZ",
-    "name": "C_PlateSketch"
+    "name": "R0_PlateSketch"
    }
   },
   {
@@ -778,11 +250,11 @@
    "params": {
     "p0": [
      0,
-     188.0
+     241.0
     ],
     "p1": [
      0,
-     72.0
+     125.0
     ],
     "width": 80.0
    }
@@ -796,15 +268,15 @@
    "params": {
     "distance": 5.0,
     "operation": "new",
-    "body_name": "C_Rack",
-    "name": "C_Plate"
+    "body_name": "R0_Rack",
+    "name": "R0_Plate"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
-    "name": "C_TabSketch"
+    "name": "R0_TabSketch"
    }
   },
   {
@@ -813,39 +285,39 @@
     "points": [
      [
       0,
-      -93.3
+      -146.3
      ],
      [
       5.0,
-      -93.3
+      -146.3
      ],
      [
       10.3,
-      -88.0
+      -141.0
      ],
      [
       10.3,
-      -34.2
+      -87.2
      ],
      [
       5.3,
-      -34.2
+      -87.2
      ],
      [
       5.3,
-      -71.0
+      -124.0
      ],
      [
       5.0,
-      -71.0
+      -124.0
      ],
      [
       5.0,
-      -87.99
+      -140.99
      ],
      [
       0,
-      -87.99
+      -140.99
      ]
     ],
     "closed": true
@@ -862,16 +334,16 @@
     "direction": "symmetric",
     "operation": "join",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_Tab"
+    "name": "R0_Tab"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "C_KeyholeSketch"
+    "name": "R0_KeyholeSketch"
    }
   },
   {
@@ -879,7 +351,7 @@
    "params": {
     "center": [
      -18.0,
-     54.0
+     107.0
     ],
     "diameter": 13.0
    }
@@ -889,7 +361,7 @@
    "params": {
     "center": [
      18.0,
-     54.0
+     107.0
     ],
     "diameter": 13.0
    }
@@ -905,16 +377,16 @@
     "direction": "symmetric",
     "operation": "cut",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_Keyhole"
+    "name": "R0_Keyhole"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "C_KeySlotSketch"
+    "name": "R0_KeySlotSketch"
    }
   },
   {
@@ -922,11 +394,11 @@
    "params": {
     "p0": [
      -18.0,
-     54.0
+     107.0
     ],
     "p1": [
      -18.0,
-     44.0
+     97.0
     ],
     "width": 7.6
    }
@@ -936,11 +408,11 @@
    "params": {
     "p0": [
      18.0,
-     54.0
+     107.0
     ],
     "p1": [
      18.0,
-     44.0
+     97.0
     ],
     "width": 7.6
    }
@@ -956,9 +428,9 @@
     "direction": "symmetric",
     "operation": "cut",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_KeySlot"
+    "name": "R0_KeySlot"
    }
   },
   {
@@ -968,16 +440,16 @@
      [
       -30.0,
       7.800000000000001,
-      -34.2
+      -87.2
      ],
      [
       30.0,
       7.800000000000001,
-      -34.2
+      -87.2
      ]
     ],
     "radius": 12,
-    "name": "C_TabRound"
+    "name": "R0_TabRound"
    }
   },
   {
@@ -988,14 +460,14 @@
     "base": [
      -18.0,
      5.0,
-     -172.0
+     -225.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_PinNeck0"
+    "name": "R0_PinNeck0"
    }
   },
   {
@@ -1006,14 +478,14 @@
     "base": [
      -18.0,
      10.6,
-     -172.0
+     -225.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_PinHead0"
+    "name": "R0_PinHead0"
    }
   },
   {
@@ -1024,14 +496,14 @@
     "base": [
      18.0,
      5.0,
-     -172.0
+     -225.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_PinNeck1"
+    "name": "R0_PinNeck1"
    }
   },
   {
@@ -1042,14 +514,14 @@
     "base": [
      18.0,
      10.6,
-     -172.0
+     -225.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_PinHead1"
+    "name": "R0_PinHead1"
    }
   },
   {
@@ -1059,24 +531,24 @@
      [
       -12.0,
       13.6,
-      -172.0
+      -225.0
      ],
      [
       24.0,
       13.6,
-      -172.0
+      -225.0
      ]
     ],
     "radius": 1,
-    "name": "C_PinRound"
+    "name": "R0_PinRound"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "25.0",
-    "name": "C_HookSketch"
+    "offset": "30.0",
+    "name": "R0_HookSketch"
    }
   },
   {
@@ -1085,35 +557,35 @@
     "points": [
      [
       36.0,
-      77.0
+      130.0
      ],
      [
       36.0,
-      157.0
+      210.0
      ],
      [
       -36.0,
-      157.0
+      210.0
      ],
      [
       -36.0,
-      77.0
+      130.0
      ],
      [
       -28.0,
-      77.0
+      130.0
      ],
      [
       -28.0,
-      149.0
+      202.0
      ],
      [
       28.0,
-      149.0
+      202.0
      ],
      [
       28.0,
-      77.0
+      130.0
      ]
     ],
     "closed": true
@@ -1192,8 +664,8 @@
    "params": {
     "distance": 6.0,
     "operation": "new",
-    "body_name": "C_HookBody",
-    "name": "C_Hook"
+    "body_name": "R0_HookBody",
+    "name": "R0_Hook"
    }
   },
   {
@@ -1202,12 +674,12 @@
     "edges": [
      [
       32.0,
-      31.0,
-      -77.0
+      36.0,
+      -130.0
      ]
     ],
     "radius": 2,
-    "name": "C_HookRound"
+    "name": "R0_HookRound"
    }
   },
   {
@@ -1217,13 +689,13 @@
     "height": 6.0,
     "base": [
      0,
-     25.0,
-     -130.0
+     30.0,
+     -185.0
     ],
     "axis": "Y",
     "operation": "new",
-    "body_name": "C_DiscBody",
-    "name": "C_Disc"
+    "body_name": "R0_DiscBody",
+    "name": "R0_Disc"
    }
   },
   {
@@ -1232,42 +704,893 @@
     "edges": [
      [
       0,
-      31.0,
-      -109.0
+      36.0,
+      -164.0
      ]
     ],
     "radius": 1.5,
-    "name": "C_DiscRound"
+    "name": "R0_DiscRound"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
     "diameter": 16.0,
-    "height": 21.0,
+    "height": 26.0,
     "base": [
      0,
      4.99,
-     -130.0
+     -185.0
     ],
     "axis": "Y",
     "operation": "join",
     "targets": [
-     "C_Rack"
+     "R0_Rack"
     ],
-    "name": "C_Stem"
+    "name": "R0_Stem"
    }
   },
   {
    "command": "solid.combine",
    "params": {
-    "target": "C_Rack",
+    "target": "R0_Rack",
     "tools": [
-     "C_HookBody",
-     "C_DiscBody"
+     "R0_HookBody",
+     "R0_DiscBody"
     ],
     "operation": "join",
-    "name": "C_JoinHook"
+    "name": "R0_JoinHook"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "L0_PlateSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -40.0,
+      323.0
+     ],
+     [
+      40.0,
+      323.0
+     ],
+     [
+      40.0,
+      253.0
+     ],
+     [
+      -40.0,
+      253.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 10.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l2",
+    "b": "l3",
+    "radius": 10.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l3",
+    "b": "l4",
+    "radius": 10.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l4",
+    "b": "l1",
+    "radius": 10.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.0,
+    "operation": "new",
+    "body_name": "L0_Link",
+    "name": "L0_Plate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "L0_TabSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      -264.3
+     ],
+     [
+      5.0,
+      -264.3
+     ],
+     [
+      10.3,
+      -259.0
+     ],
+     [
+      10.3,
+      -215.2
+     ],
+     [
+      5.3,
+      -215.2
+     ],
+     [
+      5.3,
+      -252.0
+     ],
+     [
+      5.0,
+      -252.0
+     ],
+     [
+      5.0,
+      -258.99
+     ],
+     [
+      0,
+      -258.99
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 60.0,
+    "direction": "symmetric",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_Tab"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "L0_KeyholeSketch"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -18.0,
+     235.0
+    ],
+    "diameter": 13.0
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     18.0,
+     235.0
+    ],
+    "diameter": 13.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_Keyhole"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "L0_KeySlotSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -18.0,
+     235.0
+    ],
+    "p1": [
+     -18.0,
+     225.0
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     18.0,
+     235.0
+    ],
+    "p1": [
+     18.0,
+     225.0
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_KeySlot"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -30.0,
+      7.800000000000001,
+      -215.2
+     ],
+     [
+      30.0,
+      7.800000000000001,
+      -215.2
+     ]
+    ],
+    "radius": 12,
+    "name": "L0_TabRound"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7.0,
+    "height": 5.6,
+    "base": [
+     -18.0,
+     5.0,
+     -307.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_PinNeck0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.0,
+    "height": 3.0,
+    "base": [
+     -18.0,
+     10.6,
+     -307.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_PinHead0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7.0,
+    "height": 5.6,
+    "base": [
+     18.0,
+     5.0,
+     -307.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_PinNeck1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.0,
+    "height": 3.0,
+    "base": [
+     18.0,
+     10.6,
+     -307.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_PinHead1"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -12.0,
+      13.6,
+      -307.0
+     ],
+     [
+      24.0,
+      13.6,
+      -307.0
+     ]
+    ],
+    "radius": 1,
+    "name": "L0_PinRound"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "R1_PlateSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.overall",
+   "params": {
+    "p0": [
+     0,
+     451.0
+    ],
+    "p1": [
+     0,
+     335.0
+    ],
+    "width": 80.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 5.0,
+    "operation": "new",
+    "body_name": "R1_Rack",
+    "name": "R1_Plate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "R1_TabSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      -356.3
+     ],
+     [
+      5.0,
+      -356.3
+     ],
+     [
+      10.3,
+      -351.0
+     ],
+     [
+      10.3,
+      -297.2
+     ],
+     [
+      5.3,
+      -297.2
+     ],
+     [
+      5.3,
+      -334.0
+     ],
+     [
+      5.0,
+      -334.0
+     ],
+     [
+      5.0,
+      -350.99
+     ],
+     [
+      0,
+      -350.99
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 60.0,
+    "direction": "symmetric",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_Tab"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "R1_KeyholeSketch"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -18.0,
+     317.0
+    ],
+    "diameter": 13.0
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     18.0,
+     317.0
+    ],
+    "diameter": 13.0
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_Keyhole"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "R1_KeySlotSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -18.0,
+     317.0
+    ],
+    "p1": [
+     -18.0,
+     307.0
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     18.0,
+     317.0
+    ],
+    "p1": [
+     18.0,
+     307.0
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_KeySlot"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -30.0,
+      7.800000000000001,
+      -297.2
+     ],
+     [
+      30.0,
+      7.800000000000001,
+      -297.2
+     ]
+    ],
+    "radius": 12,
+    "name": "R1_TabRound"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7.0,
+    "height": 5.6,
+    "base": [
+     -18.0,
+     5.0,
+     -435.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_PinNeck0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.0,
+    "height": 3.0,
+    "base": [
+     -18.0,
+     10.6,
+     -435.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_PinHead0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 7.0,
+    "height": 5.6,
+    "base": [
+     18.0,
+     5.0,
+     -435.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_PinNeck1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12.0,
+    "height": 3.0,
+    "base": [
+     18.0,
+     10.6,
+     -435.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_PinHead1"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -12.0,
+      13.6,
+      -435.0
+     ],
+     [
+      24.0,
+      13.6,
+      -435.0
+     ]
+    ],
+    "radius": 1,
+    "name": "R1_PinRound"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "30.0",
+    "name": "R1_HookSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      36.0,
+      340.0
+     ],
+     [
+      36.0,
+      420.0
+     ],
+     [
+      -36.0,
+      420.0
+     ],
+     [
+      -36.0,
+      340.0
+     ],
+     [
+      -28.0,
+      340.0
+     ],
+     [
+      -28.0,
+      412.0
+     ],
+     [
+      28.0,
+      412.0
+     ],
+     [
+      28.0,
+      340.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 16.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l2",
+    "b": "l3",
+    "radius": 16.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l5",
+    "b": "l6",
+    "radius": 8.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l6",
+    "b": "l7",
+    "radius": 8.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l3",
+    "b": "l4",
+    "radius": 3.95
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l4",
+    "b": "l5",
+    "radius": 3.95
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l7",
+    "b": "l8",
+    "radius": 3.95
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l8",
+    "b": "l1",
+    "radius": 3.95
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 6.0,
+    "operation": "new",
+    "body_name": "R1_HookBody",
+    "name": "R1_Hook"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      32.0,
+      36.0,
+      -340.0
+     ]
+    ],
+    "radius": 2,
+    "name": "R1_HookRound"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 42.0,
+    "height": 6.0,
+    "base": [
+     0,
+     30.0,
+     -395.0
+    ],
+    "axis": "Y",
+    "operation": "new",
+    "body_name": "R1_DiscBody",
+    "name": "R1_Disc"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0,
+      36.0,
+      -374.0
+     ]
+    ],
+    "radius": 1.5,
+    "name": "R1_DiscRound"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16.0,
+    "height": 26.0,
+    "base": [
+     0,
+     4.99,
+     -395.0
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_Stem"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "R1_Rack",
+    "tools": [
+     "R1_HookBody",
+     "R1_DiscBody"
+    ],
+    "operation": "join",
+    "name": "R1_JoinHook"
    }
   },
   {
@@ -1279,7 +1602,7 @@
     "corner": [
      -85,
      25.0,
-     126.0
+     0
     ],
     "operation": "new",
     "body_name": "H_Bar"
@@ -1294,7 +1617,7 @@
     "corner": [
      -97,
      0,
-     126.0
+     0
     ],
     "operation": "new",
     "body_name": "H_LegL"
@@ -1309,7 +1632,7 @@
     "corner": [
      85,
      0,
-     126.0
+     0
     ],
     "operation": "new",
     "body_name": "H_LegR"

@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 gen.py scripts
-for part in top link rack; do
+for part in hanger rack link; do
   solidcraft-cli run "scripts/$part.json" --save "designs/$part.sc" --out "print/$part.3mf" --out "print/$part.step" --quiet
 done
 solidcraft-cli run scripts/assembly.json --save designs/assembly.sc --quiet

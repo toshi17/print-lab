@@ -5,7 +5,7 @@
 
 | モデル | 説明 | プレビュー |
 |---|---|---|
-| [slipper-rack](slipper-rack/) | 洗面台の扉の取っ手に掛けるスリッパラック。縦に連結できる | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly.sc) |
+| [slipper-rack](slipper-rack/) | 洗面台の扉の取っ手に掛けるスリッパラック。ラックをつないで縦に増やせる | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly.sc) |
 
 ## フォルダの中身
 
@@ -14,6 +14,7 @@
 ├── README.md     使い方、寸法、印刷設定
 ├── gen.py        形を生成するスクリプト (寸法を変えて作り直せる)
 ├── build.sh      gen.py から designs/ と print/ を作り直す
+├── check.py      組んだ状態や使う途中の当たりを確かめる (あれば)
 ├── scripts/      SolidCraft のコマンドスクリプト (gen.py が書く)
 ├── designs/      SolidCraft の設計ファイル (.sc)
 ├── print/        印刷用 (.3mf はスライサーへ、.step は他の CAD へ)
