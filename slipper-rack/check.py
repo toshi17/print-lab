@@ -6,7 +6,7 @@
 使い方: python3 check.py   (solidcraft-cli が要る)"""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, piece, script, handle_proxy, layout, pin_front, sole_gap
+from gen import P, piece, script, handle_proxy, layout, sole_back, sole_gap
 
 SOLE_T = P["sole_t"]               # 底の厚さ (冬用)
 LENGTH = P["slipper_len"]          # スリッパの長さ (26cm 用)
@@ -16,7 +16,7 @@ LIFTS = (0.0, BOX/3, 2*BOX/3, BOX + 5)   # 最後 = 甲の入り口が爪の先�
 
 def slipper(prong_z, lift, tag, p=P):
     """爪の先が prong_z のラックに掛けた (lift だけ持ち上げた) 左右のスリッパ。"""
-    y0 = pin_front(p) + 0.5                # ピンの頭の前
+    y0 = sole_back(p)                      # ピンの頭と取っ手の棒の前
     top = prong_z + p["toe_up"] + lift     # つま先の先端の上
     x_in = p["prong_x"] - p["rod_w"]/2 - p["clamp_gap"] + 1   # 円板の縁の外
     c = []

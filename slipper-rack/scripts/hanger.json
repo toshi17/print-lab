@@ -8,17 +8,59 @@
    }
   },
   {
-   "command": "sketch.slot.overall",
+   "command": "sketch.line",
    "params": {
-    "p0": [
-     0,
-     -0.0
+    "points": [
+     [
+      -40.0,
+      -0.0
+     ],
+     [
+      40.0,
+      -0.0
+     ],
+     [
+      40.0,
+      -68.0
+     ],
+     [
+      -40.0,
+      -68.0
+     ]
     ],
-    "p1": [
-     0,
-     -90.0
-    ],
-    "width": 80.0
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 20.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l2",
+    "b": "l3",
+    "radius": 20.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l3",
+    "b": "l4",
+    "radius": 20.0
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l4",
+    "b": "l1",
+    "radius": 20.0
    }
   },
   {
@@ -35,24 +77,6 @@
    }
   },
   {
-   "command": "solid.box",
-   "params": {
-    "length": 16.0,
-    "width": 5.0,
-    "height": 98.0,
-    "corner": [
-     -8.0,
-     0,
-     50.0
-    ],
-    "operation": "join",
-    "targets": [
-     "Hanger"
-    ],
-    "name": "Strap"
-   }
-  },
-  {
    "command": "sketch.create",
    "params": {
     "plane": "YZ",
@@ -65,39 +89,35 @@
     "points": [
      [
       0,
-      108.0
-     ],
-     [
-      5.0,
-      108.0
+      47.0
      ],
      [
       24.0,
-      127.0
+      47.0
      ],
      [
       24.0,
-      143.0
+      63.0
      ],
      [
       36.0,
-      143.0
+      63.0
      ],
      [
       36.0,
-      135.0
+      55.0
      ],
      [
       41.0,
-      135.0
+      55.0
      ],
      [
       41.0,
-      148.0
+      68.0
      ],
      [
       0,
-      148.0
+      68.0
      ]
     ],
     "closed": true
@@ -126,7 +146,7 @@
      [
       0,
       41.0,
-      148.0
+      68.0
      ]
     ],
     "radius": 4,
@@ -140,7 +160,7 @@
      [
       0,
       41.0,
-      135.0
+      55.0
      ]
     ],
     "radius": 2,

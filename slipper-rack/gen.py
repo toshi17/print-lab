@@ -1,4 +1,4 @@
-"""スリッパラック (v14) の SolidCraft スクリプトを生成する。参考の商品の形に寄せた版。
+"""スリッパラック (v15) の SolidCraft スクリプトを生成する。参考の商品の形に寄せた版。
 座標: X = 幅, Y = 扉から手前, Z = 上。扉の面は Y=0。単位 mm。部品は立てた向き (Z が上) で印刷する。
 
 形: 楕円 (上下が半円) の背板の前に、底が平らな U 字フックと、その底の内側に乗せた円板を置き、円板の中心を軸で背板とつなぐ。
@@ -13,8 +13,10 @@
 
 スリッパを掛けるには、爪の先から上に、つま先から甲の入り口までの長さ (冬用で約 15cm) と余裕の空きが要る。
 甲を爪にかぶせるまでの間、足裏は背板と U の間にあって傾けられないので、スリッパを立てたまま上から下ろすことになるため。
-hanger は取っ手の棒の下端から 1 段目の爪の先までをこの空き (insert_clear) にとり、
-ラックの間隔 (pitch) は、下の爪の先から上のラックの U の底までがこの空きになるようにとる。"""
+ただし取っ手の棒は扉から 3.5cm しか出ていないので、足裏をその前に通せば、棒は通り道にかからない。
+そこで U を前に出して足裏を棒の前に通し、hanger は棒の下端から 1 段目の爪の先までを first_clear (8cm) にする。
+2 段目より下は上のラックの U が通り道にかかるので、ラックの間隔 (pitch) は下の爪の先から上のラックの U の底まで
+insert_clear の空きをとる。"""
 import json, sys
 
 P = dict(
@@ -34,18 +36,20 @@ P = dict(
     rack_hp=130.0,  # ラックの背板の高さ。繋ぎと分け合って、どちらも 175 mm 以内に収める
     sole_t=50.0,    # スリッパの底の厚さ (冬用で 4-5cm と測った値の厚い方)
     sole_margin=2.0,   # 底と U の間の余裕
+    sole_clr=0.5,      # 底の後ろと、取っ手の棒の前やピンの頭の間の余裕
     hook_t=6.0,     # U 字フックの厚さ (Y)
     rod_w=8.0,      # U 字フックの棒の幅
     prong_x=32.0,   # 爪の中心 X (±)
     hook_top=111.0, # 爪の先の高さ (つま先の奥が乗る)
     hook_bottom=31.0,  # U の底 (外側) の高さ。円柱が下の部品のタブに当たらない高さ
     corner_r=16.0,  # U の底の外側の角の丸み (内側は rod_w だけ小さい)
-    stem_d=16.0,    # 背板と円板をつなぐ軸の直径
+    stem_d=20.0,    # 背板と円板をつなぐ軸の直径 (底の厚いスリッパに合わせて軸が長いので太め)
     clamp_gap=10.0, # 真ん中の円板と爪の内側の隙間 (スリッパの甲の内側の側面をここに挟む。冬用の厚いスリッパで約 1cm)
     disc_overlap=4.0,  # 円板を U の底に食い込ませる量 (つなぎ目の幅が広がり、強くなる)
     # スリッパを掛けるのに要る、爪の先から上の空き = つま先から甲の入り口までの長さ + 余裕
     toe_box=150.0,      # つま先から甲の入り口まで (冬用スリッパで測った値)
-    insert_clear=160.0,
+    insert_clear=160.0, # 2 段目より下: 爪の先から上のラックの U の底まで
+    first_clear=80.0,   # 1 段目: 取っ手の棒の下端から爪の先まで
     # 上の段のスリッパの下端と、下の段のスリッパの上端の間の余裕。
     # 上の段の足裏は U の後ろで押さえられて前に逃げられないので、上下のスリッパは重ねられない
     slipper_len=275.0,  # スリッパの長さ (26cm 用)
@@ -59,7 +63,7 @@ P = dict(
     bar_h=13.0,     # 棒の高さ (上下、測った値)
     bar_clr=1.0,    # 棒の周りの余裕
     hanger_w=16.0,  # 取っ手に掛けるフックの幅。左右のスリッパの間 (±21mm より内) に収める
-    hanger_oval_h=90.0,  # hanger の下の楕円の高さ (ピンとラックのタブの後ろ。幅 80 より高くする)
+    hanger_r=20.0,  # hanger の背板 (角を丸めた四角) の角の丸み
     lip=8.0,        # 棒の前に下ろす返しの長さ
 )
 
@@ -67,9 +71,17 @@ def pin_front(p):
     """ピンの頭の前面 (扉から)。スリッパの底はこの前を通る。"""
     return p["t"] + (p["t"] + 2*p["clr"]) + p["head_len"]
 
+def bar_front(p):
+    """取っ手の棒の前面 (扉から)。"""
+    return p["bar_gap"] + p["bar_d"]
+
+def sole_back(p):
+    """掛けたスリッパの底の後ろの面 (扉から): ピンの頭と取っ手の棒の前。"""
+    return max(pin_front(p), bar_front(p) + p["bar_clr"]) + p["sole_clr"]
+
 def sole_gap(p):
-    """背板の前面から U 字フックの裏までの隙間: ピンの頭の前に、底の厚さと余裕。"""
-    return pin_front(p) + p["sole_t"] + p["sole_margin"] - p["t"]
+    """背板の前面から U 字フックの裏までの隙間: 底の後ろの面から、底の厚さと余裕。"""
+    return sole_back(p) + p["sole_t"] + p["sole_margin"] - p["t"]
 
 def link_hp(p):
     """ラックの間隔は、次の大きい方:
@@ -81,7 +93,7 @@ def link_hp(p):
 def hanger_geom(p):
     """hanger: 棒の下端、フックの内側の天井、部品の上端 (hanger の下端からの高さ)。"""
     prong = -p["gap"] - (p["rack_hp"] - p["hook_top"])   # 1 段目の爪の先
-    bar_bot = prong + p["insert_clear"]
+    bar_bot = prong + p["first_clear"]
     zt = bar_bot + p["bar_h"] + p["bar_clr"]
     return bar_bot, zt, zt + 5
 
@@ -99,8 +111,10 @@ def piece(kind, z0=0.0, p=P, tag=""):
         c += [dict(command="sketch.line", params=dict(points=[[-W/2, -z0], [W/2, -z0], [W/2, -(z0+hp)], [-W/2, -(z0+hp)]], closed=True))]
         c += [dict(command="sketch.fillet", params=dict(a=a_, b=b_, radius=p["link_r"])) for a_, b_ in (("l1", "l2"), ("l2", "l3"), ("l3", "l4"), ("l4", "l1"))]
     elif kind == "hanger":
-        # 下は楕円 (ピンとラックのタブの後ろ)、上は棒の裏を通る細い帯
-        c.append(dict(command="sketch.slot.overall", params=dict(p0=[0, -z0], p1=[0, -(z0+p["hanger_oval_h"])], width=W)))
+        # hanger: 角を大きく丸めた四角。上にフックが付く
+        r = p["hanger_r"]
+        c += [dict(command="sketch.line", params=dict(points=[[-W/2, -z0], [W/2, -z0], [W/2, -(z0+hp)], [-W/2, -(z0+hp)]], closed=True))]
+        c += [dict(command="sketch.fillet", params=dict(a=a_, b=b_, radius=r)) for a_, b_ in (("l1", "l2"), ("l2", "l3"), ("l3", "l4"), ("l4", "l1"))]
     else:
         c.append(dict(command="sketch.slot.overall", params=dict(p0=[0, -z0], p1=[0, -(z0+hp)], width=W)))
     c += [dict(command="sketch.finish", params={}),
@@ -115,8 +129,9 @@ def piece(kind, z0=0.0, p=P, tag=""):
     return c
 
 def hanger(z0, p, n, body):
-    """取っ手の棒に上から掛けるフック。細い帯が棒の裏を通り、上で前に折れて棒をまたぎ、前に返しを下ろす。
-    棒の裏の隙間は 45 度の下面を持つ塊で埋めて、がたつきを抑える。幅は左右のスリッパの間に収める。"""
+    """取っ手の棒に上から掛けるフック。背板が棒の裏を通り、上で前に折れて棒をまたぎ、前に返しを下ろす。
+    棒の裏の隙間は塊で埋めて、がたつきを抑える。幅は左右のスリッパの間に収める。
+    hanger は横に寝かせて刷るので、塊の下に斜面は要らない。"""
     t = p["t"]
     bar_bot, zt, ztop = hanger_geom(p)
     w = p["hanger_w"]
@@ -124,11 +139,9 @@ def hanger(z0, p, n, body):
     yb0 = p["bar_gap"] - p["bar_clr"]                     # 塊の前面 (棒の裏の手前)
     yf = p["bar_gap"] + p["bar_d"] + p["bar_clr"]          # 返しの裏
     yl = yf + 5                                            # 返しの前
-    zlow = bar_bot - 2 - (yb0 - t)                         # 塊の下 (45 度で背板へ)
-    # 楕円から上へ伸びる帯
-    s0 = p["hanger_oval_h"] - p["plate_w"]/2
-    c = [dict(command="solid.box", params=dict(length=w, width=t, height=ztop - s0, corner=[-w/2, 0, Z(s0)], operation="join", targets=[body], name=n("Strap")))]
-    prof = [[0, Z(zlow)], [t, Z(zlow)], [yb0, Z(bar_bot - 2)], [yb0, Z(zt)], [yf, Z(zt)], [yf, Z(zt - p["lip"])],
+    zlow = bar_bot - 2                                     # 塊の下
+    c = []
+    prof = [[0, Z(zlow)], [yb0, Z(zlow)], [yb0, Z(zt)], [yf, Z(zt)], [yf, Z(zt - p["lip"])],
             [yl, Z(zt - p["lip"])], [yl, Z(ztop)], [0, Z(ztop)]]
     c += [dict(command="sketch.create", params=dict(plane="YZ", name=n("HangerSketch"))),
           dict(command="sketch.line", params=dict(points=prof, closed=True)),
@@ -232,6 +245,9 @@ def stack(p=P, racks=2):
 def check_params(p):
     if p["insert_clear"] < p["toe_box"] + p["toe_up"] + 5:
         raise SystemExit("insert_clear must leave room for the toe box above the prong")
+    # hanger の棒の裏の塊は、下のラックのタブ (掛ける途中は drop だけ高い) より上
+    if hanger_geom(p)[0] - 2 < tab_top(p) - p["gap"] + p["drop"]:
+        raise SystemExit("first_clear is too small: the hanger's block would hit the rack's tab")
 
 MAX_PART = 175.0   # A1 mini の造形サイズ 180 mm から余白を引いた、1 部品の高さの上限
 
@@ -247,6 +263,6 @@ if __name__ == "__main__":
     json.dump(script(stack() + handle_proxy(0, P)), open(f"{out}/assembly.json", "w"), indent=1)
     lh, pitch = link_hp(P)
     bar_bot, zt, ztop = hanger_geom(P)
-    first = -P["insert_clear"]
+    first = -P["first_clear"]
     print(f"pitch {pitch}  heights: hanger {ztop:.1f} rack {P['rack_hp'] + tab_top(P):.1f} link {lh + tab_top(P):.1f}")
     print(f"from the bar bottom: 1st prong {first:.0f}, 2nd prong {first - pitch:.0f} mm")

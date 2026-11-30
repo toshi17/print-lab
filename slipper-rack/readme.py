@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, link_hp, hanger_geom, tab_top, pin_front, sole_gap
+from gen import P, link_hp, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 FLOOR = 600.0   # 洗面台の取っ手の上端から床まで (測った値)
@@ -20,7 +20,7 @@ def main():
     lh, pitch = link_hp(p)
     vol = {k: volume(k) for k in ("hanger", "rack", "link")}
     h = {"hanger": hanger_geom(p)[2], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p)}
-    first = p["bar_h"] + p["insert_clear"]                     # 取っ手の上端から 1 段目の爪の先
+    first = p["bar_h"] + p["first_clear"]                     # 取っ手の上端から 1 段目の爪の先
     bottom = lambda n: first + (n - 1) * pitch - p["toe_up"] + p["slipper_len"]
     fits = max(n for n in range(1, 10) if n == 1 or bottom(n) <= FLOOR - 20)
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
@@ -55,11 +55,13 @@ def main():
 
 1. 背板と U 字フックの間 ({sole_gap(p):.0f} mm) に、スリッパをかかとから上から差し込む。
 2. U の 2 本の爪がそれぞれの甲の内側に入り、甲の内側の側面が爪と真ん中の円板の間 ({p['clamp_gap']:.0f} mm) に挟まる。
-3. つま先の奥が爪の先に乗って止まる。足裏は扉側、甲が手前を向く。掛けたスリッパは扉から約 {cm(pin_front(p) + p['sole_t'] + 40)} 手前まで出る。
+3. つま先の奥が爪の先に乗って止まる。足裏は扉側、甲が手前を向く。掛けたスリッパは扉から約 {cm(sole_back(p) + p['sole_t'] + 40)} 手前まで出る。
 
 甲を爪にかぶせ終わるまでは、足裏が背板と U の間にあってスリッパを傾けられない。
 そのため、爪の先の上に、つま先から甲の入り口までの長さ ({cm(p['toe_box'])}) と余裕の空きが要る。
-フックは取っ手の棒の下端から 1 段目の爪の先までを {cm(p['insert_clear'])} 空けている。
+1 段目では、取っ手の棒 (扉から {cm(bar_front(p))}) の前に足裏が来るように U を前に出してあるので、
+棒は通り道にかからない。フックは取っ手の棒の下端から 1 段目の爪の先までを {cm(p['first_clear'])} 空けている。
+2 段目より下は上のラックの U が通り道にかかるので、爪の先から上のラックの U の底まで {cm(p['insert_clear'])} 以上空けている。
 
 上下のスリッパは重ねられない。上の段の足裏は U の後ろで押さえられていて、下の段の甲の前に逃げられないため。
 そのためラックの間隔は、上のスリッパの下端と下のスリッパの上端の間に {cm(p['stack_margin'])} 空くように {cm(pitch)} にしている
@@ -86,10 +88,11 @@ def main():
 | 棒の太さ (手前から奥) | {p['bar_d']:.0f} mm (写真から読み取り) | `bar_d` |
 | 棒の高さ (上下) | {p['bar_h']:.0f} mm (測った値) | `bar_h` |
 | つま先から甲の入り口まで | {p['toe_box']:.0f} mm (冬用スリッパで測った値) | `toe_box` |
-| 爪の先から上の空き | {p['insert_clear']:.0f} mm | `insert_clear` |
+| 取っ手の棒の下端から 1 段目の爪の先まで | {p['first_clear']:.0f} mm | `first_clear` |
+| 2 段目より下: 爪の先から上のラックの U の底まで | {p['insert_clear']:.0f} mm 以上 | `insert_clear` |
 | スリッパの長さ / 上下のスリッパの間 | {p['slipper_len']:.0f} mm / {p['stack_margin']:.0f} mm | `slipper_len`, `stack_margin` |
 | スリッパの底の厚さ | {p['sole_t']:.0f} mm (冬用で測った値) | `sole_t` |
-| スリッパの底が通る隙間 | {sole_gap(p):.0f} mm (扉から {pin_front(p):.1f} mm まで出るピンの頭の前に、底と余裕 {p['sole_margin']:.0f} mm) | `sole_t`, `sole_margin` |
+| スリッパの底が通る隙間 | {sole_gap(p):.0f} mm (取っ手の棒の前 (扉から {sole_back(p):.1f} mm) に、底と余裕 {p['sole_margin']:.0f} mm) | `sole_t`, `sole_margin` |
 | 甲の側面を挟む隙間 | {p['clamp_gap']:.0f} mm (冬用の厚いスリッパ向け) | `clamp_gap` |
 
 ## 印刷
