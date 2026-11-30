@@ -36,7 +36,8 @@ P = dict(
     rack_hp=130.0,  # ラックの背板の高さ。繋ぎと分け合って、どちらも 175 mm 以内に収める
     sole_t=50.0,    # スリッパの底の厚さ (冬用で 4-5cm と測った値の厚い方)
     sole_margin=2.0,   # 底と U の間の余裕
-    sole_clr=0.5,      # 底の後ろと、取っ手の棒の前やピンの頭の間の余裕
+    sole_clr=0.5,      # 底の後ろとピンの頭の間の余裕
+    sole_shift=22.4,   # 掛けたスリッパの底を、ピンの頭 (13.6) よりさらに手前に置く量。22.4 で底が取っ手の棒 (35) の前を通る
     hook_t=6.0,     # U 字フックの厚さ (Y)
     rod_w=8.0,      # U 字フックの棒の幅
     prong_x=32.0,   # 爪の中心 X (±)
@@ -76,8 +77,8 @@ def bar_front(p):
     return p["bar_gap"] + p["bar_d"]
 
 def sole_back(p):
-    """掛けたスリッパの底の後ろの面 (扉から): ピンの頭と取っ手の棒の前。"""
-    return max(pin_front(p), bar_front(p) + p["bar_clr"]) + p["sole_clr"]
+    """掛けたスリッパの底の後ろの面 (扉から): ピンの頭の前。"""
+    return pin_front(p) + p["sole_clr"] + p["sole_shift"]
 
 def sole_gap(p):
     """背板の前面から U 字フックの裏までの隙間: 底の後ろの面から、底の厚さと余裕。"""

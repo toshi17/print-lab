@@ -2,6 +2,8 @@
 
 スリッパの代わりの形 (左右 1 足): 底 (扉側)、甲 (手前)、つま先の先端。
 各段について、掛けた位置と、そこから持ち上げた位置 (甲を爪にかぶせ始めるまで) で当たりを調べる。
+持ち上げた位置では、スリッパの上を手前に傾けて (かかとを中心に 0, 3, ... 18 度) 当たらない角度があれば通れるとする。
+掛けた位置はまっすぐ下がる (0 度) だけを調べる。
 段ごとに 1 足だけを置く (下の段から順に掛ける想定)。
 使い方: python3 check.py   (solidcraft-cli が要る)"""
 import json, os, subprocess, sys, tempfile
@@ -12,10 +14,11 @@ SOLE_T = P["sole_t"]               # 底の厚さ (冬用)
 LENGTH = P["slipper_len"]          # スリッパの長さ (26cm 用)
 BOX = P["toe_box"]                 # つま先から甲の入り口まで
 COVER_Y = P["t"] + sole_gap(P) + P["hook_t"] + 20   # 甲の裏 (扉から): U の前に 20mm
-LIFTS = (0.0, BOX/3, 2*BOX/3, BOX + 5)   # 最後 = 甲の入り口が爪の先より上に来る高さ
+LIFTS = (0.0, 40.0, 80.0, 120.0, BOX + 5)   # 最後 = 甲の入り口が爪の先より上に来る高さ
+TILTS = (0, 3, 6, 9, 12, 15, 18)          # 持ち上げた位置で試す傾き (度)
 
-def slipper(prong_z, lift, tag, p=P):
-    """爪の先が prong_z のラックに掛けた (lift だけ持ち上げた) 左右のスリッパ。"""
+def slipper(prong_z, lift, tag, p=P, tilt=0.0):
+    """爪の先が prong_z のラックに掛けた (lift だけ持ち上げ、上を手前に tilt 度傾けた) 左右のスリッパ。"""
     y0 = sole_back(p)                      # ピンの頭と取っ手の棒の前
     top = prong_z + p["toe_up"] + lift     # つま先の先端の上
     x_in = p["prong_x"] - p["rod_w"]/2 - p["clamp_gap"] + 1   # 円板の縁の外
@@ -24,7 +27,20 @@ def slipper(prong_z, lift, tag, p=P):
         c += [dict(command="solid.box", params=dict(length=100, width=SOLE_T, height=LENGTH, corner=[x0, y0, top - LENGTH], operation="new", body_name=f"{tag}Sole{side}")),
               dict(command="solid.box", params=dict(length=100, width=4, height=BOX, corner=[x0, COVER_Y, top - BOX], operation="new", body_name=f"{tag}Cover{side}")),
               dict(command="solid.box", params=dict(length=100, width=COVER_Y + 4 - y0, height=4, corner=[x0, y0, top - 4], operation="new", body_name=f"{tag}Toe{side}"))]
+    if tilt:
+        names = [f"{tag}{k}{s}" for k in ("Sole", "Cover", "Toe") for s in "RL"]
+        c.append(dict(command="solid.move", params=dict(bodies=names, axis=[1, 0, 0], angle=f"{-tilt} deg", origin=[0, y0, top - LENGTH])))
     return c
+
+def first_fit(cmds, prong_z, lift, tag, keep=lambda h: True, tilts=None):
+    """当たらない最初の傾き (度) と、当たりのリスト (どの傾きでも当たるときは 0 度の当たり)。"""
+    first_hits = None
+    for tilt in (tilts or ((0,) if lift == 0 else TILTS)):
+        hits = [h for h in run(cmds + slipper(prong_z, lift, tag, tilt=tilt)) if keep(h)]
+        if not hits:
+            return tilt, []
+        first_hits = first_hits or hits
+    return None, first_hits
 
 def run(cmds):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
@@ -60,18 +76,18 @@ def main(racks=2):
         bad += len(hits)
     for tag, pz in prongs:
         for lift in LIFTS:
-            hits = [h for h in run(parts + slipper(pz, lift, "S_")) if not (h["a"].startswith("S_") and h["b"].startswith("S_"))]
-            status = "ok" if not hits else "; ".join(f"{h['a']}x{h['b']} {h['volume_mm3']:.0f}mm3 z{h['bbox']['min'][2]:.0f}..{h['bbox']['max'][2]:.0f}" for h in hits)
+            tilt, hits = first_fit(parts, pz, lift, "S_", keep=lambda h: not (h["a"].startswith("S_") and h["b"].startswith("S_")))
+            status = f"ok (tilt {tilt} deg)" if not hits else "; ".join(f"{h['a']}x{h['b']} {h['volume_mm3']:.0f}mm3 z{h['bbox']['min'][2]:.0f}..{h['bbox']['max'][2]:.0f}" for h in hits)
             print(f"{tag} prong {pz:.0f}  lift {lift:3.0f}: {status}")
             bad += len(hits)
     # すべての段に掛けた状態 (下の段から順に掛け、最後の段は掛ける途中も)
     if len(prongs) > 1:
         for lift in LIFTS:
             cmds = list(parts)
-            for i, (tag, pz) in enumerate(prongs):
-                cmds += slipper(pz, lift if i == 0 else 0.0, f"S{i}_")
-            hits = [h for h in run(cmds) if h["a"].split("_")[0] != h["b"].split("_")[0] or not h["a"].startswith("S")]
-            status = "ok" if not hits else "; ".join(f"{h['a']}x{h['b']}" for h in hits)
+            for i, (tag, pz) in enumerate(prongs[1:], 1):
+                cmds += slipper(pz, 0.0, f"S{i}_")
+            tilt, hits = first_fit(cmds, prongs[0][1], lift, "S0_", keep=lambda h: h["a"].split("_")[0] != h["b"].split("_")[0] or not h["a"].startswith("S"))
+            status = f"ok (tilt {tilt} deg)" if not hits else "; ".join(f"{h['a']}x{h['b']}" for h in hits)
             print(f"all racks hung, top one lifted {lift:3.0f}: {status}")
             bad += len(hits)
     # 両方の段に掛けたときの、下の段の下端
