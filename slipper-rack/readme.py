@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, link_hp, hanger_geom, tab_top
+from gen import P, link_hp, hanger_geom, tab_top, pin_front, sole_gap
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 FLOOR = 600.0   # 洗面台の取っ手の上端から床まで (測った値)
@@ -53,9 +53,9 @@ def main():
 
 ## 掛け方
 
-1. 背板と U 字フックの間 ({p['sole_gap']:.0f} mm) に、スリッパをかかとから上から差し込む。
+1. 背板と U 字フックの間 ({sole_gap(p):.0f} mm) に、スリッパをかかとから上から差し込む。
 2. U の 2 本の爪がそれぞれの甲の内側に入り、甲の内側の側面が爪と真ん中の円板の間 ({p['clamp_gap']:.0f} mm) に挟まる。
-3. つま先の奥が爪の先に乗って止まる。足裏は扉側、甲が手前を向く。
+3. つま先の奥が爪の先に乗って止まる。足裏は扉側、甲が手前を向く。掛けたスリッパは扉から約 {cm(pin_front(p) + p['sole_t'] + 40)} 手前まで出る。
 
 甲を爪にかぶせ終わるまでは、足裏が背板と U の間にあってスリッパを傾けられない。
 そのため、爪の先の上に、つま先から甲の入り口までの長さ ({cm(p['toe_box'])}) と余裕の空きが要る。
@@ -88,7 +88,8 @@ def main():
 | つま先から甲の入り口まで | {p['toe_box']:.0f} mm (冬用スリッパで測った値) | `toe_box` |
 | 爪の先から上の空き | {p['insert_clear']:.0f} mm | `insert_clear` |
 | スリッパの長さ / 上下のスリッパの間 | {p['slipper_len']:.0f} mm / {p['stack_margin']:.0f} mm | `slipper_len`, `stack_margin` |
-| スリッパの底が通る隙間 | {p['sole_gap']:.0f} mm (厚い底が、扉から {p['t'] + p['t'] + 2*p['clr'] + p['head_len']:.1f} mm まで出るピンの頭とタブの前を通れる) | `sole_gap` |
+| スリッパの底の厚さ | {p['sole_t']:.0f} mm (冬用で測った値) | `sole_t` |
+| スリッパの底が通る隙間 | {sole_gap(p):.0f} mm (扉から {pin_front(p):.1f} mm まで出るピンの頭の前に、底と余裕 {p['sole_margin']:.0f} mm) | `sole_t`, `sole_margin` |
 | 甲の側面を挟む隙間 | {p['clamp_gap']:.0f} mm (冬用の厚いスリッパ向け) | `clamp_gap` |
 
 ## 印刷

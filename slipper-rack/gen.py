@@ -1,4 +1,4 @@
-"""スリッパラック (v13) の SolidCraft スクリプトを生成する。参考の商品の形に寄せた版。
+"""スリッパラック (v14) の SolidCraft スクリプトを生成する。参考の商品の形に寄せた版。
 座標: X = 幅, Y = 扉から手前, Z = 上。扉の面は Y=0。単位 mm。部品は立てた向き (Z が上) で印刷する。
 
 形: 楕円 (上下が半円) の背板の前に、底が平らな U 字フックと、その底の内側に乗せた円板を置き、円板の中心を軸で背板とつなぐ。
@@ -32,7 +32,8 @@ P = dict(
     link_tab_drop=6.0,  # 繋ぎ (四角い背板) のタブが前に出る位置
     # ラック
     rack_hp=130.0,  # ラックの背板の高さ。繋ぎと分け合って、どちらも 175 mm 以内に収める
-    sole_gap=30.0,  # 背板の前面から U 字フックの裏までの隙間。冬用の厚い底 (約 15mm) が、ピンの頭とタブ (扉から 13.6mm) の前を通れる幅
+    sole_t=50.0,    # スリッパの底の厚さ (冬用で 4-5cm と測った値の厚い方)
+    sole_margin=2.0,   # 底と U の間の余裕
     hook_t=6.0,     # U 字フックの厚さ (Y)
     rod_w=8.0,      # U 字フックの棒の幅
     prong_x=32.0,   # 爪の中心 X (±)
@@ -61,6 +62,14 @@ P = dict(
     hanger_oval_h=90.0,  # hanger の下の楕円の高さ (ピンとラックのタブの後ろ。幅 80 より高くする)
     lip=8.0,        # 棒の前に下ろす返しの長さ
 )
+
+def pin_front(p):
+    """ピンの頭の前面 (扉から)。スリッパの底はこの前を通る。"""
+    return p["t"] + (p["t"] + 2*p["clr"]) + p["head_len"]
+
+def sole_gap(p):
+    """背板の前面から U 字フックの裏までの隙間: ピンの頭の前に、底の厚さと余裕。"""
+    return pin_front(p) + p["sole_t"] + p["sole_margin"] - p["t"]
 
 def link_hp(p):
     """ラックの間隔は、次の大きい方:
@@ -165,7 +174,7 @@ def pins(z0, p, n, body):
 
 def u_hook(z0, p, n, body):
     t, c = p["t"], []
-    yb, ht, rw, px = t + p["sole_gap"], p["hook_t"], p["rod_w"], p["prong_x"]
+    yb, ht, rw, px = t + sole_gap(p), p["hook_t"], p["rod_w"], p["prong_x"]
     top_z = z0 + p["hook_top"]
     zb = z0 + p["hook_bottom"]
     ro, ri = px + rw/2, px - rw/2
