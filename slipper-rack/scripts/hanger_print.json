@@ -1,0 +1,28 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Hanger"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "translate": [
+     56.0,
+     69.5,
+     40.0
+    ]
+   }
+  }
+ ]
+}

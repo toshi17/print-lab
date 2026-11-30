@@ -38,8 +38,9 @@ P = dict(
     sole_margin=2.0,   # 底と U の間の余裕
     sole_clr=0.5,      # 底の後ろとピンの頭の間の余裕
     sole_shift=22.4,   # 掛けたスリッパの底を、ピンの頭 (13.6) よりさらに手前に置く量。22.4 で底が取っ手の棒 (35) の前を通る
-    hook_t=6.0,     # U 字フックの厚さ (Y)
-    rod_w=8.0,      # U 字フックの棒の幅
+    hook_t=8.0,     # U 字フックの厚さ (Y)。爪を前後に押されても折れない太さ (strength.py)
+    rod_w=10.0,     # U 字フックの棒の幅
+    rack_build="X", # ラックを刷る向き: 横に寝かせる (積層が X)。爪と背板の曲げが層に沿う
     prong_x=32.0,   # 爪の中心 X (±)
     hook_top=111.0, # 爪の先の高さ (つま先の奥が乗る)
     hook_bottom=31.0,  # U の底 (外側) の高さ。円柱が下の部品のタブに当たらない高さ
@@ -252,8 +253,25 @@ def check_params(p):
 
 MAX_PART = 175.0   # A1 mini の造形サイズ 180 mm から余白を引いた、1 部品の高さの上限
 
+BED = 180.0   # A1 mini のベッド (正方形)
+
+def print_pose(kind, p=P):
+    """印刷用に、部品を刷る向きにしてベッドの真ん中に置くコマンド。
+    hanger と rack は X が上になるように寝かせる (Y 軸まわりに 90 度: X が -Z、Z が X へ行く)。"""
+    body = kind.capitalize()
+    depth = {"hanger": p["bar_gap"] + p["bar_d"] + p["bar_clr"] + 5,
+             "rack": p["t"] + sole_gap(p) + p["hook_t"], "link": pin_front(p)}[kind]
+    height = {"hanger": hanger_geom(p)[2], "rack": p["rack_hp"] + tab_top(p), "link": link_hp(p)[0] + tab_top(p)}[kind]
+    lay_down = kind == "hanger" or (kind == "rack" and p["rack_build"] == "X")
+    if lay_down:   # 回した後: X は 0..height、Y は 0..depth、Z は -W/2..W/2
+        return [dict(command="solid.move", params=dict(bodies=[body], axis=[0, 1, 0], angle="90 deg", origin=[0, 0, 0],
+                                                         translate=[(BED - height)/2, (BED - depth)/2, p["plate_w"]/2]))]
+    return [dict(command="solid.move", params=dict(bodies=[body], translate=[BED/2, (BED - depth)/2, 0]))]
+
 if __name__ == "__main__":
     out = sys.argv[1]
+    for k in ("hanger", "rack", "link"):
+        json.dump(script(print_pose(k)), open(f"{out}/{k}_print.json", "w"), indent=1)
     check_params(P)
     heights = {"hanger": hanger_geom(P)[2], "rack": P["rack_hp"] + tab_top(P), "link": link_hp(P)[0] + tab_top(P)}
     too_tall = {k: v for k, v in heights.items() if v > MAX_PART}

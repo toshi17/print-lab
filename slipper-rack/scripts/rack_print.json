@@ -1,0 +1,28 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rack"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "translate": [
+     6.099999999999994,
+     41.75,
+     40.0
+    ]
+   }
+  }
+ ]
+}

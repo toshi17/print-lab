@@ -15,9 +15,12 @@
 ├── gen.py        形を生成するスクリプト (寸法を変えて作り直せる)
 ├── build.sh      gen.py から designs/ と print/ を作り直す
 ├── check.py      組んだ状態や使う途中の当たりを確かめる (あれば)
+├── strength.py   弱いところの強さを見積もる (あれば)
 ├── scripts/      SolidCraft のコマンドスクリプト (gen.py が書く)
 ├── designs/      SolidCraft の設計ファイル (.sc)
-├── print/        印刷用 (.3mf はスライサーへ、.step は他の CAD へ)
+├── print/        印刷用 (.3mf は刷る向きでベッドの真ん中、.step は他の CAD へ)
+│   ├── slice.json        部品ごとのスライスの設定 (サポートの有無)
+│   └── sliced/           Bambu Studio でスライス済み (そのままプリンタへ送れる)
 └── images/       プレビュー画像
 ```
 
@@ -26,6 +29,11 @@
 `designs/` の `.sc` は [SolidCraft](https://github.com/tangency-labs/solidcraft) の Web 版で開ける。
 各 README のリンクを押すと、ブラウザで形と作り方の履歴 (タイムライン) が開く。
 リンクは `https://solidcraft.io/app/?open=<.sc の raw URL を URL エンコードしたもの>` の形。
+
+## スライス
+
+`tools/slice.py <モデル>` が Bambu Studio の CLI で `print/*.3mf` をスライスする
+(A1 mini 0.4 mm ノズル、0.20mm Standard、Bambu PLA Basic)。結果は `print/sliced/` と `print/slice_result.json`。
 
 ## 作り直し
 

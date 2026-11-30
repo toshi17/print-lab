@@ -1,0 +1,25 @@
+{
+ "printer": "Bambu Lab A1 mini 0.4 nozzle",
+ "process": "0.20mm Standard @BBL A1M",
+ "filament": "Bambu PLA Basic @BBL A1M",
+ "parts": {
+  "hanger": {
+   "minutes": 52,
+   "grams": 19.6,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "rack": {
+   "minutes": 173,
+   "grams": 70.7,
+   "support_grams": 13.2,
+   "support": true
+  },
+  "link": {
+   "minutes": 104,
+   "grams": 39.5,
+   "support_grams": 0.0,
+   "support": false
+  }
+ }
+}

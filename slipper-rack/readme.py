@@ -26,6 +26,19 @@ def main():
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
                                  f"{vol[k]:.1f} cm³ (約 {vol[k]*PLA:.0f} g) | {role} |")
     cm = lambda mm: f"{mm/10:.1f} cm"
+    import strength
+    srows, sF = strength.rows()
+    strength_table = "\n".join(f"| {n} | {s:.1f} MPa | {st:.1f} MPa | {st/s:.1f} 倍 |" for n, s, st, note in srows)
+    sr = json.load(open("print/slice_result.json")) if os.path.exists("print/slice_result.json") else {"parts": {}}
+    pose = {"hanger": "横に寝かせる", "rack": "横に寝かせる" if p["rack_build"] == "X" else "立てる", "link": "立てる"}
+    lines = ["| 部品 | 向き | サポート | 印刷時間 | フィラメント |", "|---|---|---|---|---|"]
+    for k in ("hanger", "rack", "link"):
+        v = sr["parts"].get(k)
+        sup = "ツリー (自動)" if v and v["support"] else "なし"
+        tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
+        gr = f"{v['grams']} g" + (f" (サポート {v['support_grams']} g)" if v and v["support_grams"] else "") if v else "-"
+        lines.append(f"| `{k}` | {pose[k]} | {sup} | {tm} | {gr} |")
+    print_table = "\n".join(lines)
     text = f"""# スリッパラック
 
 洗面台の扉の取っ手 (上から見るとコの字の棒) に掛けて、スリッパを左右並べて 1 足ずつ掛ける。
@@ -97,20 +110,29 @@ def main():
 
 ## 印刷
 
-| 部品 | 向き | サポート |
-|---|---|---|
-| `hanger` | 横に寝かせる (フックの断面が上を向く向き) | なし |
-| `rack` | 立てた向き | ツリー (自動)。U の底、円板と軸の下 |
-| `link` | 立てた向き | なし |
+`print/` の 3MF は、刷る向きにしてベッドの真ん中に置いてある。`print/sliced/` は Bambu Studio でスライス済みの 3MF
+(A1 mini 0.4 mm ノズル、0.20mm Standard、Bambu PLA Basic、壁 2 周、インフィル 15%) で、そのまま開いてプリンタに送れる。
 
-`print/` のファイルはどれも立てた向き。`hanger` はスライサーで 90 度回して寝かせる。
+{print_table}
+
 まだ実物で印刷していない。挟む隙間と、取っ手のフックのはまり具合は 1 つ刷ってから合わせる。
+
+## 強さの見積もり
+
+冬用スリッパ 1 足 {strength.SLIPPER_KG:.1f} kg の {strength.LOAD_FACTOR:.0f} 倍 ({sF:.0f} N) と、爪の先を横から {strength.PUSH_N:.0f} N で押したときの、弱いところの応力 (`strength.py`、手計算)。
+PLA の強さは、層に沿う向き {strength.PLA_IN_LAYER:.0f} MPa、層をはがす向き {strength.PLA_ACROSS:.0f} MPa の半分 (壁とインフィルの分) とみている。
+ラックを横に寝かせて刷るのは、爪と背板の曲げを層に沿う向きにするため (立てて刷ると爪は 0.3 倍で折れる)。
+
+| 場所 | 応力 | 強さ (実効) | 余裕 |
+|---|---|---|---|
+{strength_table}
 
 ## 作り直しと確認
 
 ```sh
-./build.sh          # gen.py の P を変えたら、designs/ と print/ と README を作り直す
+./build.sh          # gen.py の P を変えたら、designs/、print/ (スライス済みも)、画像、README を作り直す
 python3 check.py    # 組んだ状態、連結の途中、スリッパを掛ける途中、全段に掛けた状態に当たりがないか
+python3 strength.py # 弱いところの応力と余裕
 ```
 
 `check.py` はスリッパの代わりの形 (底、甲、つま先) を各段に置き、掛けた位置から甲の入り口が爪の先に来る高さまで持ち上げて、
