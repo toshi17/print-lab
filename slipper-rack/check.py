@@ -64,6 +64,16 @@ def main(racks=2):
             status = "ok" if not hits else "; ".join(f"{h['a']}x{h['b']} {h['volume_mm3']:.0f}mm3 z{h['bbox']['min'][2]:.0f}..{h['bbox']['max'][2]:.0f}" for h in hits)
             print(f"{tag} prong {pz:.0f}  lift {lift:3.0f}: {status}")
             bad += len(hits)
+    # すべての段に掛けた状態 (下の段から順に掛け、最後の段は掛ける途中も)
+    if len(prongs) > 1:
+        for lift in LIFTS:
+            cmds = list(parts)
+            for i, (tag, pz) in enumerate(prongs):
+                cmds += slipper(pz, lift if i == 0 else 0.0, f"S{i}_")
+            hits = [h for h in run(cmds) if h["a"].split("_")[0] != h["b"].split("_")[0] or not h["a"].startswith("S")]
+            status = "ok" if not hits else "; ".join(f"{h['a']}x{h['b']}" for h in hits)
+            print(f"all racks hung, top one lifted {lift:3.0f}: {status}")
+            bad += len(hits)
     # 両方の段に掛けたときの、下の段の下端
     low = prongs[-1][1] + 4 - LENGTH
     print(f"bottom of the lowest slipper: {low:.0f} mm from the bar bottom ({low - P['bar_h']:.0f} from the handle top)")

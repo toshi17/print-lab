@@ -9,6 +9,7 @@
 
 部品: hanger = 洗面台の扉の取っ手に掛けるフック、rack = スリッパ 1 足を掛けるラック、link = ラックの間の繋ぎ。
 組み方: hanger → rack → link → rack → link → rack …
+上下のスリッパは重ねられない (上の段の足裏は U の後ろで押さえられて、下の段の甲の前に逃げられない)。
 
 スリッパを掛けるには、爪の先から上に約 12.5cm (つま先から甲の入り口まで) の空きが要る。
 甲を爪にかぶせるまでの間、足裏は背板と U の間にあって傾けられないので、スリッパを立てたまま上から下ろすことになるため。
@@ -30,7 +31,7 @@ P = dict(
     tab_drop=16.0,  # タブが背板から前に出る位置 (背板の上端から下へ)。楕円の上で幅が足りる高さ
     link_tab_drop=6.0,  # 繋ぎ (四角い背板) のタブが前に出る位置
     # ラック
-    rack_hp=116.0,
+    rack_hp=130.0,  # ラックの背板の高さ。繋ぎと分け合って、どちらも 175 mm 以内に収める
     sole_gap=25.0,  # 背板の前面から U 字フックの裏までの隙間。スリッパの底 (約 12mm) が、ピンの頭とタブ (扉から 13.6mm) の前を通れる幅
     hook_t=6.0,     # U 字フックの厚さ (Y)
     rod_w=8.0,      # U 字フックの棒の幅
@@ -43,6 +44,11 @@ P = dict(
     disc_overlap=4.0,  # 円板を U の底に食い込ませる量 (つなぎ目の幅が広がり、強くなる)
     # スリッパを掛けるのに要る、爪の先から上の空き (つま先から甲の入り口までの長さ + 余裕)
     insert_clear=130.0,
+    # 上の段のスリッパの下端と、下の段のスリッパの上端の間の余裕。
+    # 上の段の足裏は U の後ろで押さえられて前に逃げられないので、上下のスリッパは重ねられない
+    slipper_len=275.0,  # スリッパの長さ (26cm 用)
+    toe_up=4.0,         # 爪の先から、掛けたスリッパの上端まで
+    stack_margin=10.0,
     # 繋ぎ
     link_r=10.0,    # 繋ぎの四角い背板の角の丸み
     # 取っ手 (写真からの読み取り。棒の高さは推定)
@@ -56,8 +62,10 @@ P = dict(
 )
 
 def link_hp(p):
-    """ラックの間隔: 下の爪の先から上のラックの U の底 (外側) までを insert_clear にする。"""
-    pitch = p["insert_clear"] + p["hook_top"] - p["hook_bottom"]
+    """ラックの間隔は、次の大きい方:
+    - 下の爪の先から上のラックの U の底 (外側) までを insert_clear にする (下の段にスリッパを掛けられる)
+    - 上の段のスリッパの下端が、下の段のスリッパの上端より stack_margin だけ上 (上下で重ならない)"""
+    pitch = max(p["insert_clear"] + p["hook_top"] - p["hook_bottom"], p["slipper_len"] + p["stack_margin"])
     return pitch - 2*p["gap"] - p["rack_hp"], pitch
 
 def hanger_geom(p):
@@ -211,8 +219,14 @@ def stack(p=P, racks=2):
         cmds += piece(kind, z0, p, tag)
     return cmds
 
+MAX_PART = 175.0   # A1 mini の造形サイズ 180 mm から余白を引いた、1 部品の高さの上限
+
 if __name__ == "__main__":
     out = sys.argv[1]
+    heights = {"hanger": hanger_geom(P)[2], "rack": P["rack_hp"] + tab_top(P), "link": link_hp(P)[0] + tab_top(P)}
+    too_tall = {k: v for k, v in heights.items() if v > MAX_PART}
+    if too_tall:
+        raise SystemExit(f"parts taller than {MAX_PART} mm: {too_tall}")
     for k in ("hanger", "rack", "link"):
         json.dump(script(piece(k)), open(f"{out}/{k}.json", "w"), indent=1)
     json.dump(script(stack() + handle_proxy(0, P)), open(f"{out}/assembly.json", "w"), indent=1)
