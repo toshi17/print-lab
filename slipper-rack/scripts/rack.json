@@ -309,7 +309,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "30.0",
+    "offset": "35.0",
     "name": "HookSketch"
    }
   },
@@ -436,7 +436,7 @@
     "edges": [
      [
       32.0,
-      36.0,
+      41.0,
       111.0
      ]
     ],
@@ -447,12 +447,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 42.0,
+    "diameter": 36.0,
     "height": 6.0,
     "base": [
      0,
-     30.0,
-     56.0
+     35.0,
+     53.0
     ],
     "axis": "Y",
     "operation": "new",
@@ -466,8 +466,8 @@
     "edges": [
      [
       0,
-      36.0,
-      77.0
+      41.0,
+      71.0
      ]
     ],
     "radius": 1.5,
@@ -478,11 +478,11 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 16.0,
-    "height": 26.0,
+    "height": 31.0,
     "base": [
      0,
      4.99,
-     56.0
+     53.0
     ],
     "axis": "Y",
     "operation": "join",
