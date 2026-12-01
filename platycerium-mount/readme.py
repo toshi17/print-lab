@@ -2,7 +2,7 @@
 import json, math, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, R_arc, R_top, pin_angles, rivets, FRAMES, PRINT_GROUPS
+from gen import P, R_arc, R_top, pin_angles, rivets, snap_points, FRAMES, PRINT_GROUPS, SNAP_TEST_HOLES
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/platycerium-mount/designs/mount.sc"
 
@@ -20,6 +20,9 @@ def main():
     p = P
     vol = volumes()
     sr = json.load(open("print/slice_result.json")) if os.path.exists("print/slice_result.json") else {"parts": {}}
+    nsnap = len(snap_points(p)); ns = nsnap + p["snap_spare"]
+    snap_len = vol["Snap"][1]["max"][2] - vol["Snap"][1]["min"][2]
+    holes = "、".join(f"φ{d:g}" for d in SNAP_TEST_HOLES)
     frame_names = {"Frame_Top": "上", "Frame_L": "左", "Frame_R": "右", "Frame_LL": "左下", "Frame_LR": "右下", "Frame_B": "下の先"}
     group = lambda g: "、".join(frame_names[n] for row in PRINT_GROUPS[g] for n in row)
     parts = [
@@ -30,15 +33,18 @@ def main():
         ("cross", "十字の連結板", size(vol["Cross"][1]), vol["Cross"][0], "板側を下"),
         ("frame_a", f"表の枠 ({group('frame_a')})", "", sum(vol[n][0] for row in PRINT_GROUPS["frame_a"] for n in row), "飾りを上"),
         ("frame_b", f"表の枠 ({group('frame_b')})", "", sum(vol[n][0] for row in PRINT_GROUPS["frame_b"] for n in row), "飾りを上"),
-        ("pins", f"ピン {p['pin_count']} 本 + ダボ 8 本", f"φ{p['pin_head']:g} × {p['pin_len']:g}、φ{p['dowel_d']:g} × {2*p['dowel_depth'] - 1:g}",
-         vol["Pin"][0]*p["pin_count"] + vol["Dowel"][0]*8, "立てる"),
+        ("pins", f"ピン {p['pin_count']} 本 + ダボ 8 本 + スナップ {ns} 本", f"φ{p['pin_head']:g} × {p['pin_len']:g}、φ{p['dowel_d']:g} × {2*p['dowel_depth'] - 1:g}、φ{2*p['rivet_a']:g} × {snap_len:.0f}",
+         vol["Pin"][0]*p["pin_count"] + vol["Dowel"][0]*8 + vol["Snap"][0]*ns, "立てる (ブリム付き)"),
+        ("snap_test", f"スナップの試し片 2 枚 + スナップ {len(SNAP_TEST_HOLES)} 本", "",
+         vol["SnapTestBoard"][0] + vol["SnapTestFrame"][0] + vol["Snap"][0]*len(SNAP_TEST_HOLES), "片は平置き (皿を上)、スナップは立てる (ブリム付き)"),
     ]
     rows, total_m, total_g = [], 0, 0
+    total_parts = [k for k, *_ in parts if k != "snap_test"]
     for k, name, sz, v, pose in parts:
         s = sr["parts"].get(k)
         tm = f"{s['minutes']//60} 時間 {s['minutes']%60} 分" if s else "-"
         gr = f"{s['grams']} g" if s else "-"
-        if s:
+        if s and k in total_parts:
             total_m += s["minutes"]; total_g += s["grams"]
         rows.append(f"| `{k}` | {name} | {sz + ' mm' if sz else '-'} | {v:.1f} cm³ | {pose} | {tm} | {gr} |")
     proc = sr.get("process_overrides", {})
@@ -84,9 +90,22 @@ A1 mini に収まるよう板は 4 枚、枠は 6 本に分けて刷る。屋外
 1. 4 枚の板の突き合わせ面のダボ穴 (φ{p['dowel_hole']:g} × 深さ {p['dowel_depth']:g}、1 辺に 2 つ) にダボを差して並べる。
 2. 裏の十字の連結板をつなぎ目に当て、表から M3 × 16 の皿ボルト (ISO 10642) を 8 本通す。各板に 2 本ずつ、つなぎ目から {p['arm_w']/4:g} mm。
 3. 連結板の壁側の六角の凹みに M3 ナットを入れて締める。ボルトの長さは板 {p['T']:g} + 連結板 {p['arm_t']:g} = 16 mm でちょうど合う。
-4. 表の枠 6 本を、外周を板の縁にそろえて接着する (屋外なら 2 液のエポキシ)。枠は板のつなぎ目をまたぐ位置で分けてあるので、つなぎ目の補強にもなる。
+4. 表の枠 6 本を、外周を板の縁にそろえて置き、スナップ {nsnap} 本 (枠 1 本に 2 本) を表から押し込む。返しが板の裏で開いて止まる。
+   外すときは、裏から返しの割れ目をつまんで押し戻す。枠は板のつなぎ目をまたぐ位置で分けてあるので、つなぎ目の補強にもなる。
 5. 壁のネジ 2 本 (左右 {2*p['key_x']:g} mm 間隔) にキーホールを掛け、{p['key_slot']:g} mm 下げる。
    使えるネジは頭 φ{p['key_head'] - 0.5:g} 以下、頭の厚さ {p['rib_h'] - p['key_floor'] - p['key_neck_t']:g} mm 以下、首が壁から {p['key_neck_t']:g} mm 以上出ているもの。
+
+## スナップ
+
+枠は接着せず、鋲のうち {nsnap} 個を押し込み式のピン (スナップ) にして留める。頭は飾りの鋲と同じ形 (φ{2*p['rivet_a']:g}) で、
+下の 45° の円錐が枠の皿に座る。軸 φ{p['snap_shaft']:g} は枠と板の穴 φ{p['snap_hole']:g} を通り、先の返しが板の裏で
+穴の縁に {p['snap_catch']:g} mm 掛かる。返しは先から {p['snap_slot_len']:g} mm の割れ目 (幅 {p['snap_slot']:g} mm) で閉じて穴を通る。
+位置は、枠の部品ごとにいちばん離れた 2 つの鋲のうち、裏のリブ、つなぎ目、キーホールの台座に返しが当たらないもの。
+
+はめあいはプリンタで変わるので、先に `snap_test` を刷って確かめる。
+板と同じ厚さ ({p['T']:g} mm) の片と、枠と同じ厚さで皿の付いた片に、左から {holes} の穴がある (左の手前の角を落としてある)。
+2 枚を重ねてスナップを押し込み、ちょうどよく止まって抜けない穴の径を `snap_hole` にする。
+どの穴でも返しが掛からなければ `snap_catch` を大きく、押し込めなければ小さくする。
 
 ## 設計の決めごと
 
@@ -95,19 +114,21 @@ A1 mini に収まるよう板は 4 枚、枠は 6 本に分けて刷る。屋外
 - 六角穴は、つなぎ目から {p['arm_w']/2:g} mm (腕の幅の半分) 以内には開けない。連結板の腕でふさがるため。
 - 裏の格子のリブは楕円の外だけ。楕円の中を通すと六角穴をふさぐ。楕円のまわりは輪のリブで囲む。
 - 板は表を下にして刷るので、表の飾りのうち盛り上げるもの (枠と鋲) は別部品にし、飾りを上にして刷る。図柄は板の表に彫り込む。
+- 枠に板へ伸びる爪を付けると、飾りを上にして刷ったときに宙に浮くので、別部品のスナップで留める。スナップは返しを下にして立てて刷り、どこも 45° より寝た面がない。
 - 外形の大きさは変えず、枠と図柄の分だけ水苔の楕円を小さくした ({2*p['ell_a']:g} × {2*p['ell_b']:g} mm)。楕円の中心はつなぎ目の交点に置き、ピンがつなぎ目から 6 mm 以上離れるよう {p['pin_count']} 本にした。
 - `gen.py` は、ピンがつなぎ目、枠、皿穴に近すぎるとき、図柄が枠やピンにかかるとき、水抜きが枠の下に入るとき、キーホールの台座が外形からはみ出すときに止まる。
 
 ## 印刷
 
 `print/` の 3MF は、刷る向きにしてベッドの真ん中に置いてある。`print/sliced/` は Bambu Studio でスライス済みの 3MF
-({settings}、サポートなし)。板は 1 枚ずつ、枠は 3 本ずつ、ピンとダボは 1 枚にまとめて刷る。
+({settings}、サポートなし)。板は 1 枚ずつ、枠は 3 本ずつ、ピンとダボとスナップは 1 枚にまとめて刷る。
 
 | 部品 | 中身 | 大きさ | 体積 (中まで埋めた場合) | 向き | 印刷時間 | フィラメント |
 |---|---|---|---|---|---|---|
 {chr(10).join(rows)}
 
-合計 {total_m//60} 時間 {total_m%60} 分、{total_g:.0f} g。ほかに M3 × 16 の皿ボルトとナットが 8 組と、枠の接着剤が要る。
+合計 {total_m//60} 時間 {total_m%60} 分、{total_g:.0f} g (試し片を除く)。ほかに M3 × 16 の皿ボルトとナットが 8 組要る。
+スナップ ({ns} 本、予備 {p['snap_spare']} 本を含む) は細く背が高いので、ピンの板と試し片はブリムを付けて刷る。
 
 まだ実物で印刷していない。ピンと穴、ダボと穴のはめあいは、1 組刷ってから `pin_hole`、`dowel_hole` で合わせる。
 彫り込みのシダの小葉は幅 1.2〜2 mm なので、刷って細かさが足りなければ `frond_slots` の幅を広げる。

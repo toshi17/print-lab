@@ -8,10 +8,12 @@
 表の上辺に沿ってシダの葉、下にクローバー (三つ葉) を彫る。外周には鋲の付いた枠 (別部品) を重ねる。
 裏は外周のリブ、楕円を囲む輪のリブ、その外の格子のリブで、壁から rib_h 浮かせる。
 板は 4 分割: 縦は中心、横は上から Ytop。突き合わせ面のダボで位置を合わせ、裏の十字の連結板に M3 皿ボルトで留める。
-ナットは連結板の壁側の六角の凹みに入れる。枠は 6 分割で、板のつなぎ目をまたぐ位置で分け、表に接着する。
+ナットは連結板の壁側の六角の凹みに入れる。枠は 6 分割で、板のつなぎ目をまたぐ位置で分ける。
+枠は、鋲のうち部品ごとに 2 つを押し込み式のスナップにして留める (枠と板に穴、裏で返しが掛かる)。
 
 部品: plate_tr / plate_tl / plate_br / plate_bl = 板 (表を下にして刷る)、cross = 十字の連結板、
-frame_a / frame_b = 表の枠 (3 本ずつ、飾りを上にして刷る)、pins = テグス用のピンとダボ (1 枚にまとめて刷る)。
+frame_a / frame_b = 表の枠 (3 本ずつ、飾りを上にして刷る)、pins = テグス用のピン、ダボ、スナップ (1 枚にまとめて刷る)、
+snap_test = スナップのはめあいの試し片。
 
 使い方: python3 gen.py scripts                       mount.json (全体) を書く
         python3 gen.py print scripts <eval の JSON>   部品の外形から、刷る向きにして 3MF を書き出すスクリプトを書く"""
@@ -40,6 +42,14 @@ P = dict(
     ridge_in=3.0, ridge_out=11.0, ridge_t=1.5,  # 盛り上がり: 外周から ridge_in..ridge_out、厚さ
     rivet_a=2.8, rivet_h=1.4, rivet_pitch=24.0,  # 鋲の半径と高さ、おおよその間隔 (外周から frame_w/2)
     frame_cut_x=70.0, frame_cut_y=20.0, frame_cut_xb=40.0,  # 枠を分ける位置 (上の両脇、横のつなぎ目の下、下の両脇)
+    # 枠を留めるスナップピン: 鋲のうち枠 1 本に 2 つを、表から枠と板に押し込んで裏で返しが掛かるピンにする
+    snap_hole=3.6,    # 枠と板の穴
+    snap_shaft=3.4,   # ピンの軸
+    snap_catch=0.35,  # 返しが穴の縁に掛かる幅 (半径で)
+    snap_barb=2.5,    # 返しの長さ (先から)
+    snap_slot=1.2, snap_slot_len=8.0,  # 軸の割れ目の幅と長さ (先から)
+    snap_slack=0.2,   # 返しと板の裏の間の遊び
+    snap_spare=2,     # 予備の本数
     # 彫り込み
     engrave=1.0,      # 深さ
     frond_off=10.0,   # シダの茎の、枠の内側からの距離
@@ -70,8 +80,16 @@ FRAMES = {   # 枠の部品: (名前, 範囲 [xmin, xmax, ymin, ymax] の式)
     "Frame_B": ("-frame_cut_xb", "frame_cut_xb", "Ytop - H - 10 mm", "-frame_cut_y"),
 }
 PRINT_GROUPS = {"frame_a": [["Frame_L", "Frame_R", "Frame_Top"]], "frame_b": [["Frame_LL", "Frame_LR"], ["Frame_B"]]}
-PARTS = ("plate_tr", "plate_tl", "plate_br", "plate_bl", "cross", "frame_a", "frame_b", "pins")
+PARTS = ("plate_tr", "plate_tl", "plate_br", "plate_bl", "cross", "frame_a", "frame_b", "pins", "snap_test")
+SNAP_TEST_HOLES = (3.5, 3.6, 3.7)   # 試し片の穴 (左から)
 LENGTHS = [k for k, v in P.items() if isinstance(v, float)]
+
+def regions(p):
+    """枠の部品の範囲 (FRAMES を数で)。"""
+    W, Yt, H, Ls = p["W"], p["Ytop"], p["H"], p["Ls"]
+    cx, cy, cb = p["frame_cut_x"], p["frame_cut_y"], p["frame_cut_xb"]
+    return {"Frame_Top": (-cx, cx, Yt - Ls, Yt + 10), "Frame_L": (-W, -cx, -cy, Yt + 10), "Frame_R": (cx, W, -cy, Yt + 10),
+            "Frame_LL": (-W, -cb, Yt - H - 10, -cy), "Frame_LR": (cb, W, Yt - H - 10, -cy), "Frame_B": (-cb, cb, Yt - H - 10, -cy)}
 
 def S(_cmd, **params): return dict(command=_cmd, params=params)
 def script(cmds): return {"commands": cmds}
@@ -126,6 +144,32 @@ def rivets(p):
     right = resample(r[:k + 1], p["rivet_pitch"]) + resample(r[k:], p["rivet_pitch"])
     left = [(-x, y) for x, y in right if x > 1e-6]
     return right + left + [r[-1]]
+
+def snap_free(p, x, y):
+    """スナップの返しが、裏のリブ、つなぎ目、キーホールの台座に当たらないか。"""
+    barb = p["snap_hole"]/2 + p["snap_catch"]
+    if min(abs(x), abs(y)) - p["snap_hole"]/2 < 6:
+        return False
+    for g in p["rib_x"]:
+        if abs(abs(x) - g) < p["rib_w"]/2 + barb + 0.5: return False
+    for g in p["rib_y"]:
+        if abs(abs(y) - g) < p["rib_w"]/2 + barb + 0.5: return False
+    if abs(abs(x) - p["key_x"]) < p["key_boss_w"]/2 + barb + 0.5 and abs(y - p["key_y"]) < p["key_boss_h"]/2 + barb + 0.5:
+        return False
+    return True
+
+def snaps(p):
+    """枠の部品ごとに、いちばん離れた 2 つの鋲をスナップにする。{部品: [(x, y), (x, y)]}"""
+    out = {}
+    for name, (x0, x1, y0, y1) in regions(p).items():
+        m = p["rivet_a"] + 2
+        c = [(x, y) for x, y in rivets(p) if x0 + m < x < x1 - m and y0 + m < y < y1 - m and snap_free(p, x, y)]
+        if len(c) < 2:
+            raise SystemExit(f"{name}: no room for two snaps")
+        out[name] = list(max(((a, b) for a in c for b in c), key=lambda t: math.dist(*t)))
+    return out
+
+def snap_points(p): return [q for v in snaps(p).values() for q in v]
 
 def frond_slots(p):
     """右のシダの葉: 茎 (上辺の弧と同じ中心の弧) と小葉の溝の両端と幅。左は鏡に映す。"""
@@ -322,6 +366,9 @@ def mount(p=P):
             c.append(S("solid.cylinder", diameter="dowel_hole", height="2*dowel_depth", base=[f"{s}dowel_h{i}", "-dowel_depth", "T/2"], axis="Y",
                        operation="cut", targets=Q, name=f"DowelH{i}{'L' if s else 'R'}"))
 
+    for i, (x, y) in enumerate(snap_points(p), 1):
+        c.append(S("solid.cylinder", diameter="snap_hole", height="T + 2 mm", base=[r4(x), r4(y), "-1 mm"], operation="cut", targets=Q, name=f"SnapHoleB{i}"))
+
     # 十字の連結板: ボルトの穴と、壁側にナットの六角の凹み
     c += [S("solid.box", length="arm_w", width="arm_len", height="arm_t", center=[0, 0, "T + arm_t/2"], operation="new", body_name="Cross", name="CrossV"),
           S("solid.box", length="arm_len", width="arm_w", height="arm_t", center=[0, 0, "T + arm_t/2"], operation="join", targets=["Cross"], name="CrossH"),
@@ -341,11 +388,20 @@ def mount(p=P):
     c += band("Frame", "-frame_t", "frame_t", "0", "frame_w", "FrameBase")
     c += band("Ridge", "-frame_t - ridge_t", "ridge_t", "ridge_in", "ridge_out", "Ridge")
     c.append(S("solid.combine", target="Frame", tools=["Ridge"], operation="join", name="RidgeJoin"))
+    sp = snap_points(p)
     for i, (x, y) in enumerate(rivets(p), 1):
+        if any(math.dist((x, y), q) < 1e-6 for q in sp):
+            continue
         c.append(S("solid.sphere", radius="rivet_r", center=[r4(x), r4(y), "-frame_t - ridge_t - rivet_h + rivet_r"], operation="join",
                    targets=["Frame"], name=f"Rivet{i}"))
     c.append(S("solid.box", length="W + 20 mm", width="H + 20 mm", height="10 mm", center=[0, "Ytop - H/2", "5 mm"], operation="cut",
                targets=["Frame"], name="FrameTrim"))
+    # スナップの穴: 枠に穴と頭の入る 45° の皿
+    for i, (x, y) in enumerate(sp, 1):
+        c += [S("solid.cylinder", diameter="snap_hole", height="frame_t + ridge_t + 2 mm", base=[r4(x), r4(y), "-frame_t - ridge_t - 1 mm"],
+                operation="cut", targets=["Frame"], name=f"SnapHoleF{i}"),
+              S("solid.cone", radius="rivet_a + 0.1 mm", top_radius="snap_hole/2", height="rivet_a + 0.1 mm - snap_hole/2",
+                base=[r4(x), r4(y), "-frame_t - ridge_t"], operation="cut", targets=["Frame"], name=f"SnapSinkF{i}")]
     # 枠を 6 つに分ける: 写しを範囲の箱で切り取る (最後の 1 つは元の体)
     names = list(FRAMES)
     for k, name in enumerate(names):
@@ -368,6 +424,45 @@ def mount(p=P):
             operation="join", targets=["Pin"], name="PinCap"),
           S("solid.cylinder", diameter="dowel_d", height="dowel_len", base=[px, 30, 0], operation="new", body_name="Dowel", name="DowelBody"),
           S("solid.chamfer", edges=[[px + p["dowel_d"]/2, 30, 0], [px + p["dowel_d"]/2, 30, 2*p["dowel_depth"] - 1]], distance=0.5, body="Dowel", name="DowelChamfer")]
+    c += snap_pin(px, -30)
+    c += snap_test(px + 40, 0)
+    return c
+
+def snap_pin(x, y, name="Snap"):
+    """スナップピンを立てた向き (先が下、Z=0) で作る。先から: 返し (円錐)、軸、頭の下の 45° の円錐、丸い頭。
+    頭の円錐は枠の皿より 0.1 mm 細いので、0.1 mm 沈んで座る。軸の長さは、そこから板の裏までと遊び。
+    先から snap_slot_len まで割れ目を入れ、返しが穴を通るときに閉じる。"""
+    shaft = "T + frame_t + ridge_t - (rivet_a - snap_shaft/2) - 0.1 mm + snap_slack"
+    z_cone = f"snap_barb + {shaft}"
+    z_top = f"{z_cone} + rivet_a - snap_shaft/2"
+    return [
+        S("solid.cone", radius="snap_shaft/2 - 0.4 mm", top_radius="snap_hole/2 + snap_catch", height="snap_barb", base=[x, y, 0],
+          operation="new", body_name=name, name=f"{name}Barb"),
+        S("solid.cylinder", diameter="snap_shaft", height=shaft, base=[x, y, "snap_barb"], operation="join", targets=[name], name=f"{name}Shaft"),
+        S("solid.cone", radius="snap_shaft/2", top_radius="rivet_a", height="rivet_a - snap_shaft/2", base=[x, y, z_cone],
+          operation="join", targets=[name], name=f"{name}Cone"),
+        S("solid.sphere", radius="rivet_r", center=[x, y, f"{z_top} + rivet_h - rivet_r"], operation="new", body_name=f"{name}Dome", name=f"{name}DomeBall"),
+        S("solid.box", length="10 mm", width="10 mm", height="10 mm", center=[x, y, f"{z_top} + 5 mm"],
+          operation="intersect", targets=[f"{name}Dome"], name=f"{name}DomeTrim"),
+        S("solid.combine", target=name, tools=[f"{name}Dome"], operation="join", name=f"{name}DomeJoin"),
+        S("solid.box", length="snap_slot", width="10 mm", height="snap_slot_len + 1 mm", center=[x, y, "snap_slot_len/2 - 0.5 mm"],
+          operation="cut", targets=[name], name=f"{name}Slot"),
+    ]
+
+def snap_test(x, y):
+    """はめあいの試し片: 板と同じ厚さの片と、枠と同じ厚さで皿の付いた片に、SNAP_TEST_HOLES の穴を左から並べる。
+    左の手前の角を落として向きの目印にする。"""
+    c = []
+    for body, h in (("SnapTestBoard", "T"), ("SnapTestFrame", "frame_t + ridge_t")):
+        yy = y if body == "SnapTestBoard" else y + 20
+        c += [S("solid.box", length="44 mm", width="14 mm", height=h, center=[x, yy, f"({h})/2"], operation="new", body_name=body, name=f"{body}Block"),
+              S("solid.chamfer", edges=[[x - 22, yy - 7, 1]], distance=3, body=body, name=f"{body}Mark")]
+        for i, d in enumerate(SNAP_TEST_HOLES):
+            hx = x + (i - 1)*13
+            c.append(S("solid.cylinder", diameter=f"{d} mm", height=f"{h} + 2 mm", base=[hx, yy, "-1 mm"], operation="cut", targets=[body], name=f"{body}Hole{i+1}"))
+            if body == "SnapTestFrame":
+                c.append(S("solid.cone", radius="rivet_a + 0.1 mm", top_radius=f"{d/2} mm", height=f"rivet_a + 0.1 mm - {d/2} mm",
+                           base=[hx, yy, h], axis=[0, 0, -1], operation="cut", targets=[body], name=f"{body}Sink{i+1}"))
     return c
 
 # ---- 印刷用 ----
@@ -414,7 +509,7 @@ def print_pose(part, bbox, p=P):
         rows = PRINT_GROUPS[part]
         layout = [[(n, n == "Frame_Top") for n in row] for row in rows]
         return place_rows(layout, bbox, True) + [S("file.export", path=f"print/{part}.3mf", bodies=[n for row in rows for n in row])]
-    # ピンは 5 列、ダボは 1 列に並べる
+    # ピンは 5 列、ダボとスナップは 1 列ずつに並べる (snap_test は試し片とスナップ 3 本)
     px = p["W"]/2 + 40
     cols, pitch = 5, p["pin_head"] + 5
     rows = p["pin_count"] // cols
@@ -425,7 +520,20 @@ def print_pose(part, bbox, p=P):
          S("solid.pattern.rectangular", bodies=["Pin"], dir1=[1, 0, 0], count1=cols, spacing1=pitch, dir2=[0, 1, 0], count2=rows, spacing2=pitch),
          S("solid.move", bodies=["Dowel"], translate=[BED/2 - 3.5*dp - px, y0 - 20 - 30, 0]),
          S("solid.pattern.rectangular", bodies=["Dowel"], dir1=[1, 0, 0], count1=8, spacing1=dp)]
-    bodies = ["Pin"] + [f"Pin ({i})" for i in range(2, p["pin_count"] + 1)] + ["Dowel"] + [f"Dowel ({i})" for i in range(2, 9)]
+    ns = len(snap_points(p)) + p["snap_spare"]
+    sp = 2*p["rivet_a"] + 3
+    if part == "snap_test":
+        tx = px + 40
+        c = [S("solid.move", bodies=["SnapTestBoard"], translate=[BED/2 - tx, 100, 0]),
+             S("solid.move", bodies=["SnapTestFrame"], translate=[BED/2 - tx, 80 - 20, 0]),
+             S("solid.move", bodies=["Snap"], translate=[BED/2 - 13 - px, 55 + 30, 0]),
+             S("solid.pattern.rectangular", bodies=["Snap"], dir1=[1, 0, 0], count1=len(SNAP_TEST_HOLES), spacing1=13)]
+        return c + [S("file.export", path="print/snap_test.3mf",
+                      bodies=["SnapTestBoard", "SnapTestFrame", "Snap"] + [f"Snap ({i})" for i in range(2, len(SNAP_TEST_HOLES) + 1)])]
+    c += [S("solid.move", bodies=["Snap"], translate=[BED/2 - (ns - 1)*sp/2 - px, 40 + 30, 0]),
+          S("solid.pattern.rectangular", bodies=["Snap"], dir1=[1, 0, 0], count1=ns, spacing1=sp)]
+    bodies = (["Pin"] + [f"Pin ({i})" for i in range(2, p["pin_count"] + 1)] + ["Dowel"] + [f"Dowel ({i})" for i in range(2, 9)]
+              + ["Snap"] + [f"Snap ({i})" for i in range(2, ns + 1)])
     return c + [S("file.export", path="print/pins.3mf", bodies=bodies)]
 
 # ---- 確かめ ----
@@ -459,6 +567,7 @@ def check_params(p):
                 raise SystemExit(f"pin at ({x:.1f}, {y:.1f}) is too close to the bolt at ({bx}, {by})")
     if p["pin_a"] - p["pin_hole"]/2 < p["ell_a"] + 1 or p["pin_b"] - p["pin_hole"]/2 < p["ell_b"] + 1:
         raise SystemExit("pin holes overlap the hex field")
+    snaps(p)   # 枠の部品ごとに 2 つ置けなければ止まる
     slots, boss = frond_slots(p)
     for (a, b, w) in slots:
         for q in (a, b):

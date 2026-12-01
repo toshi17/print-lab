@@ -13,7 +13,7 @@ def snap(out, camera, w=520, h=560, hide=()):
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     from PIL import Image
-    loose = ("Pin", "Dowel")
+    loose = ("Pin", "Dowel", "Snap", "SnapTestBoard", "SnapTestFrame")
     with tempfile.TemporaryDirectory() as d:
         front, back, iso = (os.path.join(d, f"{k}.png") for k in ("front", "back", "iso"))
         snap(front, {"target": [0, 0, 8], "yaw": 3.1416, "pitch": -1.45, "distance": 520}, hide=loose)   # 表 (下から見上げる)

@@ -64,6 +64,34 @@
    }
   },
   {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Snap"
+    ],
+    "translate": [
+     -115.9,
+     70,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Snap"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 14,
+    "spacing1": 8.6
+   }
+  },
+  {
    "command": "file.export",
    "params": {
     "path": "print/pins.3mf",
@@ -95,7 +123,21 @@
      "Dowel (5)",
      "Dowel (6)",
      "Dowel (7)",
-     "Dowel (8)"
+     "Dowel (8)",
+     "Snap",
+     "Snap (2)",
+     "Snap (3)",
+     "Snap (4)",
+     "Snap (5)",
+     "Snap (6)",
+     "Snap (7)",
+     "Snap (8)",
+     "Snap (9)",
+     "Snap (10)",
+     "Snap (11)",
+     "Snap (12)",
+     "Snap (13)",
+     "Snap (14)"
     ]
    }
   }

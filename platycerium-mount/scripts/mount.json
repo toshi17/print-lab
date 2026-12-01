@@ -227,6 +227,55 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "snap_hole",
+    "expression": "3.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_shaft",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_catch",
+    "expression": "0.35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_barb",
+    "expression": "2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_slot",
+    "expression": "1.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_slot_len",
+    "expression": "8.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "snap_slack",
+    "expression": "0.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "engrave",
     "expression": "1.0 mm"
    }
@@ -3784,6 +3833,246 @@
    }
   },
   {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     19.2349,
+     116.6125,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     -19.2349,
+     116.6125,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     -103.0,
+     122.2693,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     -97.8791,
+     28.8404,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     103.0,
+     122.2693,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     97.8791,
+     28.8404,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     -74.7787,
+     -37.3548,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     -49.7966,
+     -76.9535,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     74.7787,
+     -37.3548,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     49.7966,
+     -76.9535,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     34.7168,
+     -94.8915,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "T + 2 mm",
+    "base": [
+     -34.7168,
+     -94.8915,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "SnapHoleB12"
+   }
+  },
+  {
    "command": "solid.box",
    "params": {
     "length": "arm_w",
@@ -4760,22 +5049,6 @@
    "params": {
     "radius": "rivet_r",
     "center": [
-     19.2349,
-     116.6125,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet2"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
      40.1403,
      111.11,
      "-frame_t - ridge_t - rivet_h + rivet_r"
@@ -4817,22 +5090,6 @@
      "Frame"
     ],
     "name": "Rivet5"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
-     103.0,
-     122.2693,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet6"
    }
   },
   {
@@ -4888,22 +5145,6 @@
    "params": {
     "radius": "rivet_r",
     "center": [
-     97.8791,
-     28.8404,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet10"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
      92.1963,
      6.1054,
      "-frame_t - ridge_t - rivet_h + rivet_r"
@@ -4936,22 +5177,6 @@
    "params": {
     "radius": "rivet_r",
     "center": [
-     74.7787,
-     -37.3548,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet13"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
      63.1874,
      -57.7218,
      "-frame_t - ridge_t - rivet_h + rivet_r"
@@ -4968,38 +5193,6 @@
    "params": {
     "radius": "rivet_r",
     "center": [
-     49.7966,
-     -76.9535,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet15"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
-     34.7168,
-     -94.8915,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet16"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
      18.0722,
      -111.3879,
      "-frame_t - ridge_t - rivet_h + rivet_r"
@@ -5009,22 +5202,6 @@
      "Frame"
     ],
     "name": "Rivet17"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
-     -19.2349,
-     116.6125,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet18"
    }
   },
   {
@@ -5081,22 +5258,6 @@
     "radius": "rivet_r",
     "center": [
      -103.0,
-     122.2693,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet22"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
-     -103.0,
      98.8268,
      "-frame_t - ridge_t - rivet_h + rivet_r"
     ],
@@ -5144,22 +5305,6 @@
    "params": {
     "radius": "rivet_r",
     "center": [
-     -97.8791,
-     28.8404,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet26"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
      -92.1963,
      6.1054,
      "-frame_t - ridge_t - rivet_h + rivet_r"
@@ -5192,22 +5337,6 @@
    "params": {
     "radius": "rivet_r",
     "center": [
-     -74.7787,
-     -37.3548,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet29"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
      -63.1874,
      -57.7218,
      "-frame_t - ridge_t - rivet_h + rivet_r"
@@ -5217,38 +5346,6 @@
      "Frame"
     ],
     "name": "Rivet30"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
-     -49.7966,
-     -76.9535,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet31"
-   }
-  },
-  {
-   "command": "solid.sphere",
-   "params": {
-    "radius": "rivet_r",
-    "center": [
-     -34.7168,
-     -94.8915,
-     "-frame_t - ridge_t - rivet_h + rivet_r"
-    ],
-    "operation": "join",
-    "targets": [
-     "Frame"
-    ],
-    "name": "Rivet32"
    }
   },
   {
@@ -5299,6 +5396,426 @@
      "Frame"
     ],
     "name": "FrameTrim"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     19.2349,
+     116.6125,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF1"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     19.2349,
+     116.6125,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     -19.2349,
+     116.6125,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF2"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     -19.2349,
+     116.6125,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     -103.0,
+     122.2693,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF3"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     -103.0,
+     122.2693,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     -97.8791,
+     28.8404,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF4"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     -97.8791,
+     28.8404,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     103.0,
+     122.2693,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF5"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     103.0,
+     122.2693,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     97.8791,
+     28.8404,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF6"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     97.8791,
+     28.8404,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     -74.7787,
+     -37.3548,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF7"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     -74.7787,
+     -37.3548,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     -49.7966,
+     -76.9535,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF8"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     -49.7966,
+     -76.9535,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     74.7787,
+     -37.3548,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF9"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     74.7787,
+     -37.3548,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     49.7966,
+     -76.9535,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF10"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     49.7966,
+     -76.9535,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     34.7168,
+     -94.8915,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF11"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     34.7168,
+     -94.8915,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_hole",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     -34.7168,
+     -94.8915,
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapHoleF12"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "snap_hole/2",
+    "height": "rivet_a + 0.1 mm - snap_hole/2",
+    "base": [
+     -34.7168,
+     -94.8915,
+     "-frame_t - ridge_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "SnapSinkF12"
    }
   },
   {
@@ -5579,6 +6096,351 @@
     "distance": 0.5,
     "body": "Dowel",
     "name": "DowelChamfer"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "snap_shaft/2 - 0.4 mm",
+    "top_radius": "snap_hole/2 + snap_catch",
+    "height": "snap_barb",
+    "base": [
+     150.0,
+     -30,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Snap",
+    "name": "SnapBarb"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "snap_shaft",
+    "height": "T + frame_t + ridge_t - (rivet_a - snap_shaft/2) - 0.1 mm + snap_slack",
+    "base": [
+     150.0,
+     -30,
+     "snap_barb"
+    ],
+    "operation": "join",
+    "targets": [
+     "Snap"
+    ],
+    "name": "SnapShaft"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "snap_shaft/2",
+    "top_radius": "rivet_a",
+    "height": "rivet_a - snap_shaft/2",
+    "base": [
+     150.0,
+     -30,
+     "snap_barb + T + frame_t + ridge_t - (rivet_a - snap_shaft/2) - 0.1 mm + snap_slack"
+    ],
+    "operation": "join",
+    "targets": [
+     "Snap"
+    ],
+    "name": "SnapCone"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     150.0,
+     -30,
+     "snap_barb + T + frame_t + ridge_t - (rivet_a - snap_shaft/2) - 0.1 mm + snap_slack + rivet_a - snap_shaft/2 + rivet_h - rivet_r"
+    ],
+    "operation": "new",
+    "body_name": "SnapDome",
+    "name": "SnapDomeBall"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "10 mm",
+    "width": "10 mm",
+    "height": "10 mm",
+    "center": [
+     150.0,
+     -30,
+     "snap_barb + T + frame_t + ridge_t - (rivet_a - snap_shaft/2) - 0.1 mm + snap_slack + rivet_a - snap_shaft/2 + 5 mm"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "SnapDome"
+    ],
+    "name": "SnapDomeTrim"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Snap",
+    "tools": [
+     "SnapDome"
+    ],
+    "operation": "join",
+    "name": "SnapDomeJoin"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "snap_slot",
+    "width": "10 mm",
+    "height": "snap_slot_len + 1 mm",
+    "center": [
+     150.0,
+     -30,
+     "snap_slot_len/2 - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Snap"
+    ],
+    "name": "SnapSlot"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "44 mm",
+    "width": "14 mm",
+    "height": "T",
+    "center": [
+     190.0,
+     0,
+     "(T)/2"
+    ],
+    "operation": "new",
+    "body_name": "SnapTestBoard",
+    "name": "SnapTestBoardBlock"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      168.0,
+      -7,
+      1
+     ]
+    ],
+    "distance": 3,
+    "body": "SnapTestBoard",
+    "name": "SnapTestBoardMark"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.5 mm",
+    "height": "T + 2 mm",
+    "base": [
+     177.0,
+     0,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestBoard"
+    ],
+    "name": "SnapTestBoardHole1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.6 mm",
+    "height": "T + 2 mm",
+    "base": [
+     190.0,
+     0,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestBoard"
+    ],
+    "name": "SnapTestBoardHole2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.7 mm",
+    "height": "T + 2 mm",
+    "base": [
+     203.0,
+     0,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestBoard"
+    ],
+    "name": "SnapTestBoardHole3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "44 mm",
+    "width": "14 mm",
+    "height": "frame_t + ridge_t",
+    "center": [
+     190.0,
+     20,
+     "(frame_t + ridge_t)/2"
+    ],
+    "operation": "new",
+    "body_name": "SnapTestFrame",
+    "name": "SnapTestFrameBlock"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      168.0,
+      13,
+      1
+     ]
+    ],
+    "distance": 3,
+    "body": "SnapTestFrame",
+    "name": "SnapTestFrameMark"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.5 mm",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     177.0,
+     20,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestFrame"
+    ],
+    "name": "SnapTestFrameHole1"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "1.75 mm",
+    "height": "rivet_a + 0.1 mm - 1.75 mm",
+    "base": [
+     177.0,
+     20,
+     "frame_t + ridge_t"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestFrame"
+    ],
+    "name": "SnapTestFrameSink1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.6 mm",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     190.0,
+     20,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestFrame"
+    ],
+    "name": "SnapTestFrameHole2"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "1.8 mm",
+    "height": "rivet_a + 0.1 mm - 1.8 mm",
+    "base": [
+     190.0,
+     20,
+     "frame_t + ridge_t"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestFrame"
+    ],
+    "name": "SnapTestFrameSink2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3.7 mm",
+    "height": "frame_t + ridge_t + 2 mm",
+    "base": [
+     203.0,
+     20,
+     "-1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestFrame"
+    ],
+    "name": "SnapTestFrameHole3"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "radius": "rivet_a + 0.1 mm",
+    "top_radius": "1.85 mm",
+    "height": "rivet_a + 0.1 mm - 1.85 mm",
+    "base": [
+     203.0,
+     20,
+     "frame_t + ridge_t"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "operation": "cut",
+    "targets": [
+     "SnapTestFrame"
+    ],
+    "name": "SnapTestFrameSink3"
    }
   }
  ]

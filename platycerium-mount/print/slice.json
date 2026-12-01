@@ -14,5 +14,18 @@
  "cross": {},
  "frame_a": {},
  "frame_b": {},
- "pins": {}
+ "pins": {
+  "process": {
+   "brim_type": "outer_only",
+   "brim_width": "4",
+   "brim_object_gap": "0.1"
+  }
+ },
+ "snap_test": {
+  "process": {
+   "brim_type": "outer_only",
+   "brim_width": "4",
+   "brim_object_gap": "0.1"
+  }
+ }
 }
