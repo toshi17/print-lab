@@ -6,7 +6,7 @@
 | モデル | 説明 | プレビュー |
 |---|---|---|
 | [slipper-rack](slipper-rack/) | 洗面台の扉の取っ手に掛けるスリッパラック。ラックをつないで縦に増やせる | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly.sc) |
-| [platycerium-mount](platycerium-mount/) | ビカクシダを壁に掛ける盾形の着生板。4 枚に分けて刷り、裏の十字の板でつなぐ (PETG) | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fplatycerium-mount%2Fdesigns%2Fmount.sc) |
+| [platycerium-mount](platycerium-mount/) | ビカクシダを壁に掛けるゴシックの盾の着生板。鋲を打った枠とシダの彫り込み。4 枚に分けて刷り、裏の十字の板でつなぐ (PETG) | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fplatycerium-mount%2Fdesigns%2Fmount.sc) |
 
 ## フォルダの中身
 

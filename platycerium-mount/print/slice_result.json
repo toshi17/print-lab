@@ -4,26 +4,26 @@
  "filament": "Generic PETG @BBL A1M",
  "parts": {
   "plate_tr": {
-   "minutes": 170,
-   "grams": 74.7,
+   "minutes": 160,
+   "grams": 70.2,
    "support_grams": 0.0,
    "support": false
   },
   "plate_tl": {
-   "minutes": 171,
-   "grams": 74.7,
+   "minutes": 159,
+   "grams": 70.2,
    "support_grams": 0.0,
    "support": false
   },
   "plate_br": {
-   "minutes": 137,
-   "grams": 58.1,
+   "minutes": 96,
+   "grams": 41.7,
    "support_grams": 0.0,
    "support": false
   },
   "plate_bl": {
-   "minutes": 137,
-   "grams": 58.1,
+   "minutes": 96,
+   "grams": 41.7,
    "support_grams": 0.0,
    "support": false
   },
@@ -33,9 +33,21 @@
    "support_grams": 0.0,
    "support": false
   },
+  "frame_a": {
+   "minutes": 54,
+   "grams": 22.7,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "frame_b": {
+   "minutes": 30,
+   "grams": 12.3,
+   "support_grams": 0.0,
+   "support": false
+  },
   "pins": {
-   "minutes": 49,
-   "grams": 11.6,
+   "minutes": 42,
+   "grams": 9.8,
    "support_grams": 0.0,
    "support": false
   }

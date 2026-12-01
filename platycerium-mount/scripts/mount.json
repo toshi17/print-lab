@@ -18,7 +18,7 @@
    "command": "parameters.add",
    "params": {
     "name": "Ls",
-    "expression": "150.0 mm"
+    "expression": "55.0 mm"
    }
   },
   {
@@ -31,6 +31,13 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "top_dip",
+    "expression": "18.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "T",
     "expression": "6.0 mm"
    }
@@ -38,22 +45,15 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "Rc",
-    "expression": "10.0 mm"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
     "name": "ell_a",
-    "expression": "75.0 mm"
+    "expression": "55.0 mm"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "ell_b",
-    "expression": "95.0 mm"
+    "expression": "70.0 mm"
    }
   },
   {
@@ -74,14 +74,14 @@
    "command": "parameters.add",
    "params": {
     "name": "pin_a",
-    "expression": "82.0 mm"
+    "expression": "62.0 mm"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "pin_b",
-    "expression": "102.0 mm"
+    "expression": "77.0 mm"
    }
   },
   {
@@ -130,14 +130,14 @@
    "command": "parameters.add",
    "params": {
     "name": "drain_x",
-    "expression": "10.0 mm"
+    "expression": "8.0 mm"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "drain_y",
-    "expression": "124.0 mm"
+    "expression": "104.0 mm"
    }
   },
   {
@@ -145,6 +145,111 @@
    "params": {
     "name": "drain_d",
     "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frame_w",
+    "expression": "14.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frame_t",
+    "expression": "2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ridge_in",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ridge_out",
+    "expression": "11.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ridge_t",
+    "expression": "1.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rivet_a",
+    "expression": "2.8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rivet_h",
+    "expression": "1.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rivet_pitch",
+    "expression": "24.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frame_cut_x",
+    "expression": "70.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frame_cut_y",
+    "expression": "20.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frame_cut_xb",
+    "expression": "40.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "engrave",
+    "expression": "1.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frond_off",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frond_x0",
+    "expression": "7.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "frond_x1",
+    "expression": "80.0 mm"
    }
   },
   {
@@ -186,7 +291,7 @@
    "command": "parameters.add",
    "params": {
     "name": "bolt_d",
-    "expression": "70.0 mm"
+    "expression": "50.0 mm"
    }
   },
   {
@@ -242,7 +347,7 @@
    "command": "parameters.add",
    "params": {
     "name": "key_y",
-    "expression": "105.0 mm"
+    "expression": "95.0 mm"
    }
   },
   {
@@ -360,6 +465,27 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "R_top",
+    "expression": "(W*W/16 + top_dip*top_dip)/(2*top_dip)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_top_c",
+    "expression": "Ytop - top_dip + R_top"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rivet_r",
+    "expression": "(rivet_a*rivet_a + rivet_h*rivet_h)/(2*rivet_h)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "dowel_len",
     "expression": "2*dowel_depth - 1 mm"
    }
@@ -399,12 +525,30 @@
   {
    "command": "solid.box",
    "params": {
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "T + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "0 + (T)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Board"
+    ],
+    "name": "BoardLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
     "length": "W",
-    "width": "Ls",
+    "width": "Ls + 10 mm",
     "height": "T",
     "center": [
      0,
-     "Ytop - Ls/2",
+     "Ytop - Ls/2 + 5 mm",
      "0 + (T)/2"
     ],
     "operation": "join",
@@ -415,27 +559,37 @@
    }
   },
   {
-   "command": "solid.fillet",
+   "command": "solid.cylinder",
    "params": {
-    "edges": [
-     [
-      110.0,
-      135.0,
-      3.0
-     ],
-     [
-      -110.0,
-      135.0,
-      3.0
-     ],
-     [
-      0,
-      -135.0,
-      3.0
-     ]
+    "radius": "R_top",
+    "height": "T + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "0 - 1 mm"
     ],
-    "radius": "Rc",
-    "name": "Corners"
+    "operation": "cut",
+    "targets": [
+     "Board"
+    ],
+    "name": "BoardDipR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top",
+    "height": "T + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "0 - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Board"
+    ],
+    "name": "BoardDipL"
    }
   },
   {
@@ -477,7 +631,7 @@
      ],
      "corner": [
       12.0,
-      105.0
+      80.0
      ]
     },
     "dimensions": {
@@ -496,7 +650,7 @@
       0
      ],
      "corner": [
-      85.0,
+      65.0,
       12.0
      ]
     },
@@ -517,26 +671,26 @@
     "profiles": [
      {
       "point": [
-       37.5,
-       47.5
+       27.5,
+       35.0
       ]
      },
      {
       "point": [
-       37.5,
-       -47.5
+       27.5,
+       -35.0
       ]
      },
      {
       "point": [
-       -37.5,
-       47.5
+       -27.5,
+       35.0
       ]
      },
      {
       "point": [
-       -37.5,
-       -47.5
+       -27.5,
+       -35.0
       ]
      }
     ],
@@ -562,8 +716,8 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     81.2985,
-     13.3137
+     61.2367,
+     12.0455
     ]
    }
   },
@@ -575,7 +729,7 @@
      "p1"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(7.5 deg)"
+    "value": "pin_a*cos(9.0 deg)"
    }
   },
   {
@@ -586,15 +740,15 @@
      "p1"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(7.5 deg)"
+    "value": "pin_b*sin(9.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     75.7581,
-     39.0337
+     55.2424,
+     34.9573
     ]
    }
   },
@@ -606,7 +760,7 @@
      "p2"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(22.5 deg)"
+    "value": "pin_a*cos(27.0 deg)"
    }
   },
   {
@@ -617,15 +771,15 @@
      "p2"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(22.5 deg)"
+    "value": "pin_b*sin(27.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     65.055,
-     62.0937
+     43.8406,
+     54.4472
     ]
    }
   },
@@ -637,7 +791,7 @@
      "p3"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(37.5 deg)"
+    "value": "pin_a*cos(45.0 deg)"
    }
   },
   {
@@ -648,15 +802,15 @@
      "p3"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(37.5 deg)"
+    "value": "pin_b*sin(45.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     49.9184,
-     80.922
+     28.1474,
+     68.6075
     ]
    }
   },
@@ -668,7 +822,7 @@
      "p4"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(52.5 deg)"
+    "value": "pin_a*cos(63.0 deg)"
    }
   },
   {
@@ -679,15 +833,15 @@
      "p4"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(52.5 deg)"
+    "value": "pin_b*sin(63.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     31.38,
-     94.2357
+     9.6989,
+     76.052
     ]
    }
   },
@@ -699,7 +853,7 @@
      "p5"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(67.5 deg)"
+    "value": "pin_a*cos(81.0 deg)"
    }
   },
   {
@@ -710,15 +864,15 @@
      "p5"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(67.5 deg)"
+    "value": "pin_b*sin(81.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     10.7031,
-     101.1274
+     61.2367,
+     -12.0455
     ]
    }
   },
@@ -730,7 +884,7 @@
      "p6"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(82.5 deg)"
+    "value": "pin_a*cos(9.0 deg)"
    }
   },
   {
@@ -741,15 +895,15 @@
      "p6"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(82.5 deg)"
+    "value": "pin_b*sin(9.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     81.2985,
-     -13.3137
+     55.2424,
+     -34.9573
     ]
    }
   },
@@ -761,7 +915,7 @@
      "p7"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(7.5 deg)"
+    "value": "pin_a*cos(27.0 deg)"
    }
   },
   {
@@ -772,15 +926,15 @@
      "p7"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(7.5 deg)"
+    "value": "pin_b*sin(27.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     75.7581,
-     -39.0337
+     43.8406,
+     -54.4472
     ]
    }
   },
@@ -792,7 +946,7 @@
      "p8"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(22.5 deg)"
+    "value": "pin_a*cos(45.0 deg)"
    }
   },
   {
@@ -803,15 +957,15 @@
      "p8"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(22.5 deg)"
+    "value": "pin_b*sin(45.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     65.055,
-     -62.0937
+     28.1474,
+     -68.6075
     ]
    }
   },
@@ -823,7 +977,7 @@
      "p9"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(37.5 deg)"
+    "value": "pin_a*cos(63.0 deg)"
    }
   },
   {
@@ -834,15 +988,15 @@
      "p9"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(37.5 deg)"
+    "value": "pin_b*sin(63.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     49.9184,
-     -80.922
+     9.6989,
+     -76.052
     ]
    }
   },
@@ -854,7 +1008,7 @@
      "p10"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(52.5 deg)"
+    "value": "pin_a*cos(81.0 deg)"
    }
   },
   {
@@ -865,15 +1019,15 @@
      "p10"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(52.5 deg)"
+    "value": "pin_b*sin(81.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     31.38,
-     -94.2357
+     -61.2367,
+     12.0455
     ]
    }
   },
@@ -885,7 +1039,7 @@
      "p11"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(67.5 deg)"
+    "value": "pin_a*cos(9.0 deg)"
    }
   },
   {
@@ -896,15 +1050,15 @@
      "p11"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(67.5 deg)"
+    "value": "pin_b*sin(9.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     10.7031,
-     -101.1274
+     -55.2424,
+     34.9573
     ]
    }
   },
@@ -916,7 +1070,7 @@
      "p12"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(82.5 deg)"
+    "value": "pin_a*cos(27.0 deg)"
    }
   },
   {
@@ -927,15 +1081,15 @@
      "p12"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(82.5 deg)"
+    "value": "pin_b*sin(27.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -81.2985,
-     13.3137
+     -43.8406,
+     54.4472
     ]
    }
   },
@@ -947,7 +1101,7 @@
      "p13"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(7.5 deg)"
+    "value": "pin_a*cos(45.0 deg)"
    }
   },
   {
@@ -958,15 +1112,15 @@
      "p13"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(7.5 deg)"
+    "value": "pin_b*sin(45.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -75.7581,
-     39.0337
+     -28.1474,
+     68.6075
     ]
    }
   },
@@ -978,7 +1132,7 @@
      "p14"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(22.5 deg)"
+    "value": "pin_a*cos(63.0 deg)"
    }
   },
   {
@@ -989,15 +1143,15 @@
      "p14"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(22.5 deg)"
+    "value": "pin_b*sin(63.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -65.055,
-     62.0937
+     -9.6989,
+     76.052
     ]
    }
   },
@@ -1009,7 +1163,7 @@
      "p15"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(37.5 deg)"
+    "value": "pin_a*cos(81.0 deg)"
    }
   },
   {
@@ -1020,15 +1174,15 @@
      "p15"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(37.5 deg)"
+    "value": "pin_b*sin(81.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -49.9184,
-     80.922
+     -61.2367,
+     -12.0455
     ]
    }
   },
@@ -1040,7 +1194,7 @@
      "p16"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(52.5 deg)"
+    "value": "pin_a*cos(9.0 deg)"
    }
   },
   {
@@ -1051,15 +1205,15 @@
      "p16"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(52.5 deg)"
+    "value": "pin_b*sin(9.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -31.38,
-     94.2357
+     -55.2424,
+     -34.9573
     ]
    }
   },
@@ -1071,7 +1225,7 @@
      "p17"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(67.5 deg)"
+    "value": "pin_a*cos(27.0 deg)"
    }
   },
   {
@@ -1082,15 +1236,15 @@
      "p17"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(67.5 deg)"
+    "value": "pin_b*sin(27.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -10.7031,
-     101.1274
+     -43.8406,
+     -54.4472
     ]
    }
   },
@@ -1102,7 +1256,7 @@
      "p18"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(82.5 deg)"
+    "value": "pin_a*cos(45.0 deg)"
    }
   },
   {
@@ -1113,15 +1267,15 @@
      "p18"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(82.5 deg)"
+    "value": "pin_b*sin(45.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -81.2985,
-     -13.3137
+     -28.1474,
+     -68.6075
     ]
    }
   },
@@ -1133,7 +1287,7 @@
      "p19"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(7.5 deg)"
+    "value": "pin_a*cos(63.0 deg)"
    }
   },
   {
@@ -1144,15 +1298,15 @@
      "p19"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(7.5 deg)"
+    "value": "pin_b*sin(63.0 deg)"
    }
   },
   {
    "command": "sketch.point",
    "params": {
     "point": [
-     -75.7581,
-     -39.0337
+     -9.6989,
+     -76.052
     ]
    }
   },
@@ -1164,7 +1318,7 @@
      "p20"
     ],
     "type": "horizontal",
-    "value": "pin_a*cos(22.5 deg)"
+    "value": "pin_a*cos(81.0 deg)"
    }
   },
   {
@@ -1175,131 +1329,7 @@
      "p20"
     ],
     "type": "vertical",
-    "value": "pin_b*sin(22.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.point",
-   "params": {
-    "point": [
-     -65.055,
-     -62.0937
-    ]
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p21"
-    ],
-    "type": "horizontal",
-    "value": "pin_a*cos(37.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p21"
-    ],
-    "type": "vertical",
-    "value": "pin_b*sin(37.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.point",
-   "params": {
-    "point": [
-     -49.9184,
-     -80.922
-    ]
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p22"
-    ],
-    "type": "horizontal",
-    "value": "pin_a*cos(52.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p22"
-    ],
-    "type": "vertical",
-    "value": "pin_b*sin(52.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.point",
-   "params": {
-    "point": [
-     -31.38,
-     -94.2357
-    ]
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p23"
-    ],
-    "type": "horizontal",
-    "value": "pin_a*cos(67.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p23"
-    ],
-    "type": "vertical",
-    "value": "pin_b*sin(67.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.point",
-   "params": {
-    "point": [
-     -10.7031,
-     -101.1274
-    ]
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p24"
-    ],
-    "type": "horizontal",
-    "value": "pin_a*cos(82.5 deg)"
-   }
-  },
-  {
-   "command": "sketch.dimension",
-   "params": {
-    "entities": [
-     "origin",
-     "p24"
-    ],
-    "type": "vertical",
-    "value": "pin_b*sin(82.5 deg)"
+    "value": "pin_b*sin(81.0 deg)"
    }
   },
   {
@@ -1318,7 +1348,7 @@
    "params": {
     "point": [
      6.0,
-     70.0
+     50.0
     ]
    }
   },
@@ -1348,7 +1378,7 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     70.0,
+     50.0,
      6.0
     ]
    }
@@ -1380,7 +1410,7 @@
    "params": {
     "point": [
      6.0,
-     -70.0
+     -50.0
     ]
    }
   },
@@ -1410,7 +1440,7 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     70.0,
+     50.0,
      -6.0
     ]
    }
@@ -1442,7 +1472,7 @@
    "params": {
     "point": [
      -6.0,
-     70.0
+     50.0
     ]
    }
   },
@@ -1472,7 +1502,7 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     -70.0,
+     -50.0,
      6.0
     ]
    }
@@ -1504,7 +1534,7 @@
    "params": {
     "point": [
      -6.0,
-     -70.0
+     -50.0
     ]
    }
   },
@@ -1534,7 +1564,7 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     -70.0,
+     -50.0,
      -6.0
     ]
    }
@@ -1576,8 +1606,8 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     10.0,
-     -124.0
+     8.0,
+     -104.0
     ]
    }
   },
@@ -1607,8 +1637,8 @@
    "command": "sketch.point",
    "params": {
     "point": [
-     -10.0,
-     -124.0
+     -8.0,
+     -104.0
     ]
    }
   },
@@ -1666,6 +1696,1143 @@
    }
   },
   {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Engraving"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     7.0,
+     103.2968
+    ],
+    "p1": [
+     13.0,
+     100.7964
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     13.0,
+     100.7964
+    ],
+    "p1": [
+     19.0,
+     98.6747
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     19.0,
+     98.6747
+    ],
+    "p1": [
+     25.0,
+     96.9106
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     25.0,
+     96.9106
+    ],
+    "p1": [
+     31.5,
+     95.3838
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     31.5,
+     95.3838
+    ],
+    "p1": [
+     37.5,
+     94.3158
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     37.5,
+     94.3158
+    ],
+    "p1": [
+     43.5,
+     93.5664
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     43.5,
+     93.5664
+    ],
+    "p1": [
+     49.5,
+     93.1293
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     49.5,
+     93.1293
+    ],
+    "p1": [
+     56.0,
+     93.0043
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     56.0,
+     93.0043
+    ],
+    "p1": [
+     62.0,
+     93.2095
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     62.0,
+     93.2095
+    ],
+    "p1": [
+     68.0,
+     93.7243
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     68.0,
+     93.7243
+    ],
+    "p1": [
+     74.0,
+     94.5527
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     74.0,
+     94.5527
+    ],
+    "p1": [
+     80.0,
+     95.7015
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     12.3653,
+     102.117
+    ],
+    "p1": [
+     19.9665,
+     105.525
+    ],
+    "width": 1.9429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     11.6347,
+     100.2553
+    ],
+    "p1": [
+     14.8895,
+     92.5872
+    ],
+    "width": 1.9429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     17.3226,
+     100.2878
+    ],
+    "p1": [
+     24.3942,
+     103.8161
+    ],
+    "width": 1.8857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     16.6774,
+     98.3947
+    ],
+    "p1": [
+     20.1228,
+     91.2823
+    ],
+    "width": 1.8857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     22.7756,
+     98.5646
+    ],
+    "p1": [
+     29.3097,
+     102.1972
+    ],
+    "width": 1.8286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     22.2244,
+     96.6421
+    ],
+    "p1": [
+     25.8415,
+     90.0994
+    ],
+    "width": 1.8286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     27.7329,
+     97.2495
+    ],
+    "p1": [
+     33.7558,
+     100.9119
+    ],
+    "width": 1.7714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     27.2671,
+     95.3044
+    ],
+    "p1": [
+     30.9782,
+     89.3114
+    ],
+    "width": 1.7714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     33.1859,
+     96.0691
+    ],
+    "p1": [
+     38.6941,
+     99.7453
+    ],
+    "width": 1.7143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     32.8141,
+     94.1039
+    ],
+    "p1": [
+     36.5992,
+     88.6699
+    ],
+    "width": 1.7143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     38.1431,
+     95.231
+    ],
+    "p1": [
+     43.1674,
+     98.8568
+    ],
+    "width": 1.6571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     37.8569,
+     93.2516
+    ],
+    "p1": [
+     41.6481,
+     88.3509
+    ],
+    "width": 1.6571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     43.5961,
+     94.5618
+    ],
+    "p1": [
+     48.1374,
+     98.121
+    ],
+    "width": 1.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     43.4039,
+     92.571
+    ],
+    "p1": [
+     47.1801,
+     88.2085
+    ],
+    "width": 1.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     48.5534,
+     94.1792
+    ],
+    "p1": [
+     52.6455,
+     97.6166
+    ],
+    "width": 1.5429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     48.4466,
+     92.1821
+    ],
+    "p1": [
+     52.1487,
+     88.3279
+    ],
+    "width": 1.5429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     53.5107,
+     94.0096
+    ],
+    "p1": [
+     57.1731,
+     97.2933
+    ],
+    "width": 1.4857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     53.4893,
+     92.0097
+    ],
+    "p1": [
+     57.0808,
+     88.6484
+    ],
+    "width": 1.4857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     58.9637,
+     94.0677
+    ],
+    "p1": [
+     62.2044,
+     97.1818
+    ],
+    "width": 1.4286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     59.0363,
+     92.069
+    ],
+    "p1": [
+     62.4945,
+     89.1984
+    ],
+    "width": 1.4286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     63.921,
+     94.3435
+    ],
+    "p1": [
+     66.7768,
+     97.2443
+    ],
+    "width": 1.3714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     64.079,
+     92.3497
+    ],
+    "p1": [
+     67.3563,
+     89.9351
+    ],
+    "width": 1.3714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     69.374,
+     94.8938
+    ],
+    "p1": [
+     71.8577,
+     97.5659
+    ],
+    "width": 1.3143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     69.626,
+     92.9097
+    ],
+    "p1": [
+     72.6991,
+     90.9436
+    ],
+    "width": 1.3143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     74.3312,
+     95.6217
+    ],
+    "p1": [
+     76.4811,
+     98.0285
+    ],
+    "width": 1.2571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     74.6688,
+     93.6504
+    ],
+    "p1": [
+     77.4969,
+     92.0959
+    ],
+    "width": 1.2571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -7.0,
+     103.2968
+    ],
+    "p1": [
+     -13.0,
+     100.7964
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -13.0,
+     100.7964
+    ],
+    "p1": [
+     -19.0,
+     98.6747
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -19.0,
+     98.6747
+    ],
+    "p1": [
+     -25.0,
+     96.9106
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -25.0,
+     96.9106
+    ],
+    "p1": [
+     -31.5,
+     95.3838
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -31.5,
+     95.3838
+    ],
+    "p1": [
+     -37.5,
+     94.3158
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -37.5,
+     94.3158
+    ],
+    "p1": [
+     -43.5,
+     93.5664
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -43.5,
+     93.5664
+    ],
+    "p1": [
+     -49.5,
+     93.1293
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -49.5,
+     93.1293
+    ],
+    "p1": [
+     -56.0,
+     93.0043
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -56.0,
+     93.0043
+    ],
+    "p1": [
+     -62.0,
+     93.2095
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -62.0,
+     93.2095
+    ],
+    "p1": [
+     -68.0,
+     93.7243
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -68.0,
+     93.7243
+    ],
+    "p1": [
+     -74.0,
+     94.5527
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -74.0,
+     94.5527
+    ],
+    "p1": [
+     -80.0,
+     95.7015
+    ],
+    "width": 1.4
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -12.3653,
+     102.117
+    ],
+    "p1": [
+     -19.9665,
+     105.525
+    ],
+    "width": 1.9429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -11.6347,
+     100.2553
+    ],
+    "p1": [
+     -14.8895,
+     92.5872
+    ],
+    "width": 1.9429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -17.3226,
+     100.2878
+    ],
+    "p1": [
+     -24.3942,
+     103.8161
+    ],
+    "width": 1.8857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -16.6774,
+     98.3947
+    ],
+    "p1": [
+     -20.1228,
+     91.2823
+    ],
+    "width": 1.8857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -22.7756,
+     98.5646
+    ],
+    "p1": [
+     -29.3097,
+     102.1972
+    ],
+    "width": 1.8286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -22.2244,
+     96.6421
+    ],
+    "p1": [
+     -25.8415,
+     90.0994
+    ],
+    "width": 1.8286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -27.7329,
+     97.2495
+    ],
+    "p1": [
+     -33.7558,
+     100.9119
+    ],
+    "width": 1.7714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -27.2671,
+     95.3044
+    ],
+    "p1": [
+     -30.9782,
+     89.3114
+    ],
+    "width": 1.7714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -33.1859,
+     96.0691
+    ],
+    "p1": [
+     -38.6941,
+     99.7453
+    ],
+    "width": 1.7143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -32.8141,
+     94.1039
+    ],
+    "p1": [
+     -36.5992,
+     88.6699
+    ],
+    "width": 1.7143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -38.1431,
+     95.231
+    ],
+    "p1": [
+     -43.1674,
+     98.8568
+    ],
+    "width": 1.6571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -37.8569,
+     93.2516
+    ],
+    "p1": [
+     -41.6481,
+     88.3509
+    ],
+    "width": 1.6571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -43.5961,
+     94.5618
+    ],
+    "p1": [
+     -48.1374,
+     98.121
+    ],
+    "width": 1.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -43.4039,
+     92.571
+    ],
+    "p1": [
+     -47.1801,
+     88.2085
+    ],
+    "width": 1.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -48.5534,
+     94.1792
+    ],
+    "p1": [
+     -52.6455,
+     97.6166
+    ],
+    "width": 1.5429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -48.4466,
+     92.1821
+    ],
+    "p1": [
+     -52.1487,
+     88.3279
+    ],
+    "width": 1.5429
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -53.5107,
+     94.0096
+    ],
+    "p1": [
+     -57.1731,
+     97.2933
+    ],
+    "width": 1.4857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -53.4893,
+     92.0097
+    ],
+    "p1": [
+     -57.0808,
+     88.6484
+    ],
+    "width": 1.4857
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -58.9637,
+     94.0677
+    ],
+    "p1": [
+     -62.2044,
+     97.1818
+    ],
+    "width": 1.4286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -59.0363,
+     92.069
+    ],
+    "p1": [
+     -62.4945,
+     89.1984
+    ],
+    "width": 1.4286
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -63.921,
+     94.3435
+    ],
+    "p1": [
+     -66.7768,
+     97.2443
+    ],
+    "width": 1.3714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -64.079,
+     92.3497
+    ],
+    "p1": [
+     -67.3563,
+     89.9351
+    ],
+    "width": 1.3714
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -69.374,
+     94.8938
+    ],
+    "p1": [
+     -71.8577,
+     97.5659
+    ],
+    "width": 1.3143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -69.626,
+     92.9097
+    ],
+    "p1": [
+     -72.6991,
+     90.9436
+    ],
+    "width": 1.3143
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -74.3312,
+     95.6217
+    ],
+    "p1": [
+     -76.4811,
+     98.0285
+    ],
+    "width": 1.2571
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -74.6688,
+     93.6504
+    ],
+    "p1": [
+     -77.4969,
+     92.0959
+    ],
+    "width": 1.2571
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     106.7297
+    ],
+    "radius": 4.2
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     -88.0
+    ],
+    "radius": 3.6
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     -3.4641,
+     -94.0
+    ],
+    "radius": 3.6
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     3.4641,
+     -94.0
+    ],
+    "radius": 3.6
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0.0,
+     -92.0
+    ],
+    "radius": 2.9
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Engraving",
+    "distance": "engrave",
+    "operation": "cut",
+    "targets": [
+     "Board"
+    ],
+    "name": "Engrave"
+   }
+  },
+  {
    "command": "solid.cylinder",
    "params": {
     "radius": "R_arc",
@@ -1700,12 +2867,30 @@
   {
    "command": "solid.box",
    "params": {
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "rib_h + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "T + (rib_h)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RibOuterLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
     "length": "W",
-    "width": "Ls",
+    "width": "Ls + 10 mm",
     "height": "rib_h",
     "center": [
      0,
-     "Ytop - Ls/2",
+     "Ytop - Ls/2 + 5 mm",
      "T + (rib_h)/2"
     ],
     "operation": "join",
@@ -1716,28 +2901,43 @@
    }
   },
   {
-   "command": "solid.fillet",
+   "command": "solid.cylinder",
    "params": {
-    "edges": [
-     [
-      110.0,
-      135.0,
-      11.0
-     ],
-     [
-      -110.0,
-      135.0,
-      11.0
-     ]
+    "radius": "R_top",
+    "height": "rib_h + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "T - 1 mm"
     ],
-    "radius": "Rc",
-    "name": "RibOuterCorners"
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RibOuterDipR"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
-    "radius": "R_arc - rib_w",
+    "radius": "R_top",
+    "height": "rib_h + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RibOuterDipL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (rib_w)",
     "height": "rib_h",
     "base": [
      "W/2 - R_arc",
@@ -1752,7 +2952,7 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "radius": "R_arc - rib_w",
+    "radius": "R_arc - (rib_w)",
     "height": "rib_h",
     "base": [
      "R_arc - W/2",
@@ -1769,12 +2969,30 @@
   {
    "command": "solid.box",
    "params": {
-    "length": "W - 2*rib_w",
-    "width": "Ls - rib_w",
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "rib_h + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "T + (rib_h)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Inner"
+    ],
+    "name": "RibInnerLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W - 2*(rib_w)",
+    "width": "Ls + 10 mm",
     "height": "rib_h",
     "center": [
      0,
-     "Ytop - (Ls + rib_w)/2",
+     "Ytop - Ls/2 + 5 mm",
      "T + (rib_h)/2"
     ],
     "operation": "join",
@@ -1785,22 +3003,37 @@
    }
   },
   {
-   "command": "solid.fillet",
+   "command": "solid.cylinder",
    "params": {
-    "edges": [
-     [
-      106.0,
-      131.0,
-      11.0
-     ],
-     [
-      -106.0,
-      131.0,
-      11.0
-     ]
+    "radius": "R_top + (rib_w)",
+    "height": "rib_h + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "T - 1 mm"
     ],
-    "radius": "Rc - rib_w",
-    "name": "RibInnerCorners"
+    "operation": "cut",
+    "targets": [
+     "Inner"
+    ],
+    "name": "RibInnerDipR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (rib_w)",
+    "height": "rib_h + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Inner"
+    ],
+    "name": "RibInnerDipL"
    }
   },
   {
@@ -2041,7 +3274,7 @@
      {
       "point": [
        0,
-       98.0
+       73.0
       ]
      }
     ],
@@ -2597,7 +3830,7 @@
    "params": {
     "center": [
      6.0,
-     70.0
+     50.0
     ],
     "diameter": "nut_af",
     "sides": 6,
@@ -2636,7 +3869,7 @@
    "command": "sketch.polygon.circumscribed",
    "params": {
     "center": [
-     70.0,
+     50.0,
      6.0
     ],
     "diameter": "nut_af",
@@ -2677,7 +3910,7 @@
    "params": {
     "center": [
      6.0,
-     -70.0
+     -50.0
     ],
     "diameter": "nut_af",
     "sides": 6,
@@ -2716,7 +3949,7 @@
    "command": "sketch.polygon.circumscribed",
    "params": {
     "center": [
-     70.0,
+     50.0,
      -6.0
     ],
     "diameter": "nut_af",
@@ -2757,7 +3990,7 @@
    "params": {
     "center": [
      -6.0,
-     70.0
+     50.0
     ],
     "diameter": "nut_af",
     "sides": 6,
@@ -2796,7 +4029,7 @@
    "command": "sketch.polygon.circumscribed",
    "params": {
     "center": [
-     -70.0,
+     -50.0,
      6.0
     ],
     "diameter": "nut_af",
@@ -2837,7 +4070,7 @@
    "params": {
     "center": [
      -6.0,
-     -70.0
+     -50.0
     ],
     "diameter": "nut_af",
     "sides": 6,
@@ -2876,7 +4109,7 @@
    "command": "sketch.polygon.circumscribed",
    "params": {
     "center": [
-     -70.0,
+     -50.0,
      -6.0
     ],
     "diameter": "nut_af",
@@ -3063,6 +4296,1204 @@
      "Cross"
     ],
     "name": "CrossBolt8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc",
+    "height": "frame_t",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     "-frame_t"
+    ],
+    "operation": "new",
+    "body_name": "Frame",
+    "name": "FrameBaseArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc",
+    "height": "frame_t",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     "-frame_t"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame"
+    ],
+    "name": "FrameBaseArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "frame_t + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "-frame_t + (frame_t)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "FrameBaseLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "Ls + 10 mm",
+    "height": "frame_t",
+    "center": [
+     0,
+     "Ytop - Ls/2 + 5 mm",
+     "-frame_t + (frame_t)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "FrameBaseTop"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top",
+    "height": "frame_t + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "-frame_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "FrameBaseDipR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top",
+    "height": "frame_t + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "-frame_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "FrameBaseDipL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (frame_w)",
+    "height": "frame_t",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     "-frame_t"
+    ],
+    "operation": "new",
+    "body_name": "FrameCut",
+    "name": "FrameBaseInArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (frame_w)",
+    "height": "frame_t",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     "-frame_t"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "FrameCut"
+    ],
+    "name": "FrameBaseInArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "frame_t + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "-frame_t + (frame_t)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrameCut"
+    ],
+    "name": "FrameBaseInLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W - 2*(frame_w)",
+    "width": "Ls + 10 mm",
+    "height": "frame_t",
+    "center": [
+     0,
+     "Ytop - Ls/2 + 5 mm",
+     "-frame_t + (frame_t)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrameCut"
+    ],
+    "name": "FrameBaseInTop"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (frame_w)",
+    "height": "frame_t + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "-frame_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrameCut"
+    ],
+    "name": "FrameBaseInDipR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (frame_w)",
+    "height": "frame_t + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "-frame_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrameCut"
+    ],
+    "name": "FrameBaseInDipL"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Frame",
+    "tools": [
+     "FrameCut"
+    ],
+    "operation": "cut",
+    "name": "FrameBaseBand"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (ridge_in)",
+    "height": "ridge_t",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     "-frame_t - ridge_t"
+    ],
+    "operation": "new",
+    "body_name": "Ridge",
+    "name": "RidgeArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (ridge_in)",
+    "height": "ridge_t",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     "-frame_t - ridge_t"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Ridge"
+    ],
+    "name": "RidgeArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "ridge_t + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "-frame_t - ridge_t + (ridge_t)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ridge"
+    ],
+    "name": "RidgeLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W - 2*(ridge_in)",
+    "width": "Ls + 10 mm",
+    "height": "ridge_t",
+    "center": [
+     0,
+     "Ytop - Ls/2 + 5 mm",
+     "-frame_t - ridge_t + (ridge_t)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ridge"
+    ],
+    "name": "RidgeTop"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (ridge_in)",
+    "height": "ridge_t + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ridge"
+    ],
+    "name": "RidgeDipR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (ridge_in)",
+    "height": "ridge_t + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ridge"
+    ],
+    "name": "RidgeDipL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (ridge_out)",
+    "height": "ridge_t",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     "-frame_t - ridge_t"
+    ],
+    "operation": "new",
+    "body_name": "RidgeCut",
+    "name": "RidgeInArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - (ridge_out)",
+    "height": "ridge_t",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     "-frame_t - ridge_t"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "RidgeCut"
+    ],
+    "name": "RidgeInArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W + 10 mm",
+    "width": "H",
+    "height": "ridge_t + 2 mm",
+    "center": [
+     0,
+     "Ytop - Ls + H/2",
+     "-frame_t - ridge_t + (ridge_t)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RidgeCut"
+    ],
+    "name": "RidgeInLensTop"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W - 2*(ridge_out)",
+    "width": "Ls + 10 mm",
+    "height": "ridge_t",
+    "center": [
+     0,
+     "Ytop - Ls/2 + 5 mm",
+     "-frame_t - ridge_t + (ridge_t)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "RidgeCut"
+    ],
+    "name": "RidgeInTop"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (ridge_out)",
+    "height": "ridge_t + 2 mm",
+    "base": [
+     "W/4",
+     "Y_top_c",
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RidgeCut"
+    ],
+    "name": "RidgeInDipR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_top + (ridge_out)",
+    "height": "ridge_t + 2 mm",
+    "base": [
+     "-W/4",
+     "Y_top_c",
+     "-frame_t - ridge_t - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "RidgeCut"
+    ],
+    "name": "RidgeInDipL"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Ridge",
+    "tools": [
+     "RidgeCut"
+    ],
+    "operation": "cut",
+    "name": "RidgeBand"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Frame",
+    "tools": [
+     "Ridge"
+    ],
+    "operation": "join",
+    "name": "RidgeJoin"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     0.0,
+     126.4781,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet1"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     19.2349,
+     116.6125,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet2"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     40.1403,
+     111.11,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet3"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     61.7397,
+     110.2273,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet4"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     83.0243,
+     114.006,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet5"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     103.0,
+     122.2693,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet6"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     103.0,
+     98.8268,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet7"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     102.9587,
+     75.3845,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet8"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     101.4765,
+     51.997,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet9"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     97.8791,
+     28.8404,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet10"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     92.1963,
+     6.1054,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet11"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     84.475,
+     -16.0205,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet12"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     74.7787,
+     -37.3548,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet13"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     63.1874,
+     -57.7218,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet14"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     49.7966,
+     -76.9535,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet15"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     34.7168,
+     -94.8915,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet16"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     18.0722,
+     -111.3879,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet17"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -19.2349,
+     116.6125,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet18"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -40.1403,
+     111.11,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet19"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -61.7397,
+     110.2273,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet20"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -83.0243,
+     114.006,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet21"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -103.0,
+     122.2693,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet22"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -103.0,
+     98.8268,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet23"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -102.9587,
+     75.3845,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet24"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -101.4765,
+     51.997,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet25"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -97.8791,
+     28.8404,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet26"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -92.1963,
+     6.1054,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet27"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -84.475,
+     -16.0205,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet28"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -74.7787,
+     -37.3548,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet29"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -63.1874,
+     -57.7218,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet30"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -49.7966,
+     -76.9535,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet31"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -34.7168,
+     -94.8915,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet32"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     -18.0722,
+     -111.3879,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet33"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "radius": "rivet_r",
+    "center": [
+     0.0,
+     -126.3066,
+     "-frame_t - ridge_t - rivet_h + rivet_r"
+    ],
+    "operation": "join",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Rivet34"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W + 20 mm",
+    "width": "H + 20 mm",
+    "height": "10 mm",
+    "center": [
+     0,
+     "Ytop - H/2",
+     "5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Frame"
+    ],
+    "name": "FrameTrim"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame"
+    ],
+    "copy": true,
+    "body_name": "Frame_Top",
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "name": "Frame_TopCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(frame_cut_x) - (-frame_cut_x)",
+    "width": "(Ytop + 10 mm) - (Ytop - Ls)",
+    "height": "20 mm",
+    "center": [
+     "((-frame_cut_x) + (frame_cut_x))/2",
+     "((Ytop - Ls) + (Ytop + 10 mm))/2",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame_Top"
+    ],
+    "name": "Frame_TopClip"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame"
+    ],
+    "copy": true,
+    "body_name": "Frame_L",
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "name": "Frame_LCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(-frame_cut_x) - (-W)",
+    "width": "(Ytop + 10 mm) - (-frame_cut_y)",
+    "height": "20 mm",
+    "center": [
+     "((-W) + (-frame_cut_x))/2",
+     "((-frame_cut_y) + (Ytop + 10 mm))/2",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame_L"
+    ],
+    "name": "Frame_LClip"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame"
+    ],
+    "copy": true,
+    "body_name": "Frame_R",
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "name": "Frame_RCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(W) - (frame_cut_x)",
+    "width": "(Ytop + 10 mm) - (-frame_cut_y)",
+    "height": "20 mm",
+    "center": [
+     "((frame_cut_x) + (W))/2",
+     "((-frame_cut_y) + (Ytop + 10 mm))/2",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame_R"
+    ],
+    "name": "Frame_RClip"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame"
+    ],
+    "copy": true,
+    "body_name": "Frame_LL",
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "name": "Frame_LLCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(-frame_cut_xb) - (-W)",
+    "width": "(-frame_cut_y) - (Ytop - H - 10 mm)",
+    "height": "20 mm",
+    "center": [
+     "((-W) + (-frame_cut_xb))/2",
+     "((Ytop - H - 10 mm) + (-frame_cut_y))/2",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame_LL"
+    ],
+    "name": "Frame_LLClip"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame"
+    ],
+    "copy": true,
+    "body_name": "Frame_LR",
+    "translate": [
+     0,
+     0,
+     0
+    ],
+    "name": "Frame_LRCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(W) - (frame_cut_xb)",
+    "width": "(-frame_cut_y) - (Ytop - H - 10 mm)",
+    "height": "20 mm",
+    "center": [
+     "((frame_cut_xb) + (W))/2",
+     "((Ytop - H - 10 mm) + (-frame_cut_y))/2",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame_LR"
+    ],
+    "name": "Frame_LRClip"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "(frame_cut_xb) - (-frame_cut_xb)",
+    "width": "(-frame_cut_y) - (Ytop - H - 10 mm)",
+    "height": "20 mm",
+    "center": [
+     "((-frame_cut_xb) + (frame_cut_xb))/2",
+     "((Ytop - H - 10 mm) + (-frame_cut_y))/2",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Frame"
+    ],
+    "name": "Frame_BClip"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Frame",
+    "name": "Frame_B"
    }
   },
   {

@@ -1,4 +1,4 @@
-"""README のプレビュー画像を撮る (build.sh が呼ぶ)。表と裏を並べた全体と、ピンの拡大。"""
+"""README のプレビュー画像を撮る (build.sh が呼ぶ)。表、裏、斜めから見た表を並べた全体と、ピンの拡大。"""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen import P
@@ -18,7 +18,7 @@ def main():
         front, back, iso = (os.path.join(d, f"{k}.png") for k in ("front", "back", "iso"))
         snap(front, {"target": [0, 0, 8], "yaw": 3.1416, "pitch": -1.45, "distance": 520}, hide=loose)   # 表 (下から見上げる)
         snap(back, {"target": [0, 0, 8], "yaw": 0, "pitch": 1.45, "distance": 520}, hide=loose)          # 裏 (壁側)
-        snap(iso, {"target": [0, 0, 8], "yaw": 0.6, "pitch": 0.7, "distance": 560}, hide=loose)
+        snap(iso, {"target": [0, 0, 0], "yaw": 3.1416 + 0.6, "pitch": -0.75, "distance": 520}, hide=loose)       # 斜めから見た表
         ims = [Image.open(p) for p in (front, back, iso)]
         o = Image.new("RGB", (sum(i.width for i in ims), ims[0].height), "white")
         x = 0

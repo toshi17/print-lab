@@ -1,0 +1,111 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_LL"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_LL"
+    ],
+    "translate": [
+     126.0,
+     62.7169,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_LR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_LR"
+    ],
+    "translate": [
+     54.0,
+     62.7169,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_B"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_B"
+    ],
+    "translate": [
+     90.0,
+     -60.2831,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/frame_b.3mf",
+    "bodies": [
+     "Frame_LL",
+     "Frame_LR",
+     "Frame_B"
+    ]
+   }
+  }
+ ]
+}
