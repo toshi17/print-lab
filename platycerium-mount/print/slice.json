@@ -1,0 +1,16 @@
+{
+ "_default": {
+  "filament": "Generic PETG @BBL A1M",
+  "process": {
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "curr_bed_type": "Textured PEI Plate"
+  }
+ },
+ "plate_tr": {},
+ "plate_tl": {},
+ "plate_br": {},
+ "plate_bl": {},
+ "cross": {},
+ "pins": {}
+}

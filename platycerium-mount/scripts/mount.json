@@ -1,0 +1,3154 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "W",
+    "expression": "220.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "H",
+    "expression": "270.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ls",
+    "expression": "150.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Ytop",
+    "expression": "135.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "T",
+    "expression": "6.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Rc",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ell_a",
+    "expression": "75.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ell_b",
+    "expression": "95.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_af",
+    "expression": "8.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hex_web",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_a",
+    "expression": "82.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_b",
+    "expression": "102.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_hole",
+    "expression": "5.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_depth",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "5.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_head",
+    "expression": "9.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_shaft",
+    "expression": "11.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_len",
+    "expression": "14.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drain_x",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drain_y",
+    "expression": "124.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "drain_d",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_w",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_w",
+    "expression": "24.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_len",
+    "expression": "170.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "arm_t",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bolt_d",
+    "expression": "70.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bolt_clear",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_af",
+    "expression": "5.8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nut_depth",
+    "expression": "2.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_hole",
+    "expression": "3.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_depth",
+    "expression": "6.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_d",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_x",
+    "expression": "55.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_y",
+    "expression": "105.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_head",
+    "expression": "8.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_neck",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_slot",
+    "expression": "10.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_floor",
+    "expression": "2.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_neck_t",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_boss_w",
+    "expression": "20.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "key_boss_h",
+    "expression": "28.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_x1",
+    "expression": "40.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_x2",
+    "expression": "80.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_y1",
+    "expression": "45.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_y2",
+    "expression": "90.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_v1",
+    "expression": "30.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_v2",
+    "expression": "115.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_h1",
+    "expression": "30.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_h2",
+    "expression": "95.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "R_arc",
+    "expression": "(W*W/4 + (H-Ls)*(H-Ls))/W"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dowel_len",
+    "expression": "2*dowel_depth - 1 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc",
+    "height": "T",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     0
+    ],
+    "operation": "new",
+    "body_name": "Board",
+    "name": "BoardArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc",
+    "height": "T",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     0
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Board"
+    ],
+    "name": "BoardArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "Ls",
+    "height": "T",
+    "center": [
+     0,
+     "Ytop - Ls/2",
+     "0 + (T)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Board"
+    ],
+    "name": "BoardTop"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      110.0,
+      135.0,
+      3.0
+     ],
+     [
+      -110.0,
+      135.0,
+      3.0
+     ],
+     [
+      0,
+      -135.0,
+      3.0
+     ]
+    ],
+    "radius": "Rc",
+    "name": "Corners"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "HexField"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "major": [
+     0,
+     "ell_b"
+    ],
+    "minor_radius": "ell_a"
+   }
+  },
+  {
+   "command": "sketch.constraint.coincident",
+   "params": {
+    "a": "p1",
+    "b": "origin"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      12.0,
+      105.0
+     ]
+    },
+    "dimensions": {
+     "width": "arm_w",
+     "height": "2*ell_b + 20 mm"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.rectangle.center",
+    "params": {
+     "center": [
+      0,
+      0
+     ],
+     "corner": [
+      85.0,
+      12.0
+     ]
+    },
+    "dimensions": {
+     "width": "2*ell_a + 20 mm",
+     "height": "arm_w"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.cell_grid",
+   "params": {
+    "sketch": "HexField",
+    "profiles": [
+     {
+      "point": [
+       37.5,
+       47.5
+      ]
+     },
+     {
+      "point": [
+       37.5,
+       -47.5
+      ]
+     },
+     {
+      "point": [
+       -37.5,
+       47.5
+      ]
+     },
+     {
+      "point": [
+       -37.5,
+       -47.5
+      ]
+     }
+    ],
+    "shape": "hexagon",
+    "size": "hex_af",
+    "web": "hex_web",
+    "through_all": true,
+    "clip": "whole",
+    "targets": [
+     "Board"
+    ],
+    "name": "HexHoles"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "PinPts"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     81.2985,
+     13.3137
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p1"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p1"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     75.7581,
+     39.0337
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p2"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p2"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     65.055,
+     62.0937
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p3"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p3"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     49.9184,
+     80.922
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p4"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p4"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     31.38,
+     94.2357
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p5"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p5"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     10.7031,
+     101.1274
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p6"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p6"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     81.2985,
+     -13.3137
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p7"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p7"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     75.7581,
+     -39.0337
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p8"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p8"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     65.055,
+     -62.0937
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p9"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p9"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     49.9184,
+     -80.922
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p10"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p10"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     31.38,
+     -94.2357
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p11"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p11"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     10.7031,
+     -101.1274
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p12"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p12"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -81.2985,
+     13.3137
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p13"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p13"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -75.7581,
+     39.0337
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p14"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p14"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -65.055,
+     62.0937
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p15"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p15"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -49.9184,
+     80.922
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p16"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p16"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -31.38,
+     94.2357
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p17"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p17"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -10.7031,
+     101.1274
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p18"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p18"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -81.2985,
+     -13.3137
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p19"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p19"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(7.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -75.7581,
+     -39.0337
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p20"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p20"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(22.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -65.055,
+     -62.0937
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p21"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p21"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(37.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -49.9184,
+     -80.922
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p22"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p22"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(52.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -31.38,
+     -94.2357
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p23"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p23"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(67.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -10.7031,
+     -101.1274
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p24"
+    ],
+    "type": "horizontal",
+    "value": "pin_a*cos(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p24"
+    ],
+    "type": "vertical",
+    "value": "pin_b*sin(82.5 deg)"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "BoltPts"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     6.0,
+     70.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p1"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p1"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     70.0,
+     6.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p2"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p2"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     6.0,
+     -70.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p3"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p3"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     70.0,
+     -6.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p4"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p4"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -6.0,
+     70.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p5"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p5"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -70.0,
+     6.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p6"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p6"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -6.0,
+     -70.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p7"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p7"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -70.0,
+     -6.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p8"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p8"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "DrainPts"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     10.0,
+     -124.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p1"
+    ],
+    "type": "horizontal",
+    "value": "drain_x"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p1"
+    ],
+    "type": "vertical",
+    "value": "drain_y"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -10.0,
+     -124.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p2"
+    ],
+    "type": "horizontal",
+    "value": "drain_x"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p2"
+    ],
+    "type": "vertical",
+    "value": "drain_y"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "PinPts",
+    "diameter": "pin_hole",
+    "depth": "pin_depth",
+    "name": "PinHoles"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "BoltPts",
+    "type": "countersink",
+    "clearance": "M3",
+    "head": "ISO 10642",
+    "name": "BoltHoles"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "sketch": "DrainPts",
+    "diameter": "drain_d",
+    "name": "Drains"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc",
+    "height": "rib_h",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     "T"
+    ],
+    "operation": "new",
+    "body_name": "Ribs",
+    "name": "RibOuterArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc",
+    "height": "rib_h",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     "T"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RibOuterArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "Ls",
+    "height": "rib_h",
+    "center": [
+     0,
+     "Ytop - Ls/2",
+     "T + (rib_h)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RibOuterTop"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      110.0,
+      135.0,
+      11.0
+     ],
+     [
+      -110.0,
+      135.0,
+      11.0
+     ]
+    ],
+    "radius": "Rc",
+    "name": "RibOuterCorners"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - rib_w",
+    "height": "rib_h",
+    "base": [
+     "W/2 - R_arc",
+     "Ytop - Ls",
+     "T"
+    ],
+    "operation": "new",
+    "body_name": "Inner",
+    "name": "RibInnerArcR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "R_arc - rib_w",
+    "height": "rib_h",
+    "base": [
+     "R_arc - W/2",
+     "Ytop - Ls",
+     "T"
+    ],
+    "operation": "intersect",
+    "targets": [
+     "Inner"
+    ],
+    "name": "RibInnerArcL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W - 2*rib_w",
+    "width": "Ls - rib_w",
+    "height": "rib_h",
+    "center": [
+     0,
+     "Ytop - (Ls + rib_w)/2",
+     "T + (rib_h)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Inner"
+    ],
+    "name": "RibInnerTop"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      106.0,
+      131.0,
+      11.0
+     ],
+     [
+      -106.0,
+      131.0,
+      11.0
+     ]
+    ],
+    "radius": "Rc - rib_w",
+    "name": "RibInnerCorners"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rib_w",
+    "width": "2*Ytop",
+    "height": "rib_h",
+    "center": [
+     "rib_x1",
+     0,
+     "T + rib_h/2"
+    ],
+    "operation": "new",
+    "body_name": "Grid",
+    "name": "GridV1R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rib_w",
+    "width": "2*Ytop",
+    "height": "rib_h",
+    "center": [
+     "-rib_x1",
+     0,
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridV1L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rib_w",
+    "width": "2*Ytop",
+    "height": "rib_h",
+    "center": [
+     "rib_x2",
+     0,
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridV2R"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "rib_w",
+    "width": "2*Ytop",
+    "height": "rib_h",
+    "center": [
+     "-rib_x2",
+     0,
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridV2L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "rib_w",
+    "height": "rib_h",
+    "center": [
+     0,
+     "rib_y1",
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridH1T"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "rib_w",
+    "height": "rib_h",
+    "center": [
+     0,
+     "-rib_y1",
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridH1B"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "rib_w",
+    "height": "rib_h",
+    "center": [
+     0,
+     "rib_y2",
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridH2T"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "W",
+    "width": "rib_w",
+    "height": "rib_h",
+    "center": [
+     0,
+     "-rib_y2",
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Grid"
+    ],
+    "name": "GridH2B"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Grid",
+    "tools": [
+     "Inner"
+    ],
+    "operation": "intersect",
+    "keep_tools": true,
+    "name": "GridClip"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Ribs",
+    "tools": [
+     "Inner"
+    ],
+    "operation": "cut",
+    "name": "RimBand"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Ribs",
+    "tools": [
+     "Grid"
+    ],
+    "operation": "join",
+    "name": "RibsJoin"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "T",
+    "name": "RibEll"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "major": [
+     0,
+     "ell_b + 1 mm + rib_w"
+    ],
+    "minor_radius": "ell_a + 1 mm + rib_w"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "major": [
+     0,
+     "ell_b + 1 mm"
+    ],
+    "minor_radius": "ell_a + 1 mm"
+   }
+  },
+  {
+   "command": "sketch.constraint.coincident",
+   "params": {
+    "a": "p1",
+    "b": "origin"
+   }
+  },
+  {
+   "command": "sketch.constraint.coincident",
+   "params": {
+    "a": "p6",
+    "b": "origin"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "RibEll",
+    "profiles": [
+     {
+      "point": [
+       0,
+       98.0
+      ]
+     }
+    ],
+    "distance": "rib_h",
+    "operation": "join",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RingRib"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "RibEll",
+    "profiles": [
+     {
+      "point": [
+       0,
+       0
+      ]
+     }
+    ],
+    "distance": "rib_h",
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "RingClear"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_w + 1 mm",
+    "width": "arm_len + 1 mm",
+    "height": "rib_h + 1 mm",
+    "center": [
+     0,
+     0,
+     "T + rib_h/2 + 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "ArmClearV"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_len + 1 mm",
+    "width": "arm_w + 1 mm",
+    "height": "rib_h + 1 mm",
+    "center": [
+     0,
+     0,
+     "T + rib_h/2 + 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "ArmClearH"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "key_boss_w",
+    "width": "key_boss_h",
+    "height": "rib_h",
+    "center": [
+     "key_x",
+     "key_y",
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyBossR"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "key_boss_w",
+    "width": "key_boss_h",
+    "height": "rib_h",
+    "center": [
+     "-key_x",
+     "key_y",
+     "T + rib_h/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyBossL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "key_head",
+    "height": "rib_h",
+    "base": [
+     "key_x",
+     "key_y - key_slot/2",
+     "T + key_floor"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyEntryR"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "key_head",
+    "width": "key_slot",
+    "height": "rib_h - key_floor - key_neck_t",
+    "center": [
+     "key_x",
+     "key_y",
+     "T + key_floor + (rib_h - key_floor - key_neck_t)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyChannelR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "key_head",
+    "height": "rib_h - key_floor - key_neck_t",
+    "base": [
+     "key_x",
+     "key_y + key_slot/2",
+     "T + key_floor"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyChannelEndR"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "key_neck",
+    "width": "key_slot",
+    "height": "key_neck_t + 1 mm",
+    "center": [
+     "key_x",
+     "key_y",
+     "T + rib_h - key_neck_t + (key_neck_t + 1 mm)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyNeckR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "key_neck",
+    "height": "key_neck_t + 1 mm",
+    "base": [
+     "key_x",
+     "key_y + key_slot/2",
+     "T + rib_h - key_neck_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyNeckEndR"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "key_head",
+    "height": "rib_h",
+    "base": [
+     "-key_x",
+     "key_y - key_slot/2",
+     "T + key_floor"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyEntryL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "key_head",
+    "width": "key_slot",
+    "height": "rib_h - key_floor - key_neck_t",
+    "center": [
+     "-key_x",
+     "key_y",
+     "T + key_floor + (rib_h - key_floor - key_neck_t)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyChannelL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "key_head",
+    "height": "rib_h - key_floor - key_neck_t",
+    "base": [
+     "-key_x",
+     "key_y + key_slot/2",
+     "T + key_floor"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyChannelEndL"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "key_neck",
+    "width": "key_slot",
+    "height": "key_neck_t + 1 mm",
+    "center": [
+     "-key_x",
+     "key_y",
+     "T + rib_h - key_neck_t + (key_neck_t + 1 mm)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyNeckL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "key_neck",
+    "height": "key_neck_t + 1 mm",
+    "base": [
+     "-key_x",
+     "key_y + key_slot/2",
+     "T + rib_h - key_neck_t"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "KeyNeckEndL"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Board",
+    "tools": [
+     "Ribs"
+    ],
+    "operation": "join",
+    "name": "BoardRibs"
+   }
+  },
+  {
+   "command": "solid.split_body",
+   "params": {
+    "body": "Board",
+    "plane": "YZ",
+    "name": "SplitV"
+   }
+  },
+  {
+   "command": "solid.split_body",
+   "params": {
+    "body": "Board",
+    "plane": "XZ",
+    "name": "SplitHR"
+   }
+  },
+  {
+   "command": "solid.split_body",
+   "params": {
+    "body": "Board (1)",
+    "plane": "XZ",
+    "name": "SplitHL"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Board",
+    "name": "Plate_TR"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Board (1)'",
+    "name": "Plate_BR"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Board (1) (1)",
+    "name": "Plate_BL"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Board (1)",
+    "name": "Plate_TL"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "-dowel_depth",
+     "dowel_v1",
+     "T/2"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelV1T"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "dowel_h1",
+     "-dowel_depth",
+     "T/2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelH1R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "-dowel_depth",
+     "-dowel_v1",
+     "T/2"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelV1B"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "-dowel_h1",
+     "-dowel_depth",
+     "T/2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelH1L"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "-dowel_depth",
+     "dowel_v2",
+     "T/2"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelV2T"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "dowel_h2",
+     "-dowel_depth",
+     "T/2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelH2R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "-dowel_depth",
+     "-dowel_v2",
+     "T/2"
+    ],
+    "axis": "X",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelV2B"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_hole",
+    "height": "2*dowel_depth",
+    "base": [
+     "-dowel_h2",
+     "-dowel_depth",
+     "T/2"
+    ],
+    "axis": "Y",
+    "operation": "cut",
+    "targets": [
+     "Plate_TR",
+     "Plate_TL",
+     "Plate_BR",
+     "Plate_BL"
+    ],
+    "name": "DowelH2L"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_w",
+    "width": "arm_len",
+    "height": "arm_t",
+    "center": [
+     0,
+     0,
+     "T + arm_t/2"
+    ],
+    "operation": "new",
+    "body_name": "Cross",
+    "name": "CrossV"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_len",
+    "width": "arm_w",
+    "height": "arm_t",
+    "center": [
+     0,
+     0,
+     "T + arm_t/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossH"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "T + arm_t",
+    "name": "NutHex"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     6.0,
+     70.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     70.0,
+     6.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l7"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     6.0,
+     -70.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l13"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c5.center"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c5.center"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     70.0,
+     -6.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l19"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c7.center"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c7.center"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     -6.0,
+     70.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l25"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c9.center"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c9.center"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     -70.0,
+     6.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l31"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c11.center"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c11.center"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     -6.0,
+     -70.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l37"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c13.center"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c13.center"
+    ],
+    "type": "vertical",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     -70.0,
+     -6.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l43"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c15.center"
+    ],
+    "type": "horizontal",
+    "value": "bolt_d"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c15.center"
+    ],
+    "type": "vertical",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "NutHex",
+    "distance": "nut_depth",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "NutPockets"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "arm_w/4",
+     "bolt_d",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "bolt_d",
+     "arm_w/4",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "arm_w/4",
+     "-bolt_d",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "bolt_d",
+     "-arm_w/4",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "-arm_w/4",
+     "bolt_d",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt5"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "-bolt_d",
+     "arm_w/4",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt6"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "-arm_w/4",
+     "-bolt_d",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "-bolt_d",
+     "-arm_w/4",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_shaft",
+    "base": [
+     150.0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Pin",
+    "name": "PinShaft"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "pin_d",
+    "top_diameter": "pin_head",
+    "height": "(pin_head - pin_d)/2",
+    "base": [
+     150.0,
+     0,
+     "pin_shaft"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pin"
+    ],
+    "name": "PinCone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_head",
+    "height": "pin_len - pin_shaft - (pin_head - pin_d)/2",
+    "base": [
+     150.0,
+     0,
+     "pin_shaft + (pin_head - pin_d)/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pin"
+    ],
+    "name": "PinCap"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dowel_d",
+    "height": "dowel_len",
+    "base": [
+     150.0,
+     30,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Dowel",
+    "name": "DowelBody"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      151.5,
+      30,
+      0
+     ],
+     [
+      151.5,
+      30,
+      11.0
+     ]
+    ],
+    "distance": 0.5,
+    "body": "Dowel",
+    "name": "DowelChamfer"
+   }
+  }
+ ]
+}
