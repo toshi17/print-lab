@@ -34,6 +34,7 @@
 
 `tools/slice.py <モデル>` が Bambu Studio の CLI で `print/*.3mf` をスライスする
 (A1 mini 0.4 mm ノズル、0.20mm Standard、Bambu PLA Basic)。結果は `print/sliced/` と `print/slice_result.json`。
+フィラメントやプロセスの値は `print/slice.json` の `filament` と `process` で部品ごとに、`_default` でモデル全体に変えられる。
 
 ## 作り直し
 
