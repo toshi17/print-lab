@@ -1,0 +1,71 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "SnapTestBoard"
+    ],
+    "translate": [
+     -100.0,
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "SnapTestFrame"
+    ],
+    "translate": [
+     -100.0,
+     60,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Snap"
+    ],
+    "translate": [
+     -73.0,
+     85,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Snap"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 3,
+    "spacing1": 13
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/snap_test.3mf",
+    "bodies": [
+     "SnapTestBoard",
+     "SnapTestFrame",
+     "Snap",
+     "Snap (2)",
+     "Snap (3)"
+    ]
+   }
+  }
+ ]
+}

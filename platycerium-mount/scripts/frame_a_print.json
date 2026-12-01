@@ -1,0 +1,130 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_L"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_L"
+    ],
+    "translate": [
+     136.0,
+     147.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_R"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_R"
+    ],
+    "translate": [
+     4.0,
+     147.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_Top"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_Top"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "90 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Frame_Top"
+    ],
+    "translate": [
+     19.0,
+     90.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/frame_a.3mf",
+    "bodies": [
+     "Frame_L",
+     "Frame_R",
+     "Frame_Top"
+    ]
+   }
+  }
+ ]
+}

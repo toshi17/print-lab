@@ -1,0 +1,26 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate_BL"
+    ],
+    "translate": [
+     138.8208,
+     157.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/plate_bl.3mf",
+    "bodies": [
+     "Plate_BL"
+    ]
+   }
+  }
+ ]
+}

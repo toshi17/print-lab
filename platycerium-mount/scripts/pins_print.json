@@ -1,0 +1,145 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Pin"
+    ],
+    "translate": [
+     -88.0,
+     79.0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Pin"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 5,
+    "spacing1": 14.0,
+    "dir2": [
+     0,
+     1,
+     0
+    ],
+    "count2": 4,
+    "spacing2": 14.0
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Dowel"
+    ],
+    "translate": [
+     -88.0,
+     29.0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Dowel"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 8,
+    "spacing1": 8.0
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Snap"
+    ],
+    "translate": [
+     -115.9,
+     70,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "bodies": [
+     "Snap"
+    ],
+    "dir1": [
+     1,
+     0,
+     0
+    ],
+    "count1": 14,
+    "spacing1": 8.6
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/pins.3mf",
+    "bodies": [
+     "Pin",
+     "Pin (2)",
+     "Pin (3)",
+     "Pin (4)",
+     "Pin (5)",
+     "Pin (6)",
+     "Pin (7)",
+     "Pin (8)",
+     "Pin (9)",
+     "Pin (10)",
+     "Pin (11)",
+     "Pin (12)",
+     "Pin (13)",
+     "Pin (14)",
+     "Pin (15)",
+     "Pin (16)",
+     "Pin (17)",
+     "Pin (18)",
+     "Pin (19)",
+     "Pin (20)",
+     "Dowel",
+     "Dowel (2)",
+     "Dowel (3)",
+     "Dowel (4)",
+     "Dowel (5)",
+     "Dowel (6)",
+     "Dowel (7)",
+     "Dowel (8)",
+     "Snap",
+     "Snap (2)",
+     "Snap (3)",
+     "Snap (4)",
+     "Snap (5)",
+     "Snap (6)",
+     "Snap (7)",
+     "Snap (8)",
+     "Snap (9)",
+     "Snap (10)",
+     "Snap (11)",
+     "Snap (12)",
+     "Snap (13)",
+     "Snap (14)"
+    ]
+   }
+  }
+ ]
+}

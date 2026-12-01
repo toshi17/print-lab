@@ -1,0 +1,4303 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 44657.40899713368,
+      "bbox": {
+        "max": [
+          110.00000000000004,
+          135.0,
+          16.0
+        ],
+        "min": [
+          -2.0311452716865592e-14,
+          -1.491674577475245e-13,
+          -1.618543163110184e-14
+        ]
+      },
+      "center_of_mass": [
+        58.249732213464405,
+        68.3638956665736,
+        5.2843050609404045
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 874,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 87,
+        "other": 6,
+        "plane": 222
+      },
+      "faces": 317,
+      "kernel": {
+        "edges": 888,
+        "faces": 321,
+        "shells": 1,
+        "vertices": 588
+      },
+      "mass_g": 133.23549055806853,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Plate_TR",
+      "notes": [],
+      "vertices": 580,
+      "volume_mm3": 103283.32601400661
+    },
+    {
+      "area_mm2": 44648.63018183818,
+      "bbox": {
+        "max": [
+          2.0714826567527938e-14,
+          134.99999999999994,
+          16.0
+        ],
+        "min": [
+          -110.00000000000004,
+          -3.1584414097107604e-13,
+          -1.7656834506656553e-14
+        ]
+      },
+      "center_of_mass": [
+        -58.24284550470152,
+        68.36578768627741,
+        5.284231857509401
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 896,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 87,
+        "other": 6,
+        "plane": 222
+      },
+      "faces": 317,
+      "kernel": {
+        "edges": 906,
+        "faces": 320,
+        "shells": 1,
+        "vertices": 602
+      },
+      "mass_g": 133.23752919150638,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Plate_TL",
+      "notes": [],
+      "vertices": 596,
+      "volume_mm3": 103284.90635000495
+    },
+    {
+      "area_mm2": 27327.560314909017,
+      "bbox": {
+        "max": [
+          97.64166068461626,
+          0.0,
+          16.0
+        ],
+        "min": [
+          -8.83086685431086e-14,
+          -134.9999999999996,
+          -1.9128237382211264e-14
+        ]
+      },
+      "center_of_mass": [
+        39.91970448756104,
+        -54.300186990977764,
+        5.026265150688895
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 354,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 24,
+        "other": 6,
+        "plane": 97
+      },
+      "faces": 129,
+      "kernel": {
+        "edges": 354,
+        "faces": 129,
+        "shells": 1,
+        "vertices": 236
+      },
+      "mass_g": 75.30220414976765,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Plate_BR",
+      "notes": [],
+      "vertices": 236,
+      "volume_mm3": 58373.80166648654
+    },
+    {
+      "area_mm2": 27327.56031441926,
+      "bbox": {
+        "max": [
+          6.140565731385581e-13,
+          2.6457198679798815e-13,
+          16.0
+        ],
+        "min": [
+          -97.64166068461637,
+          -134.9999999999996,
+          -1.6185431631101845e-14
+        ]
+      },
+      "center_of_mass": [
+        -39.91970448756106,
+        -54.300186990977735,
+        5.026265150688896
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 354,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 24,
+        "other": 6,
+        "plane": 97
+      },
+      "faces": 129,
+      "kernel": {
+        "edges": 354,
+        "faces": 129,
+        "shells": 1,
+        "vertices": 236
+      },
+      "mass_g": 75.3022041497678,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Plate_BL",
+      "notes": [],
+      "vertices": 236,
+      "volume_mm3": 58373.80166648667
+    },
+    {
+      "area_mm2": 22872.98174386315,
+      "bbox": {
+        "max": [
+          85.0,
+          85.0,
+          16.0
+        ],
+        "min": [
+          -85.0,
+          -85.0,
+          6.0
+        ]
+      },
+      "center_of_mass": [
+        2.3539801242929823e-15,
+        -1.6306100094502915e-14,
+        10.979338434476396
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 204,
+      "face_types": {
+        "cylinder": 8,
+        "plane": 70
+      },
+      "faces": 78,
+      "kernel": {
+        "edges": 204,
+        "faces": 78,
+        "shells": 1,
+        "vertices": 136
+      },
+      "mass_g": 96.35854024908583,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Cross",
+      "notes": [],
+      "vertices": 136,
+      "volume_mm3": 74696.54282874872
+    },
+    {
+      "area_mm2": 4150.512758843758,
+      "bbox": {
+        "max": [
+          40.000000000000014,
+          -78.07823149544389,
+          0.0
+        ],
+        "min": [
+          -40.00000000000016,
+          -134.9999999999996,
+          -5.4
+        ]
+      },
+      "center_of_mass": [
+        -1.956305302084731e-14,
+        -108.59434592725887,
+        -1.7804260651282457
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 54,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 10,
+        "plane": 6,
+        "sphere": 3
+      },
+      "faces": 21,
+      "kernel": {
+        "edges": 57,
+        "faces": 21,
+        "shells": 1,
+        "vertices": 41
+      },
+      "mass_g": 6.596487110212289,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Frame_B",
+      "notes": [],
+      "vertices": 38,
+      "volume_mm3": 5113.555899389371
+    },
+    {
+      "area_mm2": 5443.3531030967415,
+      "bbox": {
+        "max": [
+          70.00000000000004,
+          134.99999999999994,
+          0.0
+        ],
+        "min": [
+          -70.00000000000006,
+          102.99999999999999,
+          -5.4
+        ]
+      },
+      "center_of_mass": [
+        2.6004786022189256e-15,
+        114.47826003400576,
+        -1.7901474490941802
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 58,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 10,
+        "plane": 6,
+        "sphere": 5
+      },
+      "faces": 23,
+      "kernel": {
+        "edges": 63,
+        "faces": 23,
+        "shells": 1,
+        "vertices": 47
+      },
+      "mass_g": 8.883844297324428,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Frame_Top",
+      "notes": [],
+      "vertices": 42,
+      "volume_mm3": 6886.701005677851
+    },
+    {
+      "area_mm2": 6670.982794533709,
+      "bbox": {
+        "max": [
+          -70.0,
+          134.99999999999991,
+          0.0
+        ],
+        "min": [
+          -110.00000000000004,
+          -20.000000000000025,
+          -5.4
+        ]
+      },
+      "center_of_mass": [
+        -96.10787288913595,
+        63.09584104710801,
+        -1.790070611343174
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 72,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 10,
+        "plane": 10,
+        "sphere": 6
+      },
+      "faces": 28,
+      "kernel": {
+        "edges": 78,
+        "faces": 28,
+        "shells": 1,
+        "vertices": 58
+      },
+      "mass_g": 10.949589355667296,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Frame_L",
+      "notes": [],
+      "vertices": 52,
+      "volume_mm3": 8488.053764083175
+    },
+    {
+      "area_mm2": 6670.982794533686,
+      "bbox": {
+        "max": [
+          110.00000000000004,
+          135.0,
+          0.0
+        ],
+        "min": [
+          69.99999999999999,
+          -20.00000000000029,
+          -5.4
+        ]
+      },
+      "center_of_mass": [
+        96.10787288913589,
+        63.095841047107974,
+        -1.7900706113431752
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 72,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 10,
+        "plane": 10,
+        "sphere": 6
+      },
+      "faces": 28,
+      "kernel": {
+        "edges": 78,
+        "faces": 28,
+        "shells": 1,
+        "vertices": 58
+      },
+      "mass_g": 10.949589355667282,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Frame_R",
+      "notes": [],
+      "vertices": 52,
+      "volume_mm3": 8488.053764083164
+    },
+    {
+      "area_mm2": 3100.335331522426,
+      "bbox": {
+        "max": [
+          -39.99999999999977,
+          -19.999999999999854,
+          0.0
+        ],
+        "min": [
+          -90.41689164856513,
+          -99.4879079239301,
+          -5.4
+        ]
+      },
+      "center_of_mass": [
+        -63.46621475711428,
+        -55.82834435849047,
+        -1.7608783768559122
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 38,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 6,
+        "plane": 6,
+        "sphere": 1
+      },
+      "faces": 15,
+      "kernel": {
+        "edges": 39,
+        "faces": 15,
+        "shells": 1,
+        "vertices": 27
+      },
+      "mass_g": 4.838847118041607,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Frame_LL",
+      "notes": [],
+      "vertices": 26,
+      "volume_mm3": 3751.0442775516335
+    },
+    {
+      "area_mm2": 3100.3353315223912,
+      "bbox": {
+        "max": [
+          90.41689164856516,
+          -19.99999999999978,
+          0.0
+        ],
+        "min": [
+          39.99999999999982,
+          -99.48790792392985,
+          -5.4
+        ]
+      },
+      "center_of_mass": [
+        63.46621475711435,
+        -55.82834435849049,
+        -1.7608783768559153
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 38,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 6,
+        "plane": 6,
+        "sphere": 1
+      },
+      "faces": 15,
+      "kernel": {
+        "edges": 39,
+        "faces": 15,
+        "shells": 1,
+        "vertices": 27
+      },
+      "mass_g": 4.838847118041604,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Frame_LR",
+      "notes": [],
+      "vertices": 26,
+      "volume_mm3": 3751.0442775516312
+    },
+    {
+      "area_mm2": 346.51449628408903,
+      "bbox": {
+        "max": [
+          154.5,
+          4.5,
+          14.0
+        ],
+        "min": [
+          145.5,
+          -4.5,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        150.00000000000003,
+        9.067671377572218e-15,
+        8.392700729927029
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 9,
+      "face_types": {
+        "cone": 1,
+        "cylinder": 2,
+        "plane": 2
+      },
+      "faces": 5,
+      "kernel": {
+        "edges": 9,
+        "faces": 5,
+        "shells": 1,
+        "vertices": 6
+      },
+      "mass_g": 0.46267805805743306,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Pin",
+      "notes": [],
+      "vertices": 6,
+      "volume_mm3": 358.6651612848318
+    },
+    {
+      "area_mm2": 111.63817226026804,
+      "bbox": {
+        "max": [
+          151.50000000000003,
+          31.50000000000001,
+          11.000000000000092
+        ],
+        "min": [
+          148.50000000000003,
+          28.50000000000004,
+          -7.338714347459692e-14
+        ]
+      },
+      "center_of_mass": [
+        150.0,
+        30.00000000000001,
+        5.50000000000001
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 7,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 1,
+        "plane": 2
+      },
+      "faces": 5,
+      "kernel": {
+        "edges": 7,
+        "faces": 5,
+        "shells": 1,
+        "vertices": 4
+      },
+      "mass_g": 0.09760142976539907,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Dowel",
+      "notes": [],
+      "vertices": 4,
+      "volume_mm3": 75.66002307395276
+    },
+    {
+      "area_mm2": 219.33960765940114,
+      "bbox": {
+        "max": [
+          152.8,
+          -27.2,
+          14.000000000000002
+        ],
+        "min": [
+          147.2,
+          -32.800000000000004,
+          -4.440892098500626e-16
+        ]
+      },
+      "center_of_mass": [
+        150.0,
+        -29.99999999999996,
+        8.533337283584878
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 31,
+      "face_types": {
+        "cone": 3,
+        "cylinder": 1,
+        "plane": 7,
+        "sphere": 1
+      },
+      "faces": 12,
+      "kernel": {
+        "edges": 34,
+        "faces": 13,
+        "shells": 1,
+        "vertices": 23
+      },
+      "mass_g": 0.14187398351366762,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Snap",
+      "notes": [],
+      "vertices": 21,
+      "volume_mm3": 109.97983218113768
+    },
+    {
+      "area_mm2": 2050.927070963014,
+      "bbox": {
+        "max": [
+          212.0,
+          7.0,
+          6.000000000000001
+        ],
+        "min": [
+          168.0,
+          -7.0,
+          -8.881784197001252e-16
+        ]
+      },
+      "center_of_mass": [
+        190.1373571211353,
+        0.04647575939350554,
+        3.0
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 24,
+      "face_types": {
+        "cylinder": 3,
+        "plane": 7
+      },
+      "faces": 10,
+      "kernel": {
+        "edges": 24,
+        "faces": 10,
+        "shells": 1,
+        "vertices": 16
+      },
+      "mass_g": 4.496537608575317,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "SnapTestBoard",
+      "notes": [],
+      "vertices": 16,
+      "volume_mm3": 3485.688068663036
+    },
+    {
+      "area_mm2": 1737.4691893337238,
+      "bbox": {
+        "max": [
+          212.0,
+          27.0,
+          4.000000000000123
+        ],
+        "min": [
+          168.0,
+          13.0,
+          0.0
+        ]
+      },
+      "center_of_mass": [
+        190.1458655648354,
+        20.046975466659294,
+        1.9822793203893563
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 33,
+      "face_types": {
+        "cone": 3,
+        "cylinder": 3,
+        "plane": 7
+      },
+      "faces": 13,
+      "kernel": {
+        "edges": 33,
+        "faces": 13,
+        "shells": 1,
+        "vertices": 22
+      },
+      "mass_g": 2.965803426934956,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "SnapTestFrame",
+      "notes": [],
+      "vertices": 22,
+      "volume_mm3": 2299.072423980586
+    }
+  ],
+  "body_count": 16,
+  "params": [
+    {
+      "comment": "",
+      "error": null,
+      "expression": "220.0 mm",
+      "model": false,
+      "name": "W",
+      "unit": "mm",
+      "value": 220.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "270.0 mm",
+      "model": false,
+      "name": "H",
+      "unit": "mm",
+      "value": 270.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "55.0 mm",
+      "model": false,
+      "name": "Ls",
+      "unit": "mm",
+      "value": 55.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "135.0 mm",
+      "model": false,
+      "name": "Ytop",
+      "unit": "mm",
+      "value": 135.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "18.0 mm",
+      "model": false,
+      "name": "top_dip",
+      "unit": "mm",
+      "value": 18.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "6.0 mm",
+      "model": false,
+      "name": "T",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "55.0 mm",
+      "model": false,
+      "name": "ell_a",
+      "unit": "mm",
+      "value": 55.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "70.0 mm",
+      "model": false,
+      "name": "ell_b",
+      "unit": "mm",
+      "value": 70.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "8.0 mm",
+      "model": false,
+      "name": "hex_af",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.0 mm",
+      "model": false,
+      "name": "hex_web",
+      "unit": "mm",
+      "value": 3.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "62.0 mm",
+      "model": false,
+      "name": "pin_a",
+      "unit": "mm",
+      "value": 62.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "77.0 mm",
+      "model": false,
+      "name": "pin_b",
+      "unit": "mm",
+      "value": 77.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "5.2 mm",
+      "model": false,
+      "name": "pin_hole",
+      "unit": "mm",
+      "value": 5.2
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "5.0 mm",
+      "model": false,
+      "name": "pin_depth",
+      "unit": "mm",
+      "value": 5.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "5.0 mm",
+      "model": false,
+      "name": "pin_d",
+      "unit": "mm",
+      "value": 5.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "9.0 mm",
+      "model": false,
+      "name": "pin_head",
+      "unit": "mm",
+      "value": 9.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "11.0 mm",
+      "model": false,
+      "name": "pin_shaft",
+      "unit": "mm",
+      "value": 11.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "14.0 mm",
+      "model": false,
+      "name": "pin_len",
+      "unit": "mm",
+      "value": 14.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "8.0 mm",
+      "model": false,
+      "name": "drain_x",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "104.0 mm",
+      "model": false,
+      "name": "drain_y",
+      "unit": "mm",
+      "value": 104.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "4.0 mm",
+      "model": false,
+      "name": "drain_d",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "14.0 mm",
+      "model": false,
+      "name": "frame_w",
+      "unit": "mm",
+      "value": 14.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2.5 mm",
+      "model": false,
+      "name": "frame_t",
+      "unit": "mm",
+      "value": 2.5
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.0 mm",
+      "model": false,
+      "name": "ridge_in",
+      "unit": "mm",
+      "value": 3.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "11.0 mm",
+      "model": false,
+      "name": "ridge_out",
+      "unit": "mm",
+      "value": 11.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "1.5 mm",
+      "model": false,
+      "name": "ridge_t",
+      "unit": "mm",
+      "value": 1.5
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2.8 mm",
+      "model": false,
+      "name": "rivet_a",
+      "unit": "mm",
+      "value": 2.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "1.4 mm",
+      "model": false,
+      "name": "rivet_h",
+      "unit": "mm",
+      "value": 1.4
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "24.0 mm",
+      "model": false,
+      "name": "rivet_pitch",
+      "unit": "mm",
+      "value": 24.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "70.0 mm",
+      "model": false,
+      "name": "frame_cut_x",
+      "unit": "mm",
+      "value": 70.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "20.0 mm",
+      "model": false,
+      "name": "frame_cut_y",
+      "unit": "mm",
+      "value": 20.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "40.0 mm",
+      "model": false,
+      "name": "frame_cut_xb",
+      "unit": "mm",
+      "value": 40.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.6 mm",
+      "model": false,
+      "name": "snap_hole",
+      "unit": "mm",
+      "value": 3.6
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.4 mm",
+      "model": false,
+      "name": "snap_shaft",
+      "unit": "mm",
+      "value": 3.4
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "0.35 mm",
+      "model": false,
+      "name": "snap_catch",
+      "unit": "mm",
+      "value": 0.35
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2.5 mm",
+      "model": false,
+      "name": "snap_barb",
+      "unit": "mm",
+      "value": 2.5
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "1.2 mm",
+      "model": false,
+      "name": "snap_slot",
+      "unit": "mm",
+      "value": 1.2
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "8.0 mm",
+      "model": false,
+      "name": "snap_slot_len",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "0.2 mm",
+      "model": false,
+      "name": "snap_slack",
+      "unit": "mm",
+      "value": 0.2
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "1.0 mm",
+      "model": false,
+      "name": "engrave",
+      "unit": "mm",
+      "value": 1.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "10.0 mm",
+      "model": false,
+      "name": "frond_off",
+      "unit": "mm",
+      "value": 10.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "7.0 mm",
+      "model": false,
+      "name": "frond_x0",
+      "unit": "mm",
+      "value": 7.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "80.0 mm",
+      "model": false,
+      "name": "frond_x1",
+      "unit": "mm",
+      "value": 80.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "4.0 mm",
+      "model": false,
+      "name": "rib_w",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "10.0 mm",
+      "model": false,
+      "name": "rib_h",
+      "unit": "mm",
+      "value": 10.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "24.0 mm",
+      "model": false,
+      "name": "arm_w",
+      "unit": "mm",
+      "value": 24.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "170.0 mm",
+      "model": false,
+      "name": "arm_len",
+      "unit": "mm",
+      "value": 170.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "10.0 mm",
+      "model": false,
+      "name": "arm_t",
+      "unit": "mm",
+      "value": 10.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "50.0 mm",
+      "model": false,
+      "name": "bolt_d",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.4 mm",
+      "model": false,
+      "name": "bolt_clear",
+      "unit": "mm",
+      "value": 3.4
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "5.8 mm",
+      "model": false,
+      "name": "nut_af",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2.6 mm",
+      "model": false,
+      "name": "nut_depth",
+      "unit": "mm",
+      "value": 2.6
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.2 mm",
+      "model": false,
+      "name": "dowel_hole",
+      "unit": "mm",
+      "value": 3.2
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "6.0 mm",
+      "model": false,
+      "name": "dowel_depth",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.0 mm",
+      "model": false,
+      "name": "dowel_d",
+      "unit": "mm",
+      "value": 3.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "55.0 mm",
+      "model": false,
+      "name": "key_x",
+      "unit": "mm",
+      "value": 55.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "95.0 mm",
+      "model": false,
+      "name": "key_y",
+      "unit": "mm",
+      "value": 95.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "8.0 mm",
+      "model": false,
+      "name": "key_head",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "4.0 mm",
+      "model": false,
+      "name": "key_neck",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "10.0 mm",
+      "model": false,
+      "name": "key_slot",
+      "unit": "mm",
+      "value": 10.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2.0 mm",
+      "model": false,
+      "name": "key_floor",
+      "unit": "mm",
+      "value": 2.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "3.0 mm",
+      "model": false,
+      "name": "key_neck_t",
+      "unit": "mm",
+      "value": 3.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "20.0 mm",
+      "model": false,
+      "name": "key_boss_w",
+      "unit": "mm",
+      "value": 20.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "28.0 mm",
+      "model": false,
+      "name": "key_boss_h",
+      "unit": "mm",
+      "value": 28.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "40.0 mm",
+      "model": false,
+      "name": "rib_x1",
+      "unit": "mm",
+      "value": 40.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "80.0 mm",
+      "model": false,
+      "name": "rib_x2",
+      "unit": "mm",
+      "value": 80.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "45.0 mm",
+      "model": false,
+      "name": "rib_y1",
+      "unit": "mm",
+      "value": 45.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "90.0 mm",
+      "model": false,
+      "name": "rib_y2",
+      "unit": "mm",
+      "value": 90.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "30.0 mm",
+      "model": false,
+      "name": "dowel_v1",
+      "unit": "mm",
+      "value": 30.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "115.0 mm",
+      "model": false,
+      "name": "dowel_v2",
+      "unit": "mm",
+      "value": 115.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "30.0 mm",
+      "model": false,
+      "name": "dowel_h1",
+      "unit": "mm",
+      "value": 30.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "95.0 mm",
+      "model": false,
+      "name": "dowel_h2",
+      "unit": "mm",
+      "value": 95.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "(W*W/4 + (H-Ls)*(H-Ls))/W",
+      "model": false,
+      "name": "R_arc",
+      "unit": "mm",
+      "value": 265.1136363636364
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "(W*W/16 + top_dip*top_dip)/(2*top_dip)",
+      "model": false,
+      "name": "R_top",
+      "unit": "mm",
+      "value": 93.02777777777777
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "Ytop - top_dip + R_top",
+      "model": false,
+      "name": "Y_top_c",
+      "unit": "mm",
+      "value": 210.02777777777777
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "(rivet_a*rivet_a + rivet_h*rivet_h)/(2*rivet_h)",
+      "model": false,
+      "name": "rivet_r",
+      "unit": "mm",
+      "value": 3.5
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2*dowel_depth - 1 mm",
+      "model": false,
+      "name": "dowel_len",
+      "unit": "mm",
+      "value": 11.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "ell_a",
+      "model": true,
+      "name": "d15",
+      "unit": "mm",
+      "value": 55.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2*ell_b + 20 mm",
+      "model": true,
+      "name": "d16",
+      "unit": "mm",
+      "value": 160.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w",
+      "model": true,
+      "name": "d17",
+      "unit": "mm",
+      "value": 24.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w",
+      "model": true,
+      "name": "d18",
+      "unit": "mm",
+      "value": 24.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "2*ell_a + 20 mm",
+      "model": true,
+      "name": "d19",
+      "unit": "mm",
+      "value": 130.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(9.0 deg)",
+      "model": true,
+      "name": "d22",
+      "unit": "mm",
+      "value": 61.23667711689854
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(9.0 deg)",
+      "model": true,
+      "name": "d23",
+      "unit": "mm",
+      "value": 12.045453808097777
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(27.0 deg)",
+      "model": true,
+      "name": "d24",
+      "unit": "mm",
+      "value": 55.24240449967881
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(27.0 deg)",
+      "model": true,
+      "name": "d25",
+      "unit": "mm",
+      "value": 34.9572684799451
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(45.0 deg)",
+      "model": true,
+      "name": "d26",
+      "unit": "mm",
+      "value": 43.84062043356595
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(45.0 deg)",
+      "model": true,
+      "name": "d27",
+      "unit": "mm",
+      "value": 54.44722215136415
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(63.0 deg)",
+      "model": true,
+      "name": "d28",
+      "unit": "mm",
+      "value": 28.147410983851902
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(63.0 deg)",
+      "model": true,
+      "name": "d29",
+      "unit": "mm",
+      "value": 68.60750236250432
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(81.0 deg)",
+      "model": true,
+      "name": "d30",
+      "unit": "mm",
+      "value": 9.698936832494317
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(81.0 deg)",
+      "model": true,
+      "name": "d31",
+      "unit": "mm",
+      "value": 76.0520022258256
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(9.0 deg)",
+      "model": true,
+      "name": "d32",
+      "unit": "mm",
+      "value": 61.23667711689854
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(9.0 deg)",
+      "model": true,
+      "name": "d33",
+      "unit": "mm",
+      "value": 12.045453808097777
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(27.0 deg)",
+      "model": true,
+      "name": "d34",
+      "unit": "mm",
+      "value": 55.24240449967881
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(27.0 deg)",
+      "model": true,
+      "name": "d35",
+      "unit": "mm",
+      "value": 34.9572684799451
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(45.0 deg)",
+      "model": true,
+      "name": "d36",
+      "unit": "mm",
+      "value": 43.84062043356595
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(45.0 deg)",
+      "model": true,
+      "name": "d37",
+      "unit": "mm",
+      "value": 54.44722215136415
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(63.0 deg)",
+      "model": true,
+      "name": "d38",
+      "unit": "mm",
+      "value": 28.147410983851902
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(63.0 deg)",
+      "model": true,
+      "name": "d39",
+      "unit": "mm",
+      "value": 68.60750236250432
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(81.0 deg)",
+      "model": true,
+      "name": "d40",
+      "unit": "mm",
+      "value": 9.698936832494317
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(81.0 deg)",
+      "model": true,
+      "name": "d41",
+      "unit": "mm",
+      "value": 76.0520022258256
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(9.0 deg)",
+      "model": true,
+      "name": "d42",
+      "unit": "mm",
+      "value": 61.23667711689854
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(9.0 deg)",
+      "model": true,
+      "name": "d43",
+      "unit": "mm",
+      "value": 12.045453808097777
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(27.0 deg)",
+      "model": true,
+      "name": "d44",
+      "unit": "mm",
+      "value": 55.24240449967881
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(27.0 deg)",
+      "model": true,
+      "name": "d45",
+      "unit": "mm",
+      "value": 34.9572684799451
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(45.0 deg)",
+      "model": true,
+      "name": "d46",
+      "unit": "mm",
+      "value": 43.84062043356595
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(45.0 deg)",
+      "model": true,
+      "name": "d47",
+      "unit": "mm",
+      "value": 54.44722215136415
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(63.0 deg)",
+      "model": true,
+      "name": "d48",
+      "unit": "mm",
+      "value": 28.147410983851902
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(63.0 deg)",
+      "model": true,
+      "name": "d49",
+      "unit": "mm",
+      "value": 68.60750236250432
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(81.0 deg)",
+      "model": true,
+      "name": "d50",
+      "unit": "mm",
+      "value": 9.698936832494317
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(81.0 deg)",
+      "model": true,
+      "name": "d51",
+      "unit": "mm",
+      "value": 76.0520022258256
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(9.0 deg)",
+      "model": true,
+      "name": "d52",
+      "unit": "mm",
+      "value": 61.23667711689854
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(9.0 deg)",
+      "model": true,
+      "name": "d53",
+      "unit": "mm",
+      "value": 12.045453808097777
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(27.0 deg)",
+      "model": true,
+      "name": "d54",
+      "unit": "mm",
+      "value": 55.24240449967881
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(27.0 deg)",
+      "model": true,
+      "name": "d55",
+      "unit": "mm",
+      "value": 34.9572684799451
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(45.0 deg)",
+      "model": true,
+      "name": "d56",
+      "unit": "mm",
+      "value": 43.84062043356595
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(45.0 deg)",
+      "model": true,
+      "name": "d57",
+      "unit": "mm",
+      "value": 54.44722215136415
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(63.0 deg)",
+      "model": true,
+      "name": "d58",
+      "unit": "mm",
+      "value": 28.147410983851902
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(63.0 deg)",
+      "model": true,
+      "name": "d59",
+      "unit": "mm",
+      "value": 68.60750236250432
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_a*cos(81.0 deg)",
+      "model": true,
+      "name": "d60",
+      "unit": "mm",
+      "value": 9.698936832494317
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "pin_b*sin(81.0 deg)",
+      "model": true,
+      "name": "d61",
+      "unit": "mm",
+      "value": 76.0520022258256
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d62",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d63",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d64",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d65",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d66",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d67",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d68",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d69",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d70",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d71",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d72",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d73",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d74",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d75",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d76",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d77",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "drain_x",
+      "model": true,
+      "name": "d78",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "drain_y",
+      "model": true,
+      "name": "d79",
+      "unit": "mm",
+      "value": 104.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "drain_x",
+      "model": true,
+      "name": "d80",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "drain_y",
+      "model": true,
+      "name": "d81",
+      "unit": "mm",
+      "value": 104.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "ell_a + 1 mm + rib_w",
+      "model": true,
+      "name": "d142",
+      "unit": "mm",
+      "value": 60.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "ell_a + 1 mm",
+      "model": true,
+      "name": "d143",
+      "unit": "mm",
+      "value": 56.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d229",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d230",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d231",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d232",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d233",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d234",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d235",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d236",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d237",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d238",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d239",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d240",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d241",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d242",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d243",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d244",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d245",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d246",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d247",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d248",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d249",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d250",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d251",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d252",
+      "unit": "mm",
+      "value": 6.0
+    }
+  ],
+  "sketches": [
+    {
+      "curves": 15,
+      "dof": 0,
+      "id": 7,
+      "name": "HexField",
+      "profiles": 13,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 0,
+      "dof": 0,
+      "id": 9,
+      "name": "PinPts",
+      "profiles": 0,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 0,
+      "dof": 0,
+      "id": 10,
+      "name": "BoltPts",
+      "profiles": 0,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 0,
+      "dof": 0,
+      "id": 11,
+      "name": "DrainPts",
+      "profiles": 0,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 385,
+      "dof": 351,
+      "id": 15,
+      "name": "Engraving",
+      "profiles": 188,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 6,
+      "dof": 0,
+      "id": 40,
+      "name": "RibEll",
+      "profiles": 2,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 64,
+      "dof": 0,
+      "id": 83,
+      "name": "NutHex",
+      "profiles": 8,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    }
+  ],
+  "timeline": [
+    {
+      "error": null,
+      "id": 1,
+      "ms": 18.296094999999998,
+      "name": "BoardArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 2,
+      "ms": 26.738296000000002,
+      "name": "BoardArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 3,
+      "ms": 12.256051000000001,
+      "name": "BoardLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 4,
+      "ms": 11.805291,
+      "name": "BoardTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 5,
+      "ms": 12.118051,
+      "name": "BoardDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 6,
+      "ms": 12.714974999999999,
+      "name": "BoardDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 7,
+      "ms": 0.215384,
+      "name": "HexField",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 8,
+      "ms": 411.02626799999996,
+      "name": "HexHoles",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CellGridFeature",
+      "warning": "curves other than lines and arcs: cells are kept or dropped by their exact distance to them, a trimmed piece is followed to within 0.0001 mm, and their loop never snaps"
+    },
+    {
+      "error": null,
+      "id": 9,
+      "ms": 0.090429,
+      "name": "PinPts",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 10,
+      "ms": 0.048896,
+      "name": "BoltPts",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 11,
+      "ms": 0.029658,
+      "name": "DrainPts",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 12,
+      "ms": 1542.164127,
+      "name": "PinHoles",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "HoleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 13,
+      "ms": 2845.288112,
+      "name": "BoltHoles",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "HoleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 14,
+      "ms": 433.22202100000004,
+      "name": "Drains",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "HoleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 15,
+      "ms": 5.7294659999999995,
+      "name": "Engraving",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 16,
+      "ms": 3313.7144869999997,
+      "name": "Engrave",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 17,
+      "ms": 9.464176,
+      "name": "RibOuterArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 18,
+      "ms": 20.468522,
+      "name": "RibOuterArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 19,
+      "ms": 11.820501,
+      "name": "RibOuterLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 20,
+      "ms": 14.363002,
+      "name": "RibOuterTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 21,
+      "ms": 15.281879,
+      "name": "RibOuterDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 22,
+      "ms": 12.472232,
+      "name": "RibOuterDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 23,
+      "ms": 8.046145,
+      "name": "RibInnerArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 24,
+      "ms": 25.657249,
+      "name": "RibInnerArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 25,
+      "ms": 12.448838,
+      "name": "RibInnerLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 26,
+      "ms": 13.817187,
+      "name": "RibInnerTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 27,
+      "ms": 16.017151000000002,
+      "name": "RibInnerDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 28,
+      "ms": 17.024369,
+      "name": "RibInnerDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 29,
+      "ms": 2.349222,
+      "name": "GridV1R",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 30,
+      "ms": 5.375981,
+      "name": "GridV1L",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": "the joined piece doesn't touch `Grid`, so `Grid` is now in 2 separate pieces (New Body makes it a body of its own)"
+    },
+    {
+      "error": null,
+      "id": 31,
+      "ms": 6.451256,
+      "name": "GridV2R",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": "the joined piece doesn't touch `Grid`, so `Grid` is now in 3 separate pieces (New Body makes it a body of its own)"
+    },
+    {
+      "error": null,
+      "id": 32,
+      "ms": 7.502326999999999,
+      "name": "GridV2L",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": "the joined piece doesn't touch `Grid`, so `Grid` is now in 4 separate pieces (New Body makes it a body of its own)"
+    },
+    {
+      "error": null,
+      "id": 33,
+      "ms": 25.918287000000003,
+      "name": "GridH1T",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 34,
+      "ms": 35.960453,
+      "name": "GridH1B",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 35,
+      "ms": 44.06558,
+      "name": "GridH2T",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 36,
+      "ms": 43.097279,
+      "name": "GridH2B",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 37,
+      "ms": 150.14229300000002,
+      "name": "GridClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 38,
+      "ms": 27.748105,
+      "name": "RimBand",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 39,
+      "ms": 109.209848,
+      "name": "RibsJoin",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 40,
+      "ms": 0.259086,
+      "name": "RibEll",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 41,
+      "ms": 790.182588,
+      "name": "RingRib",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 42,
+      "ms": 653.00386,
+      "name": "RingClear",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 43,
+      "ms": 109.094032,
+      "name": "ArmClearV",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 44,
+      "ms": 119.315319,
+      "name": "ArmClearH",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 45,
+      "ms": 57.342417,
+      "name": "KeyBossR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 46,
+      "ms": 53.559422000000005,
+      "name": "KeyBossL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 47,
+      "ms": 59.003596,
+      "name": "KeyEntryR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 48,
+      "ms": 51.127493,
+      "name": "KeyChannelR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 49,
+      "ms": 59.448442,
+      "name": "KeyChannelEndR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 50,
+      "ms": 112.516435,
+      "name": "KeyNeckR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 51,
+      "ms": 74.351035,
+      "name": "KeyNeckEndR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 52,
+      "ms": 58.88998,
+      "name": "KeyEntryL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 53,
+      "ms": 55.070927999999995,
+      "name": "KeyChannelL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 54,
+      "ms": 76.567335,
+      "name": "KeyChannelEndL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 55,
+      "ms": 126.266246,
+      "name": "KeyNeckL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 56,
+      "ms": 62.010574999999996,
+      "name": "KeyNeckEndL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 57,
+      "ms": 1215.782114,
+      "name": "BoardRibs",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 58,
+      "ms": 615.4955050000001,
+      "name": "SplitV",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SplitBodyFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 59,
+      "ms": 271.353834,
+      "name": "SplitHR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SplitBodyFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 60,
+      "ms": 417.908614,
+      "name": "SplitHL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SplitBodyFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 61,
+      "ms": 149.430373,
+      "name": "DowelV1T",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 62,
+      "ms": 137.66261,
+      "name": "DowelH1R",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 63,
+      "ms": 97.73029199999999,
+      "name": "DowelV1B",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 64,
+      "ms": 112.549424,
+      "name": "DowelH1L",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 65,
+      "ms": 112.730282,
+      "name": "DowelV2T",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 66,
+      "ms": 140.89311700000002,
+      "name": "DowelH2R",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 67,
+      "ms": 98.170577,
+      "name": "DowelV2B",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 68,
+      "ms": 142.785066,
+      "name": "DowelH2L",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 69,
+      "ms": 182.810048,
+      "name": "SnapHoleB1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 70,
+      "ms": 144.947036,
+      "name": "SnapHoleB2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 71,
+      "ms": 88.139778,
+      "name": "SnapHoleB3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 72,
+      "ms": 95.780806,
+      "name": "SnapHoleB4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 73,
+      "ms": 119.183759,
+      "name": "SnapHoleB5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 74,
+      "ms": 92.99904000000001,
+      "name": "SnapHoleB6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 75,
+      "ms": 93.674255,
+      "name": "SnapHoleB7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 76,
+      "ms": 42.511579,
+      "name": "SnapHoleB8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 77,
+      "ms": 81.94688699999999,
+      "name": "SnapHoleB9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 78,
+      "ms": 46.695157,
+      "name": "SnapHoleB10",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 79,
+      "ms": 42.744844,
+      "name": "SnapHoleB11",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 80,
+      "ms": 87.103576,
+      "name": "SnapHoleB12",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 81,
+      "ms": 3.725949,
+      "name": "CrossV",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 82,
+      "ms": 13.5316,
+      "name": "CrossH",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 83,
+      "ms": 0.595555,
+      "name": "NutHex",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 84,
+      "ms": 79.447207,
+      "name": "NutPockets",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 85,
+      "ms": 35.683164000000005,
+      "name": "CrossBolt1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 86,
+      "ms": 26.806206,
+      "name": "CrossBolt2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 87,
+      "ms": 27.077935,
+      "name": "CrossBolt3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 88,
+      "ms": 28.582499000000002,
+      "name": "CrossBolt4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 89,
+      "ms": 27.06484,
+      "name": "CrossBolt5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 90,
+      "ms": 22.175948,
+      "name": "CrossBolt6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 91,
+      "ms": 21.519888,
+      "name": "CrossBolt7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 92,
+      "ms": 30.958031000000002,
+      "name": "CrossBolt8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 93,
+      "ms": 10.162766999999999,
+      "name": "FrameBaseArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 94,
+      "ms": 23.719152,
+      "name": "FrameBaseArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 95,
+      "ms": 8.478798,
+      "name": "FrameBaseLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 96,
+      "ms": 9.354026999999999,
+      "name": "FrameBaseTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 97,
+      "ms": 14.419222000000001,
+      "name": "FrameBaseDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 98,
+      "ms": 15.110077,
+      "name": "FrameBaseDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 99,
+      "ms": 10.399323,
+      "name": "FrameBaseInArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 100,
+      "ms": 29.590264,
+      "name": "FrameBaseInArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 101,
+      "ms": 66.71551000000001,
+      "name": "FrameBaseInLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 102,
+      "ms": 11.719251,
+      "name": "FrameBaseInTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 103,
+      "ms": 13.219603999999999,
+      "name": "FrameBaseInDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 104,
+      "ms": 13.846413,
+      "name": "FrameBaseInDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 105,
+      "ms": 36.921606000000004,
+      "name": "FrameBaseBand",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 106,
+      "ms": 11.665791,
+      "name": "RidgeArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 107,
+      "ms": 34.268693000000006,
+      "name": "RidgeArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 108,
+      "ms": 13.291913000000001,
+      "name": "RidgeLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 109,
+      "ms": 18.088124,
+      "name": "RidgeTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 110,
+      "ms": 18.688982,
+      "name": "RidgeDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 111,
+      "ms": 12.661149,
+      "name": "RidgeDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 112,
+      "ms": 8.264479,
+      "name": "RidgeInArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 113,
+      "ms": 18.468442000000003,
+      "name": "RidgeInArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 114,
+      "ms": 7.968005,
+      "name": "RidgeInLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 115,
+      "ms": 10.388860999999999,
+      "name": "RidgeInTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 116,
+      "ms": 12.702376,
+      "name": "RidgeInDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 117,
+      "ms": 13.276425,
+      "name": "RidgeInDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 118,
+      "ms": 27.728364,
+      "name": "RidgeBand",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 119,
+      "ms": 86.123512,
+      "name": "RidgeJoin",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 120,
+      "ms": 32.313562,
+      "name": "Rivet1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 121,
+      "ms": 30.318035000000002,
+      "name": "Rivet3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 122,
+      "ms": 30.112149000000002,
+      "name": "Rivet4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 123,
+      "ms": 24.849754,
+      "name": "Rivet5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 124,
+      "ms": 24.662737,
+      "name": "Rivet7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 125,
+      "ms": 33.850501,
+      "name": "Rivet8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 126,
+      "ms": 39.344394,
+      "name": "Rivet9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 127,
+      "ms": 29.03565,
+      "name": "Rivet11",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 128,
+      "ms": 34.362604,
+      "name": "Rivet12",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 129,
+      "ms": 39.102253,
+      "name": "Rivet14",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 130,
+      "ms": 38.79525,
+      "name": "Rivet17",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 131,
+      "ms": 41.606484,
+      "name": "Rivet19",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 132,
+      "ms": 38.981278,
+      "name": "Rivet20",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 133,
+      "ms": 37.789621000000004,
+      "name": "Rivet21",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 134,
+      "ms": 36.547636000000004,
+      "name": "Rivet23",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 135,
+      "ms": 40.067015999999995,
+      "name": "Rivet24",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 136,
+      "ms": 53.591398999999996,
+      "name": "Rivet25",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 137,
+      "ms": 41.603863999999994,
+      "name": "Rivet27",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 138,
+      "ms": 56.538142,
+      "name": "Rivet28",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 139,
+      "ms": 42.408463,
+      "name": "Rivet30",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 140,
+      "ms": 40.837118,
+      "name": "Rivet33",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 141,
+      "ms": 55.651013999999996,
+      "name": "Rivet34",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 142,
+      "ms": 84.547047,
+      "name": "FrameTrim",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 143,
+      "ms": 30.238113000000002,
+      "name": "SnapHoleF1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 144,
+      "ms": 188.58693300000002,
+      "name": "SnapSinkF1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 145,
+      "ms": 34.336665,
+      "name": "SnapHoleF2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 146,
+      "ms": 165.223453,
+      "name": "SnapSinkF2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 147,
+      "ms": 34.722984,
+      "name": "SnapHoleF3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 148,
+      "ms": 204.599941,
+      "name": "SnapSinkF3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 149,
+      "ms": 34.265316,
+      "name": "SnapHoleF4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 150,
+      "ms": 183.91364499999997,
+      "name": "SnapSinkF4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 151,
+      "ms": 42.432547,
+      "name": "SnapHoleF5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 152,
+      "ms": 179.80811899999998,
+      "name": "SnapSinkF5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 153,
+      "ms": 38.304271,
+      "name": "SnapHoleF6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 154,
+      "ms": 168.370926,
+      "name": "SnapSinkF6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 155,
+      "ms": 38.778675,
+      "name": "SnapHoleF7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 156,
+      "ms": 138.23603400000002,
+      "name": "SnapSinkF7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 157,
+      "ms": 31.162778,
+      "name": "SnapHoleF8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 158,
+      "ms": 110.877395,
+      "name": "SnapSinkF8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 159,
+      "ms": 41.94936,
+      "name": "SnapHoleF9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 160,
+      "ms": 92.87179499999999,
+      "name": "SnapSinkF9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 161,
+      "ms": 42.690159,
+      "name": "SnapHoleF10",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 162,
+      "ms": 184.45704099999998,
+      "name": "SnapSinkF10",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 163,
+      "ms": 43.227593,
+      "name": "SnapHoleF11",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 164,
+      "ms": 167.841151,
+      "name": "SnapSinkF11",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 165,
+      "ms": 43.114003999999994,
+      "name": "SnapHoleF12",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 166,
+      "ms": 167.829483,
+      "name": "SnapSinkF12",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 167,
+      "ms": 0.682042,
+      "name": "Frame_TopCopy",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 168,
+      "ms": 38.852241,
+      "name": "Frame_TopClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 169,
+      "ms": 0.270439,
+      "name": "Frame_LCopy",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 170,
+      "ms": 118.632953,
+      "name": "Frame_LClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 171,
+      "ms": 0.360785,
+      "name": "Frame_RCopy",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 172,
+      "ms": 32.723932999999995,
+      "name": "Frame_RClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 173,
+      "ms": 0.23671,
+      "name": "Frame_LLCopy",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 174,
+      "ms": 54.125465,
+      "name": "Frame_LLClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 175,
+      "ms": 0.25382,
+      "name": "Frame_LRCopy",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 176,
+      "ms": 34.327207,
+      "name": "Frame_LRClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 177,
+      "ms": 37.333812,
+      "name": "Frame_BClip",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 178,
+      "ms": 6.603435999999999,
+      "name": "PinShaft",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 179,
+      "ms": 47.469459,
+      "name": "PinCone",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 180,
+      "ms": 33.70288,
+      "name": "PinCap",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 181,
+      "ms": 5.691250999999999,
+      "name": "DowelBody",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 182,
+      "ms": 80.678071,
+      "name": "DowelChamfer",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ChamferFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 183,
+      "ms": 14.407022,
+      "name": "SnapBarb",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 184,
+      "ms": 20.177026,
+      "name": "SnapShaft",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 185,
+      "ms": 60.730187,
+      "name": "SnapCone",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 186,
+      "ms": 19.607658999999998,
+      "name": "SnapDomeBall",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 187,
+      "ms": 9.866387000000001,
+      "name": "SnapDomeTrim",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 188,
+      "ms": 9.148627,
+      "name": "SnapDomeJoin",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 189,
+      "ms": 24.500263,
+      "name": "SnapSlot",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 190,
+      "ms": 2.5570060000000003,
+      "name": "SnapTestBoardBlock",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 191,
+      "ms": 7.84553,
+      "name": "SnapTestBoardMark",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ChamferFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 192,
+      "ms": 16.9698,
+      "name": "SnapTestBoardHole1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 193,
+      "ms": 17.350659,
+      "name": "SnapTestBoardHole2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 194,
+      "ms": 16.754178000000003,
+      "name": "SnapTestBoardHole3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 195,
+      "ms": 2.134778,
+      "name": "SnapTestFrameBlock",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 196,
+      "ms": 7.34017,
+      "name": "SnapTestFrameMark",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ChamferFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 197,
+      "ms": 16.292824,
+      "name": "SnapTestFrameHole1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 198,
+      "ms": 77.39632,
+      "name": "SnapTestFrameSink1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 199,
+      "ms": 18.318116999999997,
+      "name": "SnapTestFrameHole2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 200,
+      "ms": 79.048497,
+      "name": "SnapTestFrameSink2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 201,
+      "ms": 19.218638,
+      "name": "SnapTestFrameHole3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 202,
+      "ms": 86.426951,
+      "name": "SnapTestFrameSink3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ConeFeature",
+      "warning": null
+    }
+  ],
+  "total": {
+    "area_mm2": 200436.53220271654,
+    "edges": 3118,
+    "faces": 1145,
+    "mass_g": 568.6576671599975,
+    "open_bodies_skipped": 0,
+    "vertices": 2089,
+    "volume_mm3": 440819.89702325396
+  }
+}

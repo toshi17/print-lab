@@ -2,10 +2,12 @@
 
 使い方: python3 tools/slice.py <モデルのフォルダ>   (例: python3 tools/slice.py slipper-rack)
 - <モデル>/print/slice.json に部品ごとの設定を書く: {"rack": {"support": true}, "hanger": {}}
+  部品の設定には filament (プリセットの名前) と process (プロセスの値の上書き、例 {"wall_loops": "3"}) も書ける。
+  "_default" に書いた設定は全部の部品に効く: {"_default": {"filament": "Generic PETG @BBL A1M"}, "plate": {}}
 - 結果: <モデル>/print/sliced/<部品>.gcode.3mf (Bambu Studio でそのまま開いてプリンタに送れる) と
   <モデル>/print/slice_result.json (印刷時間とフィラメントの重さ)
 - bambu-studio は PATH から探す。リソース (プリセット) は BAMBU_RESOURCES か、bambu-studio の隣の resources。
-プリセット: Bambu Lab A1 mini 0.4 nozzle / 0.20mm Standard @BBL A1M / Bambu PLA Basic @BBL A1M。
+プリセット: Bambu Lab A1 mini 0.4 nozzle / 0.20mm Standard @BBL A1M / Bambu PLA Basic @BBL A1M (filament で変えられる)。
 サポートを付ける部品はツリー (自動)。部品は 3MF の向きのまま置く (--orient 0)。"""
 import glob, json, os, shutil, subprocess, sys, tempfile
 
@@ -46,7 +48,8 @@ def preset(kind, name, extra=None):
 def slice_part(model_dir, part, cfg, tmp):
     paths = {}
     process_extra = {"enable_support": "1", "support_type": "tree(auto)"} if cfg.get("support") else {"enable_support": "0"}
-    for kind, name, extra in (("machine", MACHINE, None), ("process", PROCESS, process_extra), ("filament", FILAMENT, None)):
+    process_extra.update(cfg.get("process", {}))
+    for kind, name, extra in (("machine", MACHINE, None), ("process", PROCESS, process_extra), ("filament", cfg.get("filament", FILAMENT), None)):
         paths[kind] = os.path.join(tmp, f"{kind}.json")
         json.dump(preset(kind, name, extra), open(paths[kind], "w"))
     out = os.path.join(tmp, part)
@@ -69,9 +72,13 @@ def slice_part(model_dir, part, cfg, tmp):
 
 def main(model_dir):
     cfg = json.load(open(os.path.join(model_dir, "print", "slice.json")))
-    res = {"printer": MACHINE, "process": PROCESS, "filament": FILAMENT, "parts": {}}
+    default = cfg.pop("_default", {})
+    res = {"printer": MACHINE, "process": PROCESS, "filament": default.get("filament", FILAMENT), "parts": {}}
+    if default.get("process"):
+        res["process_overrides"] = default["process"]
     with tempfile.TemporaryDirectory() as tmp:
         for part, c in cfg.items():
+            c = {**default, **c, "process": {**default.get("process", {}), **c.get("process", {})}}
             res["parts"][part] = slice_part(model_dir, part, c, tmp)
             v = res["parts"][part]
             print(f"{part}: {v['minutes']//60}h{v['minutes']%60:02d}m, {v['grams']} g (support {v['support_grams']} g)")

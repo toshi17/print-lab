@@ -1,0 +1,26 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Cross"
+    ],
+    "translate": [
+     90.0,
+     90.0,
+     -6.0
+    ]
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/cross.3mf",
+    "bodies": [
+     "Cross"
+    ]
+   }
+  }
+ ]
+}

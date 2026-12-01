@@ -1,0 +1,66 @@
+{
+ "printer": "Bambu Lab A1 mini 0.4 nozzle",
+ "process": "0.20mm Standard @BBL A1M",
+ "filament": "Generic PETG @BBL A1M",
+ "parts": {
+  "plate_tr": {
+   "minutes": 162,
+   "grams": 70.4,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "plate_tl": {
+   "minutes": 162,
+   "grams": 70.4,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "plate_br": {
+   "minutes": 98,
+   "grams": 41.9,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "plate_bl": {
+   "minutes": 98,
+   "grams": 41.9,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "cross": {
+   "minutes": 86,
+   "grams": 39.5,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "frame_a": {
+   "minutes": 56,
+   "grams": 22.5,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "frame_b": {
+   "minutes": 32,
+   "grams": 12.2,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "pins": {
+   "minutes": 54,
+   "grams": 11.7,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "snap_test": {
+   "minutes": 18,
+   "grams": 5.3,
+   "support_grams": 0.0,
+   "support": false
+  }
+ },
+ "process_overrides": {
+  "wall_loops": "3",
+  "sparse_infill_density": "20%",
+  "curr_bed_type": "Textured PEI Plate"
+ }
+}
