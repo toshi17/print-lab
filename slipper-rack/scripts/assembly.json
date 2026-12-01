@@ -92,27 +92,27 @@
       -2.0
      ],
      [
-      24.0,
+      32.0,
       -2.0
      ],
      [
-      24.0,
+      32.0,
       14.0
      ],
      [
-      36.0,
+      42.0,
       14.0
      ],
      [
-      36.0,
+      42.0,
       6.0
      ],
      [
-      41.0,
+      47.0,
       6.0
      ],
      [
-      41.0,
+      47.0,
       19.0
      ],
      [
@@ -145,7 +145,7 @@
     "edges": [
      [
       0,
-      41.0,
+      47.0,
       19.0
      ]
     ],
@@ -159,7 +159,7 @@
     "edges": [
      [
       0,
-      41.0,
+      47.0,
       6.0
      ]
     ],
@@ -567,7 +567,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "88.5",
+    "offset": "94.5",
     "name": "R0_HookSketch"
    }
   },
@@ -694,7 +694,7 @@
     "edges": [
      [
       32.0,
-      96.5,
+      102.5,
       -80.0
      ]
     ],
@@ -709,7 +709,7 @@
     "height": 8.0,
     "base": [
      0,
-     88.5,
+     94.5,
      -137.0
     ],
     "axis": "Y",
@@ -724,7 +724,7 @@
     "edges": [
      [
       0,
-      96.5,
+      102.5,
       -120.0
      ]
     ],
@@ -736,7 +736,7 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 20.0,
-    "height": 84.5,
+    "height": 90.5,
     "base": [
      0,
      4.99,
@@ -1418,7 +1418,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "88.5",
+    "offset": "94.5",
     "name": "R1_HookSketch"
    }
   },
@@ -1545,7 +1545,7 @@
     "edges": [
      [
       32.0,
-      96.5,
+      102.5,
       -365.0
      ]
     ],
@@ -1560,7 +1560,7 @@
     "height": 8.0,
     "base": [
      0,
-     88.5,
+     94.5,
      -422.0
     ],
     "axis": "Y",
@@ -1575,7 +1575,7 @@
     "edges": [
      [
       0,
-      96.5,
+      102.5,
       -405.0
      ]
     ],
@@ -1587,7 +1587,7 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 20.0,
-    "height": 84.5,
+    "height": 90.5,
     "base": [
      0,
      4.99,
@@ -1617,11 +1617,11 @@
    "command": "solid.box",
    "params": {
     "length": 170,
-    "width": 10.0,
+    "width": 8.0,
     "height": 13.0,
     "corner": [
      -85,
-     25.0,
+     33.0,
      0
     ],
     "operation": "new",
@@ -1632,7 +1632,7 @@
    "command": "solid.box",
    "params": {
     "length": 12,
-    "width": 25.0,
+    "width": 33.0,
     "height": 13.0,
     "corner": [
      -97,
@@ -1647,7 +1647,7 @@
    "command": "solid.box",
    "params": {
     "length": 12,
-    "width": 25.0,
+    "width": 33.0,
     "height": 13.0,
     "corner": [
      85,

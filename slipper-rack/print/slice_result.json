@@ -5,14 +5,14 @@
  "parts": {
   "hanger": {
    "minutes": 52,
-   "grams": 19.6,
+   "grams": 20.1,
    "support_grams": 0.0,
    "support": false
   },
   "rack": {
    "minutes": 173,
-   "grams": 70.7,
-   "support_grams": 13.2,
+   "grams": 69.9,
+   "support_grams": 13.3,
    "support": true
   },
   "link": {
