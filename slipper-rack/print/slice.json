@@ -1,1 +1,12 @@
-{"hanger": {}, "rack": {"support": true}, "link": {}}
+{
+ "_default": {
+  "process": {
+   "curr_bed_type": "Textured PEI Plate"
+  }
+ },
+ "hanger": {},
+ "rack": {
+  "support": true
+ },
+ "link": {}
+}

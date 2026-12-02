@@ -1,4 +1,4 @@
-"""README のプレビュー画像を撮る (build.sh が呼ぶ)。部品ごとの画像と、取っ手に 2 段掛けた全体の画像。"""
+"""README のプレビュー画像を撮る (build.sh が呼ぶ)。部品ごとの画像と、バーに 2 段掛けた全体の画像。"""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen import P, script, stack, handle_proxy, layout
@@ -13,7 +13,7 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     for k, z in (("hanger", 70), ("rack", 85), ("link", 85)):
         snap(f"designs/{k}.sc", f"images/{k}.png", camera={"target": [0, 15, z], "yaw": 2.5, "pitch": 0.35, "distance": 400})
-    # 全体: 取っ手、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形
+    # 全体: バー、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形
     c = stack(P, 2) + handle_proxy(0, P)
     prongs = [z + P["hook_top"] for k, t, z in layout(P, 2) if k == "rack"]
     for i, pz in enumerate(prongs):

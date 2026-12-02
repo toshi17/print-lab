@@ -1,20 +1,21 @@
-"""スリッパラック (v15) の SolidCraft スクリプトを生成する。参考の商品の形に寄せた版。
-座標: X = 幅, Y = 扉から手前, Z = 上。扉の面は Y=0。単位 mm。部品は立てた向き (Z が上) で印刷する。
+"""スリッパラック (v16) の SolidCraft スクリプトを生成する。参考の商品の形に寄せた版。
+座標: X = 幅, Y = 壁から手前, Z = 上。壁の面は Y=0。単位 mm。部品は立てた向き (Z が上) で印刷する。
 
 形: 楕円 (上下が半円) の背板の前に、底が平らな U 字フックと、その底の内側に乗せた円板を置き、円板の中心を軸で背板とつなぐ。
 掛け方: 背板と U 字フックの間に、スリッパをかかとから上から差し込む。U の 2 本の爪が
 それぞれの甲の内側に入り、つま先の奥が爪の先に乗って止まる。
-甲の内側の側面は、爪と真ん中の円板の間に挟まって、ずれたり傾いたりしにくい。足裏は扉側、甲は手前を向く。
+甲の内側の側面は、爪と真ん中の円板の間に挟まって、ずれたり傾いたりしにくい。足裏は壁側、甲は手前を向く。
 連結: 部品の上端のタブにキーホールが 2 つあり、上の部品の下のピン 2 本を通して drop だけ下げて掛ける。
 
-部品: hanger = 洗面台の扉の取っ手に掛けるフック、rack = スリッパ 1 足を掛けるラック、link = ラックの間の繋ぎ。
+部品: hanger = 洗面所のタオル掛けの下の段のバーに掛けるフック、rack = スリッパ 1 足を掛けるラック、link = ラックの間の繋ぎ。
 組み方: hanger → rack → link → rack → link → rack …
 上下のスリッパは重ねられない (上の段の足裏は U の後ろで押さえられて、下の段の甲の前に逃げられない)。
 
 スリッパを掛けるには、爪の先から上に、つま先から甲の入り口までの長さ (冬用で約 15cm) と余裕の空きが要る。
 甲を爪にかぶせるまでの間、足裏は背板と U の間にあって傾けられないので、スリッパを立てたまま上から下ろすことになるため。
-ただし取っ手の棒は扉から 3.5cm しか出ていないので、足裏をその前に通せば、棒は通り道にかからない。
-そこで U を前に出して足裏を棒の前に通し、hanger は棒の下端から 1 段目の爪の先までを first_clear (8cm) にする。
+バーは壁から 8.3cm 前まで出ているので、足裏をその前に通すとラックが深くなる (壁から約 18cm 出る)。
+そこで足裏はピンの頭のすぐ前に置き、hanger はバーの下端から 1 段目の爪の先までを first_clear (16cm) 空けて、
+スリッパを立てたまま上から下ろせるようにする (sole_front_of_bar = False)。
 2 段目より下は上のラックの U が通り道にかかるので、ラックの間隔 (pitch) は下の爪の先から上のラックの U の底まで
 insert_clear の空きをとる。"""
 import json, sys
@@ -50,7 +51,8 @@ P = dict(
     # スリッパを掛けるのに要る、爪の先から上の空き = つま先から甲の入り口までの長さ + 余裕
     toe_box=150.0,      # つま先から甲の入り口まで (冬用スリッパで測った値)
     insert_clear=160.0, # 2 段目より下: 爪の先から上のラックの U の底まで
-    first_clear=80.0,   # 1 段目: 取っ手の棒の下端から爪の先まで
+    first_clear=160.0,  # 1 段目: バーの下端から爪の先まで
+    sole_front_of_bar=False,  # True: 1 段目の足裏をバーの前に通す (バーの下は短くてよいが、ラックが深くなる)
     # 上の段のスリッパの下端と、下の段のスリッパの上端の間の余裕。
     # 上の段の足裏は U の後ろで押さえられて前に逃げられないので、上下のスリッパは重ねられない
     slipper_len=275.0,  # スリッパの長さ (26cm 用)
@@ -58,27 +60,28 @@ P = dict(
     stack_margin=10.0,
     # 繋ぎ
     link_r=10.0,    # 繋ぎの四角い背板の角の丸み
-    # 取っ手 (測った値)
-    bar_gap=33.0,   # 棒の裏と扉の隙間 (測った値)
-    bar_d=8.0,      # 棒の太さ (手前から奥、測った値)
-    bar_h=13.0,     # 棒の高さ (上下、測った値)
-    bar_clr=1.0,    # 棒の周りの余裕
-    hanger_w=16.0,  # 取っ手に掛けるフックの幅。左右のスリッパの間 (±21mm より内) に収める
+    # タオル掛けの下の段のバー (測った値。断面は完全な四角ではなく誤差もあるので、余裕を 2mm とる)
+    bar_gap=63.0,   # バーの裏と壁の隙間
+    bar_d=20.0,     # バーの太さ (手前から奥)
+    bar_h=15.0,     # バーの高さ (上下)
+    bar_clr=2.0,    # バーの周りの余裕
+    hanger_w=16.0,  # バーに掛けるフックの幅。左右のスリッパの間 (±21mm より内) に収める
     hanger_r=20.0,  # hanger の背板 (角を丸めた四角) の角の丸み
     lip=8.0,        # 棒の前に下ろす返しの長さ
 )
 
 def pin_front(p):
-    """ピンの頭の前面 (扉から)。スリッパの底はこの前を通る。"""
+    """ピンの頭の前面 (壁から)。スリッパの底はこの前を通る。"""
     return p["t"] + (p["t"] + 2*p["clr"]) + p["head_len"]
 
 def bar_front(p):
-    """取っ手の棒の前面 (扉から)。"""
+    """バーの前面 (壁から)。"""
     return p["bar_gap"] + p["bar_d"]
 
 def sole_back(p):
-    """掛けたスリッパの底の後ろの面 (扉から): ピンの頭と取っ手の棒の前 (1 段目の底が棒の前を通る)。"""
-    return max(pin_front(p), bar_front(p) + p["bar_clr"]) + p["sole_clr"]
+    """掛けたスリッパの底の後ろの面 (壁から): ピンの頭の前。sole_front_of_bar ならバーの前。"""
+    back = max(pin_front(p), bar_front(p) + p["bar_clr"]) if p["sole_front_of_bar"] else pin_front(p)
+    return back + p["sole_clr"]
 
 def sole_gap(p):
     """背板の前面から U 字フックの裏までの隙間: 底の後ろの面から、底の厚さと余裕。"""
@@ -130,7 +133,7 @@ def piece(kind, z0=0.0, p=P, tag=""):
     return c
 
 def hanger(z0, p, n, body):
-    """取っ手の棒に上から掛けるフック。背板が棒の裏を通り、上で前に折れて棒をまたぎ、前に返しを下ろす。
+    """バーに上から掛けるフック。背板がバーの裏を通り、上で前に折れてバーをまたぎ、前に返しを下ろす。
     棒の裏の隙間は塊で埋めて、がたつきを抑える。幅は左右のスリッパの間に収める。
     hanger は横に寝かせて刷るので、塊の下に斜面は要らない。"""
     t = p["t"]
@@ -217,14 +220,14 @@ def u_hook(z0, p, n, body):
 def script(cmds): return {"commands": cmds}
 
 def handle_proxy(z_bar_bot, p, tag="H_"):
-    """確認用の取っ手 (棒と脚)。"""
+    """確認用のバー (棒と両端の脚)。"""
     y0 = p["bar_gap"]
     return [dict(command="solid.box", params=dict(length=170, width=p["bar_d"], height=p["bar_h"], corner=[-85, y0, z_bar_bot], operation="new", body_name=f"{tag}Bar")),
             dict(command="solid.box", params=dict(length=12, width=y0, height=p["bar_h"], corner=[-97, 0, z_bar_bot], operation="new", body_name=f"{tag}LegL")),
             dict(command="solid.box", params=dict(length=12, width=y0, height=p["bar_h"], corner=[85, 0, z_bar_bot], operation="new", body_name=f"{tag}LegR"))]
 
 def layout(p=P, racks=2):
-    """取っ手の棒の下端を基準に、各部品の下端の高さを返す: [(kind, tag, z0), ...]。"""
+    """バーの下端を基準に、各部品の下端の高さを返す: [(kind, tag, z0), ...]。"""
     bar_bot = hanger_geom(p)[0]
     lh, pitch = link_hp(p)
     out, z = [("hanger", "A_", -bar_bot)], -bar_bot
@@ -244,6 +247,8 @@ def stack(p=P, racks=2):
     return cmds
 
 def check_params(p):
+    if not p["sole_front_of_bar"] and p["first_clear"] < p["insert_clear"]:
+        raise SystemExit("first_clear must be at least insert_clear when the sole does not pass in front of the bar")
     if p["insert_clear"] < p["toe_box"] + p["toe_up"] + 5:
         raise SystemExit("insert_clear must leave room for the toe box above the prong")
     # hanger の棒の裏の塊は、下のラックのタブ (掛ける途中は drop だけ高い) より上
