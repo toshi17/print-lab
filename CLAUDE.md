@@ -11,6 +11,9 @@
 - 荷重のかかるものは `strength.py` で弱いところの応力を見積もる。PLA は層をはがす向きに弱いので、刷る向きも合わせて決める。
 - `bambu-studio` があれば `tools/slice.py <モデル>` でスライスし、`print/sliced/` と印刷時間・重さを更新する。
 - README の SolidCraft Web のリンクは `https://solidcraft.io/app/?open=` に、main の raw URL を URL エンコードして付ける。
+- PR の本文には「SolidCraft Web で確認する」の節を設け、変えたモデルの `designs/*.sc` を開くリンクを部品ごと (組んだ状態があればそれも) に貼る。
+  merge 前は main に `.sc` がないので、リンクには作業の branch の raw URL (`https://raw.githubusercontent.com/toshi17/print-lab/<branch>/<モデル>/designs/<部品>.sc`) を URL エンコードして使う。
+  貼る前に、その raw URL が push 済みで開けること (HTTP 200) を確かめる。
 
 ## 新しいモデル
 
