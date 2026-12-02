@@ -4,15 +4,17 @@
  "filament": "Bambu PLA Basic @BBL A1M",
  "parts": {
   "octopus-hook": {
-   "minutes": 143,
-   "grams": 58.4,
-   "support_grams": 2.7,
+   "minutes": 132,
+   "grams": 53.0,
+   "support_grams": 10.3,
    "support": true
   }
  },
  "process_overrides": {
   "wall_loops": "6",
   "sparse_infill_density": "40%",
-  "support_on_build_plate_only": "1"
+  "support_type": "normal(auto)",
+  "support_on_build_plate_only": "1",
+  "support_threshold_angle": "20"
  }
 }

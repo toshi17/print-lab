@@ -13,7 +13,7 @@ def main():
     color = ["--body", "Hook:color=#c9ced6", "--body", "Body:color=#e07a5f"]
     with tempfile.TemporaryDirectory() as d:
         iso, front, sec = (os.path.join(d, f"{k}.png") for k in ("iso", "front", "sec"))
-        snap("designs/octopus-hook.sc", iso, camera={"target": [0, 0, 62], "yaw": 0.6, "pitch": 0.3, "distance": 330}, extra=color)
+        snap("designs/octopus-hook.sc", iso, camera={"target": [0, 0, 75], "yaw": 0.35, "pitch": 0.3, "distance": 380}, extra=color)
         snap("designs/octopus-hook.sc", front, view="front", extra=color)
         # 断面: 手前半分 (Y<0) を削って、つばと胴の円錐、軸の穴を見せる
         js, sc = os.path.join(d, "s.json"), os.path.join(d, "s.sc")

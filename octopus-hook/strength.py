@@ -3,6 +3,7 @@
 荷重: 足 1 本に LEG_KG、連結の輪に RING_KG を掛けた重さの LOAD_FACTOR 倍 (掛け外しの衝撃を含める)。
 押し: 足の先 1 本を横から PUSH_N で押す (物を掛け外しするとき)。
 強さ: 全体を立てて (掛けたときの向きで) 刷るので、上下 (Z) に引っ張る向きは層をはがす向きで弱い。
+水平な足の曲げは層に沿う向き。
 棒は太さ 10 mm 前後なので、壁 6 周 (約 2.5 mm) とインフィル 40% (slice.json) で、曲げの実効を 0.9 とみる。
 使い方: python3 strength.py"""
 import math, os, sys
@@ -33,10 +34,10 @@ def rows():
     add("フックの輪の横の曲げ", F * h["Rp"] / zr(p["rod_d"]), PLA_ACROSS, f"全体 {F:.0f} N, 腕 {h['Rp']:.1f} mm, 直径 {p['rod_d']:.0f} mm")
     # 2. 軸の引っ張り
     add("フックの軸の引っ張り", F / (math.pi * p["rod_d"]**2 / 4), PLA_ACROSS, f"直径 {p['rod_d']:.0f} mm")
-    # 3. 足の付け根の曲げ: U の底に掛けた物。付け根の棒は 45 度なので、層をはがす向きの成分は半分より大きく見て全部とる
+    # 3. 足の付け根の曲げ: 角に掛けた物。水平な足は横に寝た棒なので、曲げは層に沿う向き
     lp = leg_path(p)
-    arm = lp["center"][0] - p["hub_v_r"]
-    add("足の付け根の曲げ (1 本)", F_leg * arm / zr(p["leg_d"]), PLA_ACROSS, f"{F_leg:.0f} N, 腕 {arm:.0f} mm, 直径 {p['leg_d']:.0f} mm")
+    arm = lp["center"][0] - p["clear_r"]
+    add("足の付け根の曲げ (1 本)", F_leg * arm / zr(p["leg_d"]), PLA_IN_LAYER, f"{F_leg:.0f} N, 腕 {arm:.0f} mm, 直径 {p['leg_d']:.0f} mm")
     # 4. 足の先を横から押す: 立ち上がりは縦で、層をはがす向き
     up = lp["tip"][1] - lp["center"][1]
     add("足の先を横に押す (1 本)", PUSH_N * up / zr(p["leg_d"]), PLA_ACROSS, f"{PUSH_N:.0f} N, 腕 {up:.0f} mm")
