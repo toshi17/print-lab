@@ -10,6 +10,7 @@
   輪の曲げが層に沿う向きになるので、棒を細くできる。
 - body: 足の付け根のふくらみ、細長い筒、4 本の足。軸が通る穴がある。下の面と足の下が同じ平面で、そのままベッドに置いて刷る。
 - base: 連結の輪と、胴を受けるつば。つばの上からメスネジの穴。輪を下にして立てて刷る。
+- hook_bar: hook の代わりに付ける、角棒 (高さ bar_h、奥行き bar_w) 用の四角い「?」形のフック。軸とネジは hook と同じ。
 組み方: フックの軸を筒の上から通し、下に出た軸の先に base をねじ込む。軸の先が穴の底に当たって止まり、
 そこでつばの上の面が胴の下の面を受ける。胴はつばの上で回る。"""
 import json, math, sys
@@ -25,6 +26,15 @@ P = dict(
     s_rho=10.0,      # S 字の曲げの半径
     tip_deg=195.0,   # フックの先の角度 (輪の中心から見て、右 = 0 度、反時計回り)。商品は約 205 度だが、パイプの入口が狭くなる
     shaft_above=10.0, # 筒の上端から S 字の始まりまで (商品は約 19 mm だが、長くするとパイプの入口が狭くなる)
+    # 角棒用のフック (hook_bar): 高さ bar_h、奥行き bar_w の角棒の上に乗る四角い「?」形
+    bar_w=15.0,      # 角棒の奥行き (手前から奥)
+    bar_h=30.0,      # 角棒の高さ
+    bar_clr=1.0,     # 角棒の前後の面との隙間
+    bar_lip=10.0,    # 奥の返しを、角棒の上の面から下ろす長さ
+    bar_corner=4.8,  # 角の丸みの半径 (棒の中心線)。内側の丸み (これから棒の半径を引いたもの) は bar_clr より小さくする。
+                     # 角棒は上の棒に接して乗るので、内側の丸みが大きいと角棒の角が当たる
+    bar_s_rho=6.0,   # 角棒の下の S 字の曲げの半径
+    bar_s_phi=45.0,  # S 字の傾き (度)
     # ネジ (軸の先のオス、base のメス)
     thread_p=1.5,    # ピッチ
     thread_clr=0.25, # メスネジを片側これだけ大きくする (刷ったネジのはめあい)
@@ -163,8 +173,13 @@ def hook(p=P):
                                                  operation="join", targets=["Hook"], name="HookRod"))]
     th = math.radians(p["tip_deg"])
     tx, tz = h["tip"]
-    c.append(dict(command="solid.fillet", params=dict(edges=[[round(tx + rs*math.cos(th), 4), 0, round(tz + rs*math.sin(th), 4)]],
-                                                      radius=rs - 0.8, name="TipRound")))
+    return c + hook_finish([round(tx + rs*math.cos(th), 4), 0, round(tz + rs*math.sin(th), 4)], p)
+
+def hook_finish(tip_edge, p=P):
+    """フックの先を丸め、軸の先にオスネジを切り、背中を平らにする (hook と hook_bar で同じ)。"""
+    rs = p["rod_d"]/2
+    z_shaft = base_z(p)[1]
+    c = [dict(command="solid.fillet", params=dict(edges=[tip_edge], radius=rs - 0.8, name="TipRound"))]
     # 軸の先のオスネジ。先は面取りして、ねじ込みはじめを入りやすくする
     c.append(dict(command="solid.chamfer", params=dict(edges=[[rs, 0, round(z_shaft, 4)]], distance=0.8, name="ShaftChamfer")))
     c.append(dict(command="solid.thread", params={"face": [rs, 0, round(z_shaft + 2, 4)], "from": [0, 0, round(z_shaft, 4)],
@@ -174,6 +189,73 @@ def hook(p=P):
     c.append(dict(command="solid.box", params=dict(length=200, width=20, height=300, corner=[-100, round(-rs + p["hook_flat"] - 20, 4), -50],
                                                    operation="cut", targets=["Hook"], name="HookFlat")))
     return c
+
+# ---- hook_bar ----
+def bar_geom(p=P):
+    """角棒用のフックの中心線 (x, z) と角棒の位置。角棒は x = ±bar_w/2 (軸の真上が真ん中)。
+    前 (x の負の側) の脚は、角棒の下の S 字で軸 (x=0) につながる。奥 (x の正の側) は上の面から bar_lip だけ返す。
+    掛け方: 角棒を奥の返しの下から入れ、フックを持ち上げて上に乗せる。そのため、角棒の下の面と S 字の間を
+    bar_lip + bar_clr 空ける (角棒の幅の範囲で)。"""
+    rs = p["rod_d"]/2
+    xf = p["bar_w"]/2 + p["bar_clr"] + rs                      # 前と奥の脚の中心
+    z1 = p["barrel_top"] + p["shaft_above"]
+    rho, phi = p["bar_s_rho"], math.radians(p["bar_s_phi"])
+    L = (xf - 2*rho*(1 - math.cos(phi))) / math.sin(phi)
+    if L < 0:
+        raise SystemExit("角棒用のフックの S 字が合わない")
+    a1_c = (-rho, z1)                                          # 上に向かって左に曲がる
+    a1_end = (-rho + rho*math.cos(phi), z1 + rho*math.sin(phi))
+    d = (-math.sin(phi), math.cos(phi))
+    l_end = (a1_end[0] + L*d[0], a1_end[1] + L*d[1])
+    a2_c = (l_end[0] + rho*math.cos(phi), l_end[1] + rho*math.sin(phi))   # 右に曲がって、まっすぐ上へ
+    z2 = a2_c[1]
+    # S 字 (と軸) の、角棒の幅の範囲での一番高いところ (棒の太さを含む)
+    half = p["bar_w"]/2 + p["bar_clr"]
+    pts = [(0.0, z1)]
+    for i in range(61):
+        t = phi*i/60
+        pts.append((-rho + rho*math.cos(t), z1 + rho*math.sin(t)))
+        pts.append((a1_end[0] + L*d[0]*i/60, a1_end[1] + L*d[1]*i/60))
+        pts.append((a2_c[0] - rho*math.cos(phi - t), a2_c[1] - rho*math.sin(phi - t)))
+    top = -1e9
+    for x, z in pts:
+        dx = max(0.0, abs(x) - half)
+        if dx < rs:
+            top = max(top, z + math.sqrt(rs*rs - dx*dx))
+    z_bb = top + p["bar_lip"] + p["bar_clr"]                   # 角棒の下の面
+    z_bt = z_bb + p["bar_h"]                                   # 角棒の上の面 (上の棒が乗る)
+    z_top = z_bt + rs
+    return dict(xf=xf, z1=z1, a1_c=a1_c, a1_end=a1_end, l_end=l_end, a2_c=a2_c, z2=z2, s_top=top,
+                z_bb=z_bb, z_bt=z_bt, z_top=z_top, z_lip=z_bt - p["bar_lip"], height=z_top + rs)
+
+def hook_bar(p=P):
+    rs = p["rod_d"]/2
+    g = bar_geom(p)
+    xf, zt, rc = g["xf"], g["z_top"], p["bar_corner"]
+    z_shaft = base_z(p)[1]
+    c = [dict(command="solid.cylinder", params=dict(diameter=p["rod_d"], height=round(g["z1"] - z_shaft, 4), base=[0, 0, round(z_shaft, 4)],
+                                                    operation="new", body_name="Hook", name="Shaft"))]
+    c += [dict(command="sketch.create", params=dict(plane=vplane(), name="HookPathSketch")),
+          dict(command="sketch.line", params=dict(points=[[0, round(g["z1"] - 2, 4)], rnd((0, g["z1"]))])),
+          dict(command="sketch.arc.center_point", params=dict(center=rnd(g["a1_c"]), start="l1.end", end=rnd(g["a1_end"]))),
+          dict(command="sketch.line", params=dict(points=["a1.end", rnd(g["l_end"])])),
+          dict(command="sketch.arc.center_point", params=dict(center=rnd(g["a2_c"]), start="l2.end", end=rnd((-xf, g["z2"])), clockwise=True)),
+          dict(command="sketch.line", params=dict(points=["a2.end", rnd((-xf, zt - rc))])),
+          dict(command="sketch.arc.center_point", params=dict(center=rnd((-xf + rc, zt - rc)), start="l3.end", end=rnd((-xf + rc, zt)), clockwise=True)),
+          dict(command="sketch.line", params=dict(points=["a3.end", rnd((xf - rc, zt))])),
+          dict(command="sketch.arc.center_point", params=dict(center=rnd((xf - rc, zt - rc)), start="l4.end", end=rnd((xf, zt - rc)), clockwise=True)),
+          dict(command="sketch.line", params=dict(points=["a4.end", rnd((xf, g["z_lip"]))])),
+          dict(command="sketch.finish", params={}),
+          dict(command="solid.pipe", params=dict(path_sketch="HookPathSketch", path=["l1", "a1", "l2", "a2", "l3", "a3", "l4", "a4", "l5"],
+                                                 diameter=p["rod_d"], operation="join", targets=["Hook"], name="HookRod"))]
+    return c + hook_finish([round(xf + rs, 4), 0, round(g["z_lip"], 4)], p)
+
+def bar_proxy(p=P, dz=0.0, dx=0.0, name="Bar"):
+    """確認用の角棒 (Y に長い)。dz, dx だけずらせる。"""
+    g = bar_geom(p)
+    return [dict(command="solid.box", params=dict(length=p["bar_w"], width=120, height=p["bar_h"],
+                                                  corner=[round(-p["bar_w"]/2 + dx, 4), -60, round(g["z_bb"] + dz, 4)],
+                                                  operation="new", body_name=name))]
 
 # ---- body ----
 def body(p=P):
@@ -248,16 +330,16 @@ BED = 180.0
 def print_pose(part, p=P):
     """刷る向きにして、ベッドの真ん中に置くコマンド。"""
     zn, hb, zf = base_z(p)
-    if part == "hook":
+    if part in ("hook", "hook_bar"):
         # 背中 (Y の負の側の平らな面) を下に: X 軸まわりに +90 度 (Y が Z へ、Z が -Y へ)
-        y_lo, z_hi = hb, p["height"]
+        y_lo, z_hi = hb, (p["height"] if part == "hook" else bar_geom(p)["height"])
         return [dict(command="solid.move", params=dict(bodies=["Hook"], axis=[1, 0, 0], angle="90 deg", origin=[0, 0, 0],
                                                        translate=[BED/2, round(BED/2 + (y_lo + z_hi)/2, 4), round(p["rod_d"]/2 - p["hook_flat"], 4)]))]
     if part == "body":
         return [dict(command="solid.move", params=dict(bodies=["Body"], translate=[BED/2, BED/2, round(-zf, 4)]))]
     return [dict(command="solid.move", params=dict(bodies=["Base"], translate=[BED/2, BED/2, 0]))]
 
-PARTS = {"hook": hook, "body": body, "base": base}
+PARTS = {"hook": hook, "hook_bar": hook_bar, "body": body, "base": base}
 
 def check_params(p=P):
     o = opening(p)
@@ -270,8 +352,13 @@ def check_params(p=P):
         raise SystemExit("筒の壁が薄い")
     if p["neck_r"] - (p["rod_d"]/2 + p["thread_clr"]) < 2.5:
         raise SystemExit("ネジ穴のまわりの首が薄い")
-    if p["height"] - base_z(p)[1] > 175:
+    if p["height"] - base_z(p)[1] > 175 or bar_geom(p)["height"] - base_z(p)[1] > 175:
         raise SystemExit("フックが造形サイズを超える")
+    g = bar_geom(p)
+    if p["bar_corner"] - p["rod_d"]/2 >= p["bar_clr"]:
+        raise SystemExit("角棒用のフックの内側の角の丸みが大きく、角棒の角が当たる")
+    if g["z2"] > g["z_top"] - p["bar_corner"]:
+        raise SystemExit("角棒用のフックの前の脚が短すぎる")
 
 if __name__ == "__main__":
     out = sys.argv[1]
@@ -280,6 +367,9 @@ if __name__ == "__main__":
         json.dump(script(f()), open(f"{out}/{k}.json", "w"), indent=1)
         json.dump(script(print_pose(k)), open(f"{out}/{k}_print.json", "w"), indent=1)
     json.dump(script(hook() + body() + base()), open(f"{out}/assembly.json", "w"), indent=1)
+    json.dump(script(hook_bar() + body() + base()), open(f"{out}/assembly_bar.json", "w"), indent=1)
     h = hook_path(P)
     print(f"opening {opening(P):.1f} mm, S phi {math.degrees(h['phi']):.1f} deg, flange top (leg bottom) z {base_z(P)[2]:.1f}, "
           f"hook length {P['height'] - base_z(P)[1]:.1f}")
+    g = bar_geom(P)
+    print(f"bar hook: bar bottom z {g['z_bb']:.1f}, top z {g['z_bt']:.1f}, height {g['height']:.1f}, S top {g['s_top']:.1f}")

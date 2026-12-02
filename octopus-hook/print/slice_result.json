@@ -9,6 +9,12 @@
    "support_grams": 0.0,
    "support": false
   },
+  "hook_bar": {
+   "minutes": 14,
+   "grams": 8.9,
+   "support_grams": 0.0,
+   "support": false
+  },
   "body": {
    "minutes": 47,
    "grams": 21.6,

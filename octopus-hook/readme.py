@@ -2,7 +2,7 @@
 import json, math, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, hook_path, opening, base_z, thread_name
+from gen import P, hook_path, opening, base_z, thread_name, bar_geom
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/octopus-hook/designs"
 REF = "https://item.rakuten.co.jp/nattyandco/item-0414/"
@@ -21,7 +21,8 @@ def main():
     asm = bodies("assembly")
     lo = [min(v["bbox"]["min"][i] for v in asm) for i in range(3)]
     hi = [max(v["bbox"]["max"][i] for v in asm) for i in range(3)]
-    vol = {k: bodies(k)[0]["volume_mm3"] / 1000 for k in ("hook", "body", "base")}
+    vol = {k: bodies(k)[0]["volume_mm3"] / 1000 for k in ("hook", "hook_bar", "body", "base")}
+    g = bar_geom(p)
     zn, hb, zf = base_z(p)
     h = hook_path(p)
     import strength
@@ -29,18 +30,19 @@ def main():
     strength_table = "\n".join(f"| {n} | {s:.1f} MPa | {st:.1f} MPa | {st/s:.1f} 倍 |" for n, s, st, note in srows)
     sr = json.load(open("print/slice_result.json")) if os.path.exists("print/slice_result.json") else {"parts": {}}
     proc = sr.get("process_overrides", {})
-    names = {"hook": "フック", "body": "胴と足", "base": "連結の輪とつば"}
-    pose = {"hook": "寝かせる (背中の平らな面を下)", "body": "立てる (足とふくらみの下を下)", "base": "立てる (輪を下)"}
+    names = {"hook": "フック", "hook_bar": "角棒用のフック", "body": "胴と足", "base": "連結の輪とつば"}
+    pose = {"hook": "寝かせる (背中の平らな面を下)", "hook_bar": "寝かせる (背中の平らな面を下)",
+            "body": "立てる (足とふくらみの下を下)", "base": "立てる (輪を下)"}
     lines = ["| 部品 | 刷る向き | 体積 | 印刷時間 | フィラメント |", "|---|---|---|---|---|"]
     tm_total = g_total = 0
-    for k in ("hook", "body", "base"):
+    for k in ("hook", "hook_bar", "body", "base"):
         v = sr["parts"].get(k)
         tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
         gr = f"{v['grams']} g" if v else "-"
-        if v:
+        if v and k != "hook_bar":
             tm_total += v["minutes"]; g_total += v["grams"]
         lines.append(f"| `{k}` {names[k]} | {pose[k]} | {vol[k]:.1f} cm³ | {tm} | {gr} |")
-    lines.append(f"| 合計 | | {sum(vol.values()):.1f} cm³ | {tm_total//60} 時間 {tm_total%60} 分 | {g_total:.1f} g |")
+    lines.append(f"| 合計 (hook、body、base) | | {vol['hook'] + vol['body'] + vol['base']:.1f} cm³ | {tm_total//60} 時間 {tm_total%60} 分 | {g_total:.1f} g |")
     print_table = "\n".join(lines)
     dm = p["rod_d"] + 2*p["thread_clr"]
     text = f"""# タコ足フック
@@ -56,7 +58,9 @@ def main():
 
 **ブラウザで見る (SolidCraft Web)**:
 [組んだ状態]({app('assembly')}) ·
+[角棒用のフックで組んだ状態]({app('assembly_bar')}) ·
 [フック]({app('hook')}) ·
+[角棒用のフック]({app('hook_bar')}) ·
 [胴と足]({app('body')}) ·
 [連結の輪とつば]({app('base')})
 
@@ -67,6 +71,7 @@ def main():
 | 部品 | 中身 |
 |---|---|
 | `hook` | 丸い輪のフック、S 字、まっすぐな軸 (太さ {p['rod_d']:g} mm)。軸の先 {p['hole_depth'] + 1:g} mm にオスネジ ({thread_name(p['rod_d'])}: 直径 {p['rod_d']:g} mm、ピッチ {p['thread_p']:g} mm、60 度) |
+| `hook_bar` | `hook` の代わりに付ける、角棒 (高さ {p['bar_h']:g} mm、奥行き {p['bar_w']:g} mm) 用のフック。軸とネジは `hook` と同じ (「角棒用のフック」) |
 | `body` | 足の付け根のふくらみ、細長い筒、4 本の足。軸が通る穴 (直径 {p['rod_d'] + 2*p['bore_clr']:g} mm) |
 | `base` | 連結の輪と、胴を受けるつば (直径 {2*p['flange_r']:g} mm)。つばの上から深さ {p['hole_depth']:g} mm のメスネジ ({thread_name(round(dm, 4))}) |
 
@@ -77,6 +82,25 @@ def main():
 ネジは、刷ったネジがはまるように、メスネジを片側 {p['thread_clr']:g} mm 大きくしてある。
 きついときは `thread_clr` を、軸と筒の穴の間がきついときは `bore_clr` (片側 {p['bore_clr']:g} mm) を広げる。
 `base` は下から見て時計回り (上から見て反時計回り) に締まるので、胴を上から見て時計回りに回すと、つばとの摩擦で `base` がゆるむ向きの力がかかる。ゆるむようなら、締め直すか、ネジに接着剤を少し付ける。
+
+## 角棒用のフック
+
+![角棒用のフック](images/hook_bar.png)
+
+左と中: 角棒 (ベージュ、仮の形) に掛けたところ。右: 掛ける途中 (角棒を奥の返しの下に入れたところ)。
+
+高さ {p['bar_h']:g} mm、奥行き {p['bar_w']:g} mm の角棒に掛けるフック。`hook` と付け替えて使う (胴と `base` は同じ)。
+
+- 角棒の上に乗る四角い「?」形。手前の脚は角棒の前の面に沿って下り、角棒の下で S 字に曲がって軸に入る。
+  軸が角棒の真ん中の真下に来るので、まっすぐにぶら下がる。
+- 奥は、角棒の上の面から {p['bar_lip']:g} mm だけ返す。**角棒の奥に、返しの棒 ({p['rod_d']:g} mm) が入るすき間が要る**。
+- 角棒の前後の面との隙間は {p['bar_clr']:g} mm。内側の角の丸みは、角棒の角が当たらないように隙間より小さくしてある。
+- 掛け方: フックを掛ける位置より {p['bar_lip'] + p['bar_clr']:g} mm 高く持ち、角棒の手前から奥へ動かす。奥の返しが角棒の上を越えて後ろへ回り、
+  角棒がフックの内側に入る。そのまま下ろして、上の棒を角棒に乗せる。
+  そのため、角棒の下の面と S 字の間を {p['bar_lip'] + p['bar_clr']:g} mm 空けてある。`check.py` でこの道筋で当たらないことを確かめる。
+- 全体の高さは {g['height']:.0f} mm (丸いフックは {p['height']:.0f} mm)。
+
+角棒の寸法は `gen.py` の `bar_h`、`bar_w`、返しの長さは `bar_lip` で変えられる。
 
 ## 形
 
@@ -132,6 +156,7 @@ python3 strength.py # 弱いところの応力と余裕
 `check.py` は、組んだ状態 (`designs/assembly.sc`) で胴を 15 度ずつ回しながら、胴とフック、胴と `base` のいちばん近いところの距離を SolidCraft で測る。
 軸と筒の穴の間が {p['bore_clr']:g} mm 以上空き、胴はつばの上に接するだけで重ならないことを確かめる。
 ネジは、`base` を 1 ピッチの間で少しずつ動かして山の位置が合うところを探し、そこでオスとメスの山が重ならないことを確かめる。
+角棒用のフックは、角棒を上に乗せた位置から、奥の返しの下まで下げて奥へ抜く道筋で、フックと重ならないことを確かめる (逆にたどれば掛けられる)。
 """
     open("README.md", "w").write(text)
 

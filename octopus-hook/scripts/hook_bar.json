@@ -1,0 +1,256 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.0,
+    "height": 71.3147,
+    "base": [
+     0,
+     0,
+     19.6853
+    ],
+    "operation": "new",
+    "body_name": "Hook",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1.0,
+      0.0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "HookPathSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      89.0
+     ],
+     [
+      0,
+      91.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     -6.0,
+     91.0
+    ],
+    "start": "l1.end",
+    "end": [
+     -1.7574,
+     95.2426
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      -10.7426,
+      104.2279
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     -6.5,
+     108.4706
+    ],
+    "start": "l2.end",
+    "end": [
+     -12.5,
+     108.4706
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a2.end",
+     [
+      -12.5,
+      148.6562
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     -7.7,
+     148.6562
+    ],
+    "start": "l3.end",
+    "end": [
+     -7.7,
+     153.4562
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a3.end",
+     [
+      7.7,
+      153.4562
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     7.7,
+     148.6562
+    ],
+    "start": "l4.end",
+    "end": [
+     12.5,
+     148.6562
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a4.end",
+     [
+      12.5,
+      139.4562
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "HookPathSketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2",
+     "a2",
+     "l3",
+     "a3",
+     "l4",
+     "a4",
+     "l5"
+    ],
+    "diameter": 8.0,
+    "operation": "join",
+    "targets": [
+     "Hook"
+    ],
+    "name": "HookRod"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      16.5,
+      0,
+      139.4562
+     ]
+    ],
+    "radius": 3.2,
+    "name": "TipRound"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      4.0,
+      0,
+      19.6853
+     ]
+    ],
+    "distance": 0.8,
+    "name": "ShaftChamfer"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     4.0,
+     0,
+     21.6853
+    ],
+    "from": [
+     0,
+     0,
+     19.6853
+    ],
+    "designation": "C8x1.5x60",
+    "modeled": true,
+    "length": 8.5,
+    "name": "ShaftThread"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 200,
+    "width": 20,
+    "height": 300,
+    "corner": [
+     -100,
+     -23.2,
+     -50
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hook"
+    ],
+    "name": "HookFlat"
+   }
+  }
+ ]
+}

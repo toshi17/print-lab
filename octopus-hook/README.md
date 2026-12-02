@@ -11,7 +11,9 @@
 
 **ブラウザで見る (SolidCraft Web)**:
 [組んだ状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Fassembly.sc) ·
+[角棒用のフックで組んだ状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Fassembly_bar.sc) ·
 [フック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Fhook.sc) ·
+[角棒用のフック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Fhook_bar.sc) ·
 [胴と足](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Fbody.sc) ·
 [連結の輪とつば](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Fbase.sc)
 
@@ -22,6 +24,7 @@
 | 部品 | 中身 |
 |---|---|
 | `hook` | 丸い輪のフック、S 字、まっすぐな軸 (太さ 8 mm)。軸の先 8.5 mm にオスネジ (C8x1.5x60: 直径 8 mm、ピッチ 1.5 mm、60 度) |
+| `hook_bar` | `hook` の代わりに付ける、角棒 (高さ 30 mm、奥行き 15 mm) 用のフック。軸とネジは `hook` と同じ (「角棒用のフック」) |
 | `body` | 足の付け根のふくらみ、細長い筒、4 本の足。軸が通る穴 (直径 8.8 mm) |
 | `base` | 連結の輪と、胴を受けるつば (直径 19 mm)。つばの上から深さ 7.5 mm のメスネジ (C8.5x1.5x60) |
 
@@ -32,6 +35,25 @@
 ネジは、刷ったネジがはまるように、メスネジを片側 0.25 mm 大きくしてある。
 きついときは `thread_clr` を、軸と筒の穴の間がきついときは `bore_clr` (片側 0.4 mm) を広げる。
 `base` は下から見て時計回り (上から見て反時計回り) に締まるので、胴を上から見て時計回りに回すと、つばとの摩擦で `base` がゆるむ向きの力がかかる。ゆるむようなら、締め直すか、ネジに接着剤を少し付ける。
+
+## 角棒用のフック
+
+![角棒用のフック](images/hook_bar.png)
+
+左と中: 角棒 (ベージュ、仮の形) に掛けたところ。右: 掛ける途中 (角棒を奥の返しの下に入れたところ)。
+
+高さ 30 mm、奥行き 15 mm の角棒に掛けるフック。`hook` と付け替えて使う (胴と `base` は同じ)。
+
+- 角棒の上に乗る四角い「?」形。手前の脚は角棒の前の面に沿って下り、角棒の下で S 字に曲がって軸に入る。
+  軸が角棒の真ん中の真下に来るので、まっすぐにぶら下がる。
+- 奥は、角棒の上の面から 10 mm だけ返す。**角棒の奥に、返しの棒 (8 mm) が入るすき間が要る**。
+- 角棒の前後の面との隙間は 1 mm。内側の角の丸みは、角棒の角が当たらないように隙間より小さくしてある。
+- 掛け方: フックを掛ける位置より 11 mm 高く持ち、角棒の手前から奥へ動かす。奥の返しが角棒の上を越えて後ろへ回り、
+  角棒がフックの内側に入る。そのまま下ろして、上の棒を角棒に乗せる。
+  そのため、角棒の下の面と S 字の間を 11 mm 空けてある。`check.py` でこの道筋で当たらないことを確かめる。
+- 全体の高さは 157 mm (丸いフックは 155 mm)。
+
+角棒の寸法は `gen.py` の `bar_h`、`bar_w`、返しの長さは `bar_lip` で変えられる。
 
 ## 形
 
@@ -62,9 +84,10 @@
 | 部品 | 刷る向き | 体積 | 印刷時間 | フィラメント |
 |---|---|---|---|---|
 | `hook` フック | 寝かせる (背中の平らな面を下) | 9.2 cm³ | 0 時間 15 分 | 10.1 g |
+| `hook_bar` 角棒用のフック | 寝かせる (背中の平らな面を下) | 8.1 cm³ | 0 時間 14 分 | 8.9 g |
 | `body` 胴と足 | 立てる (足とふくらみの下を下) | 18.0 cm³ | 0 時間 47 分 | 21.6 g |
 | `base` 連結の輪とつば | 立てる (輪を下) | 3.9 cm³ | 0 時間 16 分 | 4.8 g |
-| 合計 | | 31.1 cm³ | 1 時間 18 分 | 36.5 g |
+| 合計 (hook、body、base) | | 31.1 cm³ | 1 時間 18 分 | 36.5 g |
 
 - フックは背中を 0.8 mm 平らに削ってあり、そこを下にして寝かせて刷る。軸のオスネジも横向きに刷られ、下側の山が少し平らになる。
 - 足は下を 0.5 mm 平らに削ってあり、ふくらみの下と同じ面でベッドに乗る。
@@ -80,6 +103,7 @@
 | 場所 | 応力 | 強さ (実効) | 余裕 |
 |---|---|---|---|
 | フックの輪の横の曲げ | 22.9 MPa | 36.0 MPa | 1.6 倍 |
+| 角棒用のフックの前の脚の曲げ | 12.2 MPa | 36.0 MPa | 3.0 倍 |
 | 軸のネジの谷の引っ張り | 1.5 MPa | 36.0 MPa | 23.4 倍 |
 | base のネジの山のせん断 | 0.6 MPa | 13.5 MPa | 21.1 倍 |
 | 足の付け根の曲げ (1 本) | 8.2 MPa | 36.0 MPa | 4.4 倍 |
@@ -97,3 +121,4 @@ python3 strength.py # 弱いところの応力と余裕
 `check.py` は、組んだ状態 (`designs/assembly.sc`) で胴を 15 度ずつ回しながら、胴とフック、胴と `base` のいちばん近いところの距離を SolidCraft で測る。
 軸と筒の穴の間が 0.4 mm 以上空き、胴はつばの上に接するだけで重ならないことを確かめる。
 ネジは、`base` を 1 ピッチの間で少しずつ動かして山の位置が合うところを探し、そこでオスとメスの山が重ならないことを確かめる。
+角棒用のフックは、角棒を上に乗せた位置から、奥の返しの下まで下げて奥へ抜く道筋で、フックと重ならないことを確かめる (逆にたどれば掛けられる)。

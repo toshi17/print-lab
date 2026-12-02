@@ -8,7 +8,7 @@
 使い方: python3 strength.py"""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, hook_path, leg_path
+from gen import P, hook_path, leg_path, bar_geom
 
 LEG_KG = 0.5        # 足 1 本に掛ける物 (バッグ、帽子、ベルト)
 RING_KG = 0.5       # 下に連結したもの
@@ -32,6 +32,9 @@ def rows():
     h = hook_path(p)
     # 1. フックの輪の横: パイプに乗る頂点 (軸の真上) から横に Rp 離れたところで曲がる。フックは寝かせて刷るので層に沿う向き
     add("フックの輪の横の曲げ", F * h["Rp"] / zr(p["rod_d"]), PLA_IN_LAYER, f"全体 {F:.0f} N, 腕 {h['Rp']:.1f} mm, 直径 {p['rod_d']:.0f} mm")
+    # 1b. 角棒用のフック: 前の脚が、軸の真上から横に xf 離れたところで曲げられる (層に沿う向き)
+    xf = bar_geom(p)["xf"]
+    add("角棒用のフックの前の脚の曲げ", F * xf / zr(p["rod_d"]), PLA_IN_LAYER, f"全体 {F:.0f} N, 腕 {xf:.1f} mm, 直径 {p['rod_d']:.0f} mm")
     # 2. 軸のネジの谷の引っ張り (層に沿う向き)
     d3 = p["rod_d"] - 1.0825*p["thread_p"]
     add("軸のネジの谷の引っ張り", F / (math.pi * d3**2 / 4), PLA_IN_LAYER, f"谷の直径 {d3:.1f} mm")
