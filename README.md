@@ -7,6 +7,7 @@
 |---|---|---|
 | [slipper-rack](slipper-rack/) | 洗面台の扉の取っ手に掛けるスリッパラック。ラックをつないで縦に増やせる | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly.sc) |
 | [platycerium-mount](platycerium-mount/) | ビカクシダを壁に掛けるゴシックの盾の着生板。鋲を打った枠とシダの彫り込み。4 枚に分けて刷り、裏の十字の板でつなぐ (PETG) | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fplatycerium-mount%2Fdesigns%2Fmount.sc) |
+| [octopus-hook](octopus-hook/) | ハンガーパイプに掛けて、4 本の足にバッグや帽子、ベルトを掛けるタコ足フック。足が回り、下に連結できる。回る部分をはめ込んだまま 1 回で刷る | [SolidCraft Web で開く](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Foctopus-hook%2Fdesigns%2Foctopus-hook.sc) |
 
 ## フォルダの中身
 

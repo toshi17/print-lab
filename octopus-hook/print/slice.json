@@ -1,0 +1,2 @@
+{"_default": {"process": {"wall_loops": "6", "sparse_infill_density": "40%", "support_on_build_plate_only": "1"}},
+ "octopus-hook": {"support": true}}

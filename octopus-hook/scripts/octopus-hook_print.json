@@ -1,0 +1,18 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Hook",
+     "Body"
+    ],
+    "translate": [
+     90.0,
+     90.0,
+     0
+    ]
+   }
+  }
+ ]
+}
