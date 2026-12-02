@@ -78,7 +78,7 @@
 ## 印刷
 
 `print/` の 3MF は刷る向きにしてベッドの真ん中に置いてある。`print/sliced/` は Bambu Studio でスライス済みの 3MF
-(A1 mini 0.4 mm ノズル、0.20mm Standard @BBL A1M、Bambu PLA Basic @BBL A1M、壁 6 周、インフィル 40%) で、
+(A1 mini 0.4 mm ノズル、0.20mm Standard @BBL A1M、Bambu PLA Basic @BBL A1M、壁 6 周、インフィル 40%、Textured PEI Plate) で、
 そのまま開いてプリンタに送れる。どの部品もサポートは要らない。
 
 | 部品 | 刷る向き | 体積 | 印刷時間 | フィラメント |

@@ -125,7 +125,7 @@ def main():
 ## 印刷
 
 `print/` の 3MF は刷る向きにしてベッドの真ん中に置いてある。`print/sliced/` は Bambu Studio でスライス済みの 3MF
-(A1 mini 0.4 mm ノズル、{sr.get('process', '-')}、{sr.get('filament', '-')}、壁 {proc.get('wall_loops', '-')} 周、インフィル {proc.get('sparse_infill_density', '-')}) で、
+(A1 mini 0.4 mm ノズル、{sr.get('process', '-')}、{sr.get('filament', '-')}、壁 {proc.get('wall_loops', '-')} 周、インフィル {proc.get('sparse_infill_density', '-')}、{proc.get('curr_bed_type', 'Cool Plate')}) で、
 そのまま開いてプリンタに送れる。どの部品もサポートは要らない。
 
 {print_table}

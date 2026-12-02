@@ -30,6 +30,7 @@
  },
  "process_overrides": {
   "wall_loops": "6",
-  "sparse_infill_density": "40%"
+  "sparse_infill_density": "40%",
+  "curr_bed_type": "Textured PEI Plate"
  }
 }
