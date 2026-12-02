@@ -1,50 +1,66 @@
-"""回る部分の隙間を確かめる (build.sh が呼ぶ)。
-刷ったまま (胴が浮いている) と、掛けたとき (胴がつばの円錐に gap*√2 だけ下がって乗る) の 2 つの状態で、
-フック (と連結の輪) を軸のまわりに回しながら、胴と足との一番近いところの距離を測る。
-足は 4 本 (90 度ごと)、輪は 180 度ごとに同じ形なので、0 から 90 度までを見る。"""
+"""組んだ状態の当たりを確かめる (build.sh が呼ぶ)。
+designs/assembly.sc (掛けたときの位置に 3 つの部品を置いたもの) で、胴を軸のまわりに回しながら測る:
+- 胴とフック: 筒の穴と軸の隙間。bore_clr 以上空いていること (回るとき軸にこすれない)。
+- 胴と base: 胴の下の面がつばの上の面に乗る (接して 0)。重ならないこと。足と連結の輪が当たらないこと。
+足は 4 本 (90 度ごと) なので、0 から 90 度までを見る。
+もう 1 つ、フックと base のネジ: オスとメスの山が重ならないこと (ネジの山の位置は回す角度で変わるので、
+base をネジのピッチの分だけ下げながら、重なりの一番小さいところを見る)。"""
 import json, math, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen import P
 
-def gaps(drop, angles):
-    cmds = []
-    if drop:
-        cmds.append(dict(command="solid.move", params=dict(bodies=["Body"], translate=[0, 0, -drop])))
-    prev = 0
-    for a in angles:
-        cmds.append(dict(command="solid.move", params=dict(bodies=["Hook"], axis=[0, 0, 1], angle=f"{a - prev} deg", origin=[0, 0, 0])))
-        cmds.append(dict(command="inspect.clearance", params=dict(bodies=["Hook"], against=["Body"], nearest=1)))
-        prev = a
+def run(cmds):
     with tempfile.TemporaryDirectory() as d:
         js = os.path.join(d, "c.json")
         json.dump({"commands": cmds}, open(js, "w"))
-        out = subprocess.run(["solidcraft-cli", "run", js, "--in", "designs/octopus-hook.sc", "--results", "--quiet"],
+        out = subprocess.run(["solidcraft-cli", "run", js, "--in", "designs/assembly.sc", "--results", "--quiet"],
                              capture_output=True, text=True, check=True)
-    res = [r for r in json.loads(out.stdout) if isinstance(r, dict) and "near" in r]
+    return [r for r in json.loads(out.stdout) if isinstance(r, dict) and ("near" in r or "overlaps" in r)]
+
+def body_rows(angles):
+    cmds, prev = [], 0
+    for a in angles:
+        cmds.append(dict(command="solid.move", params=dict(bodies=["Body"], axis=[0, 0, 1], angle=f"{a - prev} deg", origin=[0, 0, 0])))
+        for other in ("Hook", "Base"):
+            cmds.append(dict(command="inspect.clearance", params=dict(bodies=["Body"], against=[other], nearest=1)))
+        prev = a
+    res = run(cmds)
     rows = []
-    for a, r in zip(angles, res):
-        ov = sum(o["volume_mm3"] for o in r.get("overlaps", []))
-        near = min((n["distance_mm"] for n in r.get("near", [])), default=None)
-        if near is None:
-            near = r["nearest"]["Hook"][0]["distance_mm"]
-        rows.append((a, near, ov))
+    for i, a in enumerate(angles):
+        r_hook, r_base = res[2*i], res[2*i + 1]
+        gap = lambda r, o: r["nearest"]["Body"][0]["distance_mm"] if r.get("nearest", {}).get("Body") else None
+        ov = sum(o["volume_mm3"] for r in (r_hook, r_base) for o in r.get("overlaps", []))
+        rows.append((a, gap(r_hook, "Hook"), gap(r_base, "Base"), ov))
     return rows
+
+def thread_overlap():
+    """base をネジの 1 ピッチの間で下げながら (山の位置が合うところを探す)、フックと base の重なりの一番小さいところ。"""
+    n = 15
+    cmds = []
+    for i in range(n):
+        if i:
+            cmds.append(dict(command="solid.move", params=dict(bodies=["Base"], translate=[0, 0, -P["thread_p"]/n])))
+        cmds.append(dict(command="inspect.clearance", params=dict(bodies=["Hook"], against=["Base"])))
+    res = run(cmds)
+    return min(sum(o["volume_mm3"] for o in r.get("overlaps", [])) for r in res)
 
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     angles = list(range(0, 91, 15))
+    rows = body_rows(angles)
     ok = True
-    print_rows = gaps(0, angles)
-    hang_rows = gaps(P["gap"]*math.sqrt(2), angles)
-    print("回す角度  刷ったままの隙間  掛けたときの隙間")
-    for (a, g0, o0), (_, g1, o1) in zip(print_rows, hang_rows):
-        print(f"{a:6d} 度  {g0:8.2f} mm        {g1:8.2f} mm" + (f"  重なり {o0 + o1:.2f} mm3" if o0 + o1 else ""))
-        # 刷ったまま: 隙間 gap より狭いと、刷るときにくっつく。掛けたとき: 円錐で接するので 0、重ならないこと
-        if g0 < P["gap"] - 0.01 or o0 > 0 or o1 > 0.05:
+    print("胴を回す角度  軸との隙間  base との隙間  重なり")
+    for a, gh, gb, ov in rows:
+        print(f"{a:8d} 度  {gh:8.2f} mm  {gb:8.2f} mm  {ov:.3f} mm3")
+        if gh < P["bore_clr"] - 0.01 or ov > 0.01:
             ok = False
+    tov = thread_overlap()
+    print(f"ネジの山の重なり (一番小さいところ): {tov:.3f} mm3")
+    if tov > 0.01:
+        ok = False
     if not ok:
-        raise SystemExit("回る部分の隙間が足りない")
-    return print_rows, hang_rows
+        raise SystemExit("組んだ状態で当たるところがある")
+    return rows, tov
 
 if __name__ == "__main__":
     main()

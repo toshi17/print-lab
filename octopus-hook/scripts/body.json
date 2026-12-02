@@ -1,0 +1,531 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1.0,
+      0.0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "HubSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.4,
+      26.1853
+     ],
+     [
+      10.0,
+      26.1853
+     ],
+     [
+      10.0,
+      33.1853
+     ],
+     [
+      8.0,
+      45.1853
+     ],
+     [
+      8.0,
+      81.0
+     ],
+     [
+      4.4,
+      81.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "Z",
+    "operation": "new",
+    "name": "Hub",
+    "body_name": "Body"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      8.0,
+      0,
+      81.0
+     ]
+    ],
+    "distance": 1.0,
+    "name": "BarrelTopChamfer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0.707106781187,
+      0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg0Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg0Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg0"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      36.0269,
+      32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg0Tip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      -0.707106781187,
+      0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg1Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg1Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg1"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -29.0269,
+      32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg1Tip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      -0.707106781187,
+      -0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg2Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg2Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg2"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -29.0269,
+      -32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg2Tip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0.707106781187,
+      -0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg3Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg3Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg3"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      36.0269,
+      -32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg3Tip"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 200,
+    "width": 200,
+    "height": 20,
+    "corner": [
+     -100,
+     -100,
+     7.1853
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ],
+    "name": "BodyFlat"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.8,
+    "height": 200,
+    "base": [
+     0,
+     0,
+     -22.8147
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ],
+    "name": "Bore"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      4.4,
+      0,
+      27.1853
+     ]
+    ],
+    "distance": 0.4,
+    "name": "BoreChamfer"
+   }
+  }
+ ]
+}

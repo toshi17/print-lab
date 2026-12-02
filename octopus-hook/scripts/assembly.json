@@ -1,6 +1,729 @@
 {
  "commands": [
   {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.0,
+    "height": 71.3147,
+    "base": [
+     0,
+     0,
+     19.6853
+    ],
+    "operation": "new",
+    "body_name": "Hook",
+    "name": "Shaft"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1.0,
+      0.0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "HookPathSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      89.0
+     ],
+     [
+      0,
+      91.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     10.0,
+     91.0
+    ],
+    "start": "l1.end",
+    "end": [
+     2.1772,
+     97.2292
+    ],
+    "clockwise": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      21.3228,
+      121.2728
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     13.5,
+     127.502
+    ],
+    "start": "l2.end",
+    "end": [
+     23.5,
+     127.5
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     0.0,
+     127.5
+    ],
+    "start": "a2.end",
+    "end": [
+     -22.6993,
+     121.4178
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "HookPathSketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2",
+     "a2",
+     "a3"
+    ],
+    "diameter": 8.0,
+    "operation": "join",
+    "targets": [
+     "Hook"
+    ],
+    "name": "HookRod"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -26.563,
+      0,
+      120.3825
+     ]
+    ],
+    "radius": 3.2,
+    "name": "TipRound"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      4.0,
+      0,
+      19.6853
+     ]
+    ],
+    "distance": 0.8,
+    "name": "ShaftChamfer"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     4.0,
+     0,
+     21.6853
+    ],
+    "from": [
+     0,
+     0,
+     19.6853
+    ],
+    "designation": "C8x1.5x60",
+    "modeled": true,
+    "length": 8.5,
+    "name": "ShaftThread"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 200,
+    "width": 20,
+    "height": 300,
+    "corner": [
+     -100,
+     -23.2,
+     -50
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hook"
+    ],
+    "name": "HookFlat"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1.0,
+      0.0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "HubSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      4.4,
+      26.1853
+     ],
+     [
+      10.0,
+      26.1853
+     ],
+     [
+      10.0,
+      33.1853
+     ],
+     [
+      8.0,
+      45.1853
+     ],
+     [
+      8.0,
+      81.0
+     ],
+     [
+      4.4,
+      81.0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "axis": "Z",
+    "operation": "new",
+    "name": "Hub",
+    "body_name": "Body"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      8.0,
+      0,
+      81.0
+     ]
+    ],
+    "distance": 1.0,
+    "name": "BarrelTopChamfer"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0.707106781187,
+      0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg0Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg0Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg0"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      36.0269,
+      32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg0Tip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      -0.707106781187,
+      0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg1Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg1Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg1"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -29.0269,
+      32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg1Tip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      -0.707106781187,
+      -0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg2Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg2Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg2"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -29.0269,
+      -32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg2Tip"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      0.707106781187,
+      -0.707106781187,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "name": "Leg3Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5.4,
+      30.1853
+     ],
+     [
+      38.0,
+      30.1853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.center_point",
+   "params": {
+    "center": [
+     38.0,
+     38.1853
+    ],
+    "start": "l1.end",
+    "end": [
+     46.0,
+     38.1853
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     "a1.end",
+     [
+      46.0,
+      58.6853
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "path_sketch": "Leg3Sketch",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 7.0,
+    "operation": "join",
+    "targets": [
+     "Body"
+    ],
+    "name": "Leg3"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      36.0269,
+      -32.5269,
+      58.6853
+     ]
+    ],
+    "radius": 2.7,
+    "name": "Leg3Tip"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 200,
+    "width": 200,
+    "height": 20,
+    "corner": [
+     -100,
+     -100,
+     7.1853
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ],
+    "name": "BodyFlat"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.8,
+    "height": 200,
+    "base": [
+     0,
+     0,
+     -22.8147
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ],
+    "name": "Bore"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      4.4,
+      0,
+      27.1853
+     ]
+    ],
+    "distance": 0.4,
+    "name": "BoreChamfer"
+   }
+  },
+  {
    "command": "sketch.create",
    "params": {
     "plane": {
@@ -80,7 +803,7 @@
     "distance": 11.0,
     "direction": "symmetric",
     "operation": "new",
-    "body_name": "Hook",
+    "body_name": "Base",
     "name": "Ring",
     "profiles": [
      {
@@ -141,7 +864,7 @@
       1
      ]
     },
-    "name": "FlangeSketch"
+    "name": "NeckSketch"
    }
   },
   {
@@ -155,233 +878,26 @@
      [
       5.5,
       19.1853
-     ],
-     [
-      5.5,
-      21.2
-     ],
-     [
-      9.5,
-      25.2
-     ],
-     [
-      9.5,
-      27.2
-     ],
-     [
-      5.5,
-      31.2
-     ],
-     [
-      0,
-      31.2
-     ]
-    ],
-    "closed": true
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.revolve",
-   "params": {
-    "axis": "Z",
-    "operation": "join",
-    "name": "Flange",
-    "targets": [
-     "Hook"
-    ]
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      1.0,
-      0.0,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "HookPathSketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      0,
-      29.2
-     ],
-     [
-      0,
-      91.0
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     10.0,
-     91.0
-    ],
-    "start": [
-     0,
-     91.0
-    ],
-    "end": [
-     1.9418,
-     96.9215
-    ],
-    "clockwise": true
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     "a1.end",
-     [
-      20.0582,
-      121.5751
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     12.0,
-     127.4967
-    ],
-    "start": "l2.end",
-    "end": [
-     22.0,
-     127.5
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     0.0,
-     127.5
-    ],
-    "start": "a2.end",
-    "end": [
-     -22.0,
-     127.5
-    ]
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "HookPathSketch",
-    "path": [
-     "l1",
-     "a1",
-     "l2",
-     "a2",
-     "a3"
-    ],
-    "diameter": 11.0,
-    "operation": "join",
-    "targets": [
-     "Hook"
-    ],
-    "name": "HookRod"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      -27.5,
-      0,
-      127.5
-     ]
-    ],
-    "radius": 4.5,
-    "name": "TipRound"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      1.0,
-      0.0,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "HubSketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      6.0,
-      31.4071
      ],
      [
       8.0,
-      29.4071
+      21.6853
      ],
      [
-      12.5,
-      37.2013
+      8.0,
+      23.6853
      ],
      [
-      12.5,
-      38.2013
+      9.5,
+      25.1853
      ],
      [
-      8.5,
-      50.0
+      9.5,
+      27.1853
      ],
      [
-      8.5,
-      81.0
-     ],
-     [
-      6.0,
-      81.0
+      0,
+      27.1853
      ]
     ],
     "closed": true
@@ -395,9 +911,46 @@
    "command": "solid.revolve",
    "params": {
     "axis": "Z",
-    "operation": "new",
-    "name": "Hub",
-    "body_name": "Body"
+    "operation": "join",
+    "name": "Neck",
+    "targets": [
+     "Base"
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     27.1853
+    ],
+    "diameter": 8.5,
+    "depth": 7.5,
+    "targets": [
+     "Base"
+    ],
+    "name": "ThreadHole"
+   }
+  },
+  {
+   "command": "solid.thread",
+   "params": {
+    "face": [
+     4.25,
+     0,
+     25.1853
+    ],
+    "from": [
+     0,
+     0,
+     27.1853
+    ],
+    "designation": "C8.5x1.5x60",
+    "modeled": true,
+    "to_bottom": true,
+    "name": "HoleThread"
    }
   },
   {
@@ -405,497 +958,31 @@
    "params": {
     "edges": [
      [
-      8.5,
+      9.5,
       0,
-      81.0
+      27.1853
      ]
     ],
-    "distance": 1.0,
-    "name": "BarrelTopChamfer"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      0.707106781187,
-      0.707106781187,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "Leg0Sketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      6.0,
-      28.9071
-     ],
-     [
-      38.0,
-      28.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     38.0,
-     36.9071
-    ],
-    "start": "l1.end",
-    "end": [
-     46.0,
-     36.9071
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     "a1.end",
-     [
-      46.0,
-      56.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Leg0Sketch",
-    "path": [
-     "l1",
-     "a1",
-     "l2"
-    ],
-    "diameter": 7.0,
-    "operation": "join",
-    "targets": [
-     "Body"
-    ],
-    "name": "Leg0"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      36.0269,
-      32.5269,
-      56.9071
-     ]
-    ],
-    "radius": 2.7,
-    "name": "Leg0Tip"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      -0.707106781187,
-      0.707106781187,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "Leg1Sketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      6.0,
-      28.9071
-     ],
-     [
-      38.0,
-      28.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     38.0,
-     36.9071
-    ],
-    "start": "l1.end",
-    "end": [
-     46.0,
-     36.9071
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     "a1.end",
-     [
-      46.0,
-      56.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Leg1Sketch",
-    "path": [
-     "l1",
-     "a1",
-     "l2"
-    ],
-    "diameter": 7.0,
-    "operation": "join",
-    "targets": [
-     "Body"
-    ],
-    "name": "Leg1"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      -29.0269,
-      32.5269,
-      56.9071
-     ]
-    ],
-    "radius": 2.7,
-    "name": "Leg1Tip"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      -0.707106781187,
-      -0.707106781187,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "Leg2Sketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      6.0,
-      28.9071
-     ],
-     [
-      38.0,
-      28.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     38.0,
-     36.9071
-    ],
-    "start": "l1.end",
-    "end": [
-     46.0,
-     36.9071
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     "a1.end",
-     [
-      46.0,
-      56.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Leg2Sketch",
-    "path": [
-     "l1",
-     "a1",
-     "l2"
-    ],
-    "diameter": 7.0,
-    "operation": "join",
-    "targets": [
-     "Body"
-    ],
-    "name": "Leg2"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      -29.0269,
-      -32.5269,
-      56.9071
-     ]
-    ],
-    "radius": 2.7,
-    "name": "Leg2Tip"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      0.707106781187,
-      -0.707106781187,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "Leg3Sketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      6.0,
-      28.9071
-     ],
-     [
-      38.0,
-      28.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.arc.center_point",
-   "params": {
-    "center": [
-     38.0,
-     36.9071
-    ],
-    "start": "l1.end",
-    "end": [
-     46.0,
-     36.9071
-    ]
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     "a1.end",
-     [
-      46.0,
-      56.9071
-     ]
-    ]
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.pipe",
-   "params": {
-    "path_sketch": "Leg3Sketch",
-    "path": [
-     "l1",
-     "a1",
-     "l2"
-    ],
-    "diameter": 7.0,
-    "operation": "join",
-    "targets": [
-     "Body"
-    ],
-    "name": "Leg3"
-   }
-  },
-  {
-   "command": "solid.fillet",
-   "params": {
-    "edges": [
-     [
-      36.0269,
-      -32.5269,
-      56.9071
-     ]
-    ],
-    "radius": 2.7,
-    "name": "Leg3Tip"
-   }
-  },
-  {
-   "command": "sketch.create",
-   "params": {
-    "plane": {
-     "origin": [
-      0,
-      0,
-      0
-     ],
-     "x_dir": [
-      1.0,
-      0.0,
-      0
-     ],
-     "y_dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    "name": "ClearanceSketch"
-   }
-  },
-  {
-   "command": "sketch.line",
-   "params": {
-    "points": [
-     [
-      0,
-      19.2
-     ],
-     [
-      12.0,
-      19.2
-     ],
-     [
-      12.0,
-      25.4071
-     ],
-     [
-      6.0,
-      31.4071
-     ],
-     [
-      6.0,
-      300
-     ],
-     [
-      0,
-      300
-     ]
-    ],
-    "closed": true
-   }
-  },
-  {
-   "command": "sketch.finish",
-   "params": {}
-  },
-  {
-   "command": "solid.revolve",
-   "params": {
-    "axis": "Z",
-    "operation": "cut",
-    "name": "Clearance",
-    "targets": [
-     "Body"
-    ]
+    "distance": 0.6,
+    "name": "FlangeChamfer"
    }
   },
   {
    "command": "solid.box",
    "params": {
-    "length": 300,
-    "width": 300,
+    "length": 100,
+    "width": 100,
     "height": 20,
     "corner": [
-     -150,
-     -150,
+     -50,
+     -50,
      -20
     ],
     "operation": "cut",
     "targets": [
-     "Hook"
+     "Base"
     ],
-    "name": "Flatten"
+    "name": "BaseFlat"
    }
   }
  ]

@@ -2,9 +2,9 @@
 
 荷重: 足 1 本に LEG_KG、連結の輪に RING_KG を掛けた重さの LOAD_FACTOR 倍 (掛け外しの衝撃を含める)。
 押し: 足の先 1 本を横から PUSH_N で押す (物を掛け外しするとき)。
-強さ: 全体を立てて (掛けたときの向きで) 刷るので、上下 (Z) に引っ張る向きは層をはがす向きで弱い。
-水平な足の曲げは層に沿う向き。
-棒は太さ 10 mm 前後なので、壁 6 周 (約 2.5 mm) とインフィル 40% (slice.json) で、曲げの実効を 0.9 とみる。
+強さ: フックは寝かせて刷るので、輪の曲げと軸の引っ張りは層に沿う向き。胴と base は立てて刷るので、
+上下 (Z) に引っ張る向きは層をはがす向きで弱い。水平な足の曲げは層に沿う向き。
+棒は太さ 8 mm 前後なので、壁 6 周 (約 2.5 mm) とインフィル 40% (slice.json) で、曲げの実効を 0.9 とみる。
 使い方: python3 strength.py"""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,23 +30,25 @@ def rows():
     def add(name, stress, st, note):
         out.append((name, stress, st * FILL, note))
     h = hook_path(p)
-    # 1. フックの輪の横: パイプに乗る頂点 (軸の真上) から横に Rp 離れたところで曲がる。棒は縦で、層をはがす向き
-    add("フックの輪の横の曲げ", F * h["Rp"] / zr(p["rod_d"]), PLA_ACROSS, f"全体 {F:.0f} N, 腕 {h['Rp']:.1f} mm, 直径 {p['rod_d']:.0f} mm")
-    # 2. 軸の引っ張り
-    add("フックの軸の引っ張り", F / (math.pi * p["rod_d"]**2 / 4), PLA_ACROSS, f"直径 {p['rod_d']:.0f} mm")
-    # 3. 足の付け根の曲げ: 角に掛けた物。水平な足は横に寝た棒なので、曲げは層に沿う向き
+    # 1. フックの輪の横: パイプに乗る頂点 (軸の真上) から横に Rp 離れたところで曲がる。フックは寝かせて刷るので層に沿う向き
+    add("フックの輪の横の曲げ", F * h["Rp"] / zr(p["rod_d"]), PLA_IN_LAYER, f"全体 {F:.0f} N, 腕 {h['Rp']:.1f} mm, 直径 {p['rod_d']:.0f} mm")
+    # 2. 軸のネジの谷の引っ張り (層に沿う向き)
+    d3 = p["rod_d"] - 1.0825*p["thread_p"]
+    add("軸のネジの谷の引っ張り", F / (math.pi * d3**2 / 4), PLA_IN_LAYER, f"谷の直径 {d3:.1f} mm")
+    # 3. base のメスネジの山のせん断: 山の根元の円筒 (高さの半分) で受ける。base は立てて刷るので、層の面に沿ったずれ
+    dm = p["rod_d"] + 2*p["thread_clr"]
+    area = math.pi * (dm - 0.65*p["thread_p"]) * (p["hole_depth"] - 1) * 0.5
+    add("base のネジの山のせん断", F / area, PLA_ACROSS, f"かみ合い {p['hole_depth'] - 1:.1f} mm")
+    # 4. 足の付け根の曲げ: 角に掛けた物。足は寝た棒なので、曲げは層に沿う向き
     lp = leg_path(p)
-    arm = lp["center"][0] - p["clear_r"]
+    arm = lp["center"][0] - p["node_r"]
     add("足の付け根の曲げ (1 本)", F_leg * arm / zr(p["leg_d"]), PLA_IN_LAYER, f"{F_leg:.0f} N, 腕 {arm:.0f} mm, 直径 {p['leg_d']:.0f} mm")
-    # 4. 足の先を横から押す: 立ち上がりは縦で、層をはがす向き
+    # 5. 足の先を横から押す: 立ち上がりは縦で、層をはがす向き
     up = lp["tip"][1] - lp["center"][1]
     add("足の先を横に押す (1 本)", PUSH_N * up / zr(p["leg_d"]), PLA_ACROSS, f"{PUSH_N:.0f} N, 腕 {up:.0f} mm")
-    # 5. 連結の輪の首 (輪とつばの間) の引っ張り
-    add("連結の輪の首の引っ張り", F_ring / (math.pi * p["rod_d"]**2 / 4), PLA_ACROSS, f"{F_ring:.0f} N")
-    # 6. つば: 胴が乗る円錐の縁。つばの円柱の部分 (高さ flange_band + 上の円錐) で胴の重さをせん断で受ける
-    rs = p["rod_d"]/2
-    t = p["flange_band"] + (p["flange_r"] - rs)
-    add("つばの付け根のせん断", (F - F_ring) / (2*math.pi*rs*t), PLA_IN_LAYER / 2, f"直径 {p['rod_d']:.0f} mm, 高さ {t:.1f} mm")
+    # 6. 連結の輪の首 (ネジ穴の底の下): 連結した物の重さで、層をはがす向きに引っ張る
+    r0 = p["ring_t"]/2
+    add("連結の輪の首の引っ張り", F_ring / (math.pi * r0**2), PLA_ACROSS, f"{F_ring:.0f} N, 直径 {2*r0:.0f} mm")
     return out, F
 
 def main():
