@@ -1,7 +1,7 @@
 {
   "bodies": [
     {
-      "area_mm2": 44657.40899713368,
+      "area_mm2": 44149.6235074978,
       "bbox": {
         "max": [
           110.00000000000004,
@@ -11,40 +11,40 @@
         "min": [
           -2.0311452716865592e-14,
           -1.491674577475245e-13,
-          -1.618543163110184e-14
+          -1.6185431631101845e-14
         ]
       },
       "center_of_mass": [
-        58.249732213464405,
-        68.3638956665736,
-        5.2843050609404045
+        58.84820883426674,
+        67.91812670070807,
+        5.226464105056029
       ],
       "closed": true,
       "density_g_cm3": 1.29,
-      "edges": 874,
+      "edges": 883,
       "face_types": {
-        "cone": 2,
-        "cylinder": 87,
+        "cone": 3,
+        "cylinder": 88,
         "other": 6,
-        "plane": 222
+        "plane": 223
       },
-      "faces": 317,
+      "faces": 320,
       "kernel": {
-        "edges": 888,
-        "faces": 321,
+        "edges": 897,
+        "faces": 324,
         "shells": 1,
-        "vertices": 588
+        "vertices": 594
       },
-      "mass_g": 133.23549055806853,
+      "mass_g": 131.72142876166546,
       "material": "Default",
       "measured_by": "smlib",
       "name": "Plate_TR",
       "notes": [],
-      "vertices": 580,
-      "volume_mm3": 103283.32601400661
+      "vertices": 586,
+      "volume_mm3": 102109.63469896548
     },
     {
-      "area_mm2": 44648.63018183818,
+      "area_mm2": 44140.844692202314,
       "bbox": {
         "max": [
           2.0714826567527938e-14,
@@ -58,36 +58,36 @@
         ]
       },
       "center_of_mass": [
-        -58.24284550470152,
-        68.36578768627741,
-        5.284231857509401
+        -58.84123370559416,
+        67.92004736674458,
+        5.226390955389087
       ],
       "closed": true,
       "density_g_cm3": 1.29,
-      "edges": 896,
+      "edges": 905,
       "face_types": {
-        "cone": 2,
-        "cylinder": 87,
+        "cone": 3,
+        "cylinder": 88,
         "other": 6,
-        "plane": 222
+        "plane": 223
       },
-      "faces": 317,
+      "faces": 320,
       "kernel": {
-        "edges": 906,
-        "faces": 320,
+        "edges": 915,
+        "faces": 323,
         "shells": 1,
-        "vertices": 602
+        "vertices": 608
       },
-      "mass_g": 133.23752919150638,
+      "mass_g": 131.7234673951033,
       "material": "Default",
       "measured_by": "smlib",
       "name": "Plate_TL",
       "notes": [],
-      "vertices": 596,
-      "volume_mm3": 103284.90635000495
+      "vertices": 602,
+      "volume_mm3": 102111.2150349638
     },
     {
-      "area_mm2": 27327.560314909017,
+      "area_mm2": 27327.56031490901,
       "bbox": {
         "max": [
           97.64166068461626,
@@ -101,7 +101,7 @@
         ]
       },
       "center_of_mass": [
-        39.91970448756104,
+        39.919704487561035,
         -54.300186990977764,
         5.026265150688895
       ],
@@ -130,7 +130,7 @@
       "volume_mm3": 58373.80166648654
     },
     {
-      "area_mm2": 27327.56031441926,
+      "area_mm2": 27327.560314419254,
       "bbox": {
         "max": [
           6.140565731385581e-13,
@@ -146,7 +146,7 @@
       "center_of_mass": [
         -39.91970448756106,
         -54.300186990977735,
-        5.026265150688896
+        5.0262651506888965
       ],
       "closed": true,
       "density_g_cm3": 1.29,
@@ -164,16 +164,16 @@
         "shells": 1,
         "vertices": 236
       },
-      "mass_g": 75.3022041497678,
+      "mass_g": 75.30220414976782,
       "material": "Default",
       "measured_by": "smlib",
       "name": "Plate_BL",
       "notes": [],
       "vertices": 236,
-      "volume_mm3": 58373.80166648667
+      "volume_mm3": 58373.801666486674
     },
     {
-      "area_mm2": 22872.98174386315,
+      "area_mm2": 22653.479083009708,
       "bbox": {
         "max": [
           85.0,
@@ -187,31 +187,72 @@
         ]
       },
       "center_of_mass": [
-        2.3539801242929823e-15,
-        -1.6306100094502915e-14,
-        10.979338434476396
+        5.939806490810265e-15,
+        -3.5298031292015524,
+        10.859173824782014
       ],
       "closed": true,
       "density_g_cm3": 1.29,
-      "edges": 204,
+      "edges": 216,
       "face_types": {
-        "cylinder": 8,
-        "plane": 70
+        "cylinder": 10,
+        "plane": 72
       },
-      "faces": 78,
+      "faces": 82,
       "kernel": {
-        "edges": 204,
-        "faces": 78,
+        "edges": 216,
+        "faces": 82,
         "shells": 1,
-        "vertices": 136
+        "vertices": 144
       },
-      "mass_g": 96.35854024908583,
+      "mass_g": 91.75221853336737,
       "material": "Default",
       "measured_by": "smlib",
       "name": "Cross",
       "notes": [],
-      "vertices": 136,
-      "volume_mm3": 74696.54282874872
+      "vertices": 144,
+      "volume_mm3": 71125.75080105997
+    },
+    {
+      "area_mm2": 7500.66230325716,
+      "bbox": {
+        "max": [
+          13.000000000000004,
+          162.5,
+          16.0
+        ],
+        "min": [
+          -13.000000000000007,
+          56.0,
+          5.999999999999999
+        ]
+      },
+      "center_of_mass": [
+        2.0580185848479105e-15,
+        111.83415888072284,
+        11.41010836641488
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 63,
+      "face_types": {
+        "cylinder": 4,
+        "plane": 21
+      },
+      "faces": 25,
+      "kernel": {
+        "edges": 66,
+        "faces": 26,
+        "shells": 1,
+        "vertices": 44
+      },
+      "mass_g": 25.43831580083189,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Hanger",
+      "notes": [],
+      "vertices": 42,
+      "volume_mm3": 19719.624651807666
     },
     {
       "area_mm2": 4150.512758843758,
@@ -682,7 +723,7 @@
       "volume_mm3": 2299.072423980586
     }
   ],
-  "body_count": 16,
+  "body_count": 17,
   "params": [
     {
       "comment": "",
@@ -1151,6 +1192,51 @@
       "name": "nut_depth",
       "unit": "mm",
       "value": 2.6
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "15.0 mm",
+      "model": false,
+      "name": "hang_ring_d",
+      "unit": "mm",
+      "value": 15.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "5.5 mm",
+      "model": false,
+      "name": "hang_ring_w",
+      "unit": "mm",
+      "value": 5.5
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "7.0 mm",
+      "model": false,
+      "name": "hang_gap",
+      "unit": "mm",
+      "value": 7.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "29.0 mm",
+      "model": false,
+      "name": "hang_lap",
+      "unit": "mm",
+      "value": 29.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "63.0 mm",
+      "model": false,
+      "name": "hang_bolt_y",
+      "unit": "mm",
+      "value": 63.0
     },
     {
       "comment": "",
@@ -1929,9 +2015,45 @@
     {
       "comment": "",
       "error": null,
-      "expression": "drain_x",
+      "expression": "arm_w/4",
       "model": true,
       "name": "d78",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "hang_bolt_y",
+      "model": true,
+      "name": "d79",
+      "unit": "mm",
+      "value": 63.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d80",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "hang_bolt_y",
+      "model": true,
+      "name": "d81",
+      "unit": "mm",
+      "value": 63.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "drain_x",
+      "model": true,
+      "name": "d82",
       "unit": "mm",
       "value": 8.0
     },
@@ -1940,7 +2062,7 @@
       "error": null,
       "expression": "drain_y",
       "model": true,
-      "name": "d79",
+      "name": "d83",
       "unit": "mm",
       "value": 104.0
     },
@@ -1949,7 +2071,7 @@
       "error": null,
       "expression": "drain_x",
       "model": true,
-      "name": "d80",
+      "name": "d84",
       "unit": "mm",
       "value": 8.0
     },
@@ -1958,7 +2080,7 @@
       "error": null,
       "expression": "drain_y",
       "model": true,
-      "name": "d81",
+      "name": "d85",
       "unit": "mm",
       "value": 104.0
     },
@@ -1967,7 +2089,7 @@
       "error": null,
       "expression": "ell_a + 1 mm + rib_w",
       "model": true,
-      "name": "d142",
+      "name": "d146",
       "unit": "mm",
       "value": 60.0
     },
@@ -1976,7 +2098,7 @@
       "error": null,
       "expression": "ell_a + 1 mm",
       "model": true,
-      "name": "d143",
+      "name": "d147",
       "unit": "mm",
       "value": 56.0
     },
@@ -1985,170 +2107,116 @@
       "error": null,
       "expression": "nut_af",
       "model": true,
-      "name": "d229",
-      "unit": "mm",
-      "value": 5.8
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "arm_w/4",
-      "model": true,
-      "name": "d230",
-      "unit": "mm",
-      "value": 6.0
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "bolt_d",
-      "model": true,
-      "name": "d231",
-      "unit": "mm",
-      "value": 50.0
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "nut_af",
-      "model": true,
-      "name": "d232",
-      "unit": "mm",
-      "value": 5.8
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "bolt_d",
-      "model": true,
-      "name": "d233",
-      "unit": "mm",
-      "value": 50.0
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "arm_w/4",
-      "model": true,
-      "name": "d234",
-      "unit": "mm",
-      "value": 6.0
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "nut_af",
-      "model": true,
-      "name": "d235",
-      "unit": "mm",
-      "value": 5.8
-    },
-    {
-      "comment": "",
-      "error": null,
-      "expression": "arm_w/4",
-      "model": true,
       "name": "d236",
       "unit": "mm",
-      "value": 6.0
+      "value": 5.8
     },
     {
       "comment": "",
       "error": null,
-      "expression": "bolt_d",
+      "expression": "arm_w/4",
       "model": true,
       "name": "d237",
       "unit": "mm",
-      "value": 50.0
+      "value": 6.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "nut_af",
+      "expression": "bolt_d",
       "model": true,
       "name": "d238",
       "unit": "mm",
-      "value": 5.8
+      "value": 50.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "bolt_d",
+      "expression": "nut_af",
       "model": true,
       "name": "d239",
       "unit": "mm",
-      "value": 50.0
+      "value": 5.8
     },
     {
       "comment": "",
       "error": null,
-      "expression": "arm_w/4",
+      "expression": "bolt_d",
       "model": true,
       "name": "d240",
       "unit": "mm",
-      "value": 6.0
+      "value": 50.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "nut_af",
+      "expression": "arm_w/4",
       "model": true,
       "name": "d241",
       "unit": "mm",
-      "value": 5.8
+      "value": 6.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "arm_w/4",
+      "expression": "nut_af",
       "model": true,
       "name": "d242",
       "unit": "mm",
-      "value": 6.0
+      "value": 5.8
     },
     {
       "comment": "",
       "error": null,
-      "expression": "bolt_d",
+      "expression": "arm_w/4",
       "model": true,
       "name": "d243",
       "unit": "mm",
-      "value": 50.0
+      "value": 6.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "nut_af",
+      "expression": "bolt_d",
       "model": true,
       "name": "d244",
       "unit": "mm",
-      "value": 5.8
+      "value": 50.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "bolt_d",
+      "expression": "nut_af",
       "model": true,
       "name": "d245",
       "unit": "mm",
-      "value": 50.0
+      "value": 5.8
     },
     {
       "comment": "",
       "error": null,
-      "expression": "arm_w/4",
+      "expression": "bolt_d",
       "model": true,
       "name": "d246",
       "unit": "mm",
-      "value": 6.0
+      "value": 50.0
     },
     {
       "comment": "",
       "error": null,
-      "expression": "nut_af",
+      "expression": "arm_w/4",
       "model": true,
       "name": "d247",
       "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d248",
+      "unit": "mm",
       "value": 5.8
     },
     {
@@ -2156,7 +2224,7 @@
       "error": null,
       "expression": "arm_w/4",
       "model": true,
-      "name": "d248",
+      "name": "d249",
       "unit": "mm",
       "value": 6.0
     },
@@ -2165,7 +2233,7 @@
       "error": null,
       "expression": "bolt_d",
       "model": true,
-      "name": "d249",
+      "name": "d250",
       "unit": "mm",
       "value": 50.0
     },
@@ -2174,7 +2242,7 @@
       "error": null,
       "expression": "nut_af",
       "model": true,
-      "name": "d250",
+      "name": "d251",
       "unit": "mm",
       "value": 5.8
     },
@@ -2183,7 +2251,7 @@
       "error": null,
       "expression": "bolt_d",
       "model": true,
-      "name": "d251",
+      "name": "d252",
       "unit": "mm",
       "value": 50.0
     },
@@ -2192,9 +2260,117 @@
       "error": null,
       "expression": "arm_w/4",
       "model": true,
-      "name": "d252",
+      "name": "d253",
       "unit": "mm",
       "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d254",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d255",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d256",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d257",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "bolt_d",
+      "model": true,
+      "name": "d258",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d259",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d299",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d300",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "hang_bolt_y",
+      "model": true,
+      "name": "d301",
+      "unit": "mm",
+      "value": 63.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "nut_af",
+      "model": true,
+      "name": "d302",
+      "unit": "mm",
+      "value": 5.8
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "arm_w/4",
+      "model": true,
+      "name": "d303",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "",
+      "error": null,
+      "expression": "hang_bolt_y",
+      "model": true,
+      "name": "d304",
+      "unit": "mm",
+      "value": 63.0
     }
   ],
   "sketches": [
@@ -2261,9 +2437,19 @@
     {
       "curves": 64,
       "dof": 0,
-      "id": 83,
+      "id": 84,
       "name": "NutHex",
       "profiles": 8,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 16,
+      "dof": 0,
+      "id": 103,
+      "name": "HangNutHex",
+      "profiles": 2,
       "status": "solved",
       "visible": false,
       "wires_ok": true
@@ -2273,7 +2459,7 @@
     {
       "error": null,
       "id": 1,
-      "ms": 18.296094999999998,
+      "ms": 11.976949000000001,
       "name": "BoardArcR",
       "rolled_back": false,
       "suppressed": false,
@@ -2283,7 +2469,7 @@
     {
       "error": null,
       "id": 2,
-      "ms": 26.738296000000002,
+      "ms": 28.296232,
       "name": "BoardArcL",
       "rolled_back": false,
       "suppressed": false,
@@ -2293,7 +2479,7 @@
     {
       "error": null,
       "id": 3,
-      "ms": 12.256051000000001,
+      "ms": 13.091495,
       "name": "BoardLensTop",
       "rolled_back": false,
       "suppressed": false,
@@ -2303,7 +2489,7 @@
     {
       "error": null,
       "id": 4,
-      "ms": 11.805291,
+      "ms": 14.815683,
       "name": "BoardTop",
       "rolled_back": false,
       "suppressed": false,
@@ -2313,7 +2499,7 @@
     {
       "error": null,
       "id": 5,
-      "ms": 12.118051,
+      "ms": 17.189477,
       "name": "BoardDipR",
       "rolled_back": false,
       "suppressed": false,
@@ -2323,7 +2509,7 @@
     {
       "error": null,
       "id": 6,
-      "ms": 12.714974999999999,
+      "ms": 16.367743,
       "name": "BoardDipL",
       "rolled_back": false,
       "suppressed": false,
@@ -2333,7 +2519,7 @@
     {
       "error": null,
       "id": 7,
-      "ms": 0.215384,
+      "ms": 0.289782,
       "name": "HexField",
       "rolled_back": false,
       "suppressed": false,
@@ -2343,7 +2529,7 @@
     {
       "error": null,
       "id": 8,
-      "ms": 411.02626799999996,
+      "ms": 490.503305,
       "name": "HexHoles",
       "rolled_back": false,
       "suppressed": false,
@@ -2353,7 +2539,7 @@
     {
       "error": null,
       "id": 9,
-      "ms": 0.090429,
+      "ms": 0.091929,
       "name": "PinPts",
       "rolled_back": false,
       "suppressed": false,
@@ -2363,7 +2549,7 @@
     {
       "error": null,
       "id": 10,
-      "ms": 0.048896,
+      "ms": 0.079615,
       "name": "BoltPts",
       "rolled_back": false,
       "suppressed": false,
@@ -2373,7 +2559,7 @@
     {
       "error": null,
       "id": 11,
-      "ms": 0.029658,
+      "ms": 0.033072,
       "name": "DrainPts",
       "rolled_back": false,
       "suppressed": false,
@@ -2383,7 +2569,7 @@
     {
       "error": null,
       "id": 12,
-      "ms": 1542.164127,
+      "ms": 1572.595374,
       "name": "PinHoles",
       "rolled_back": false,
       "suppressed": false,
@@ -2393,7 +2579,7 @@
     {
       "error": null,
       "id": 13,
-      "ms": 2845.288112,
+      "ms": 3190.401999,
       "name": "BoltHoles",
       "rolled_back": false,
       "suppressed": false,
@@ -2403,7 +2589,7 @@
     {
       "error": null,
       "id": 14,
-      "ms": 433.22202100000004,
+      "ms": 478.159326,
       "name": "Drains",
       "rolled_back": false,
       "suppressed": false,
@@ -2413,7 +2599,7 @@
     {
       "error": null,
       "id": 15,
-      "ms": 5.7294659999999995,
+      "ms": 5.608935,
       "name": "Engraving",
       "rolled_back": false,
       "suppressed": false,
@@ -2423,7 +2609,7 @@
     {
       "error": null,
       "id": 16,
-      "ms": 3313.7144869999997,
+      "ms": 3512.5964089999998,
       "name": "Engrave",
       "rolled_back": false,
       "suppressed": false,
@@ -2433,7 +2619,7 @@
     {
       "error": null,
       "id": 17,
-      "ms": 9.464176,
+      "ms": 11.675522,
       "name": "RibOuterArcR",
       "rolled_back": false,
       "suppressed": false,
@@ -2443,7 +2629,7 @@
     {
       "error": null,
       "id": 18,
-      "ms": 20.468522,
+      "ms": 25.484509999999997,
       "name": "RibOuterArcL",
       "rolled_back": false,
       "suppressed": false,
@@ -2453,7 +2639,7 @@
     {
       "error": null,
       "id": 19,
-      "ms": 11.820501,
+      "ms": 10.318147,
       "name": "RibOuterLensTop",
       "rolled_back": false,
       "suppressed": false,
@@ -2463,7 +2649,7 @@
     {
       "error": null,
       "id": 20,
-      "ms": 14.363002,
+      "ms": 11.117927,
       "name": "RibOuterTop",
       "rolled_back": false,
       "suppressed": false,
@@ -2473,7 +2659,7 @@
     {
       "error": null,
       "id": 21,
-      "ms": 15.281879,
+      "ms": 15.898639999999999,
       "name": "RibOuterDipR",
       "rolled_back": false,
       "suppressed": false,
@@ -2483,7 +2669,7 @@
     {
       "error": null,
       "id": 22,
-      "ms": 12.472232,
+      "ms": 13.058419,
       "name": "RibOuterDipL",
       "rolled_back": false,
       "suppressed": false,
@@ -2493,7 +2679,7 @@
     {
       "error": null,
       "id": 23,
-      "ms": 8.046145,
+      "ms": 8.235282,
       "name": "RibInnerArcR",
       "rolled_back": false,
       "suppressed": false,
@@ -2503,7 +2689,7 @@
     {
       "error": null,
       "id": 24,
-      "ms": 25.657249,
+      "ms": 21.037257,
       "name": "RibInnerArcL",
       "rolled_back": false,
       "suppressed": false,
@@ -2513,7 +2699,7 @@
     {
       "error": null,
       "id": 25,
-      "ms": 12.448838,
+      "ms": 9.435693,
       "name": "RibInnerLensTop",
       "rolled_back": false,
       "suppressed": false,
@@ -2523,7 +2709,7 @@
     {
       "error": null,
       "id": 26,
-      "ms": 13.817187,
+      "ms": 11.405458,
       "name": "RibInnerTop",
       "rolled_back": false,
       "suppressed": false,
@@ -2533,7 +2719,7 @@
     {
       "error": null,
       "id": 27,
-      "ms": 16.017151000000002,
+      "ms": 13.354964,
       "name": "RibInnerDipR",
       "rolled_back": false,
       "suppressed": false,
@@ -2543,7 +2729,7 @@
     {
       "error": null,
       "id": 28,
-      "ms": 17.024369,
+      "ms": 14.730383,
       "name": "RibInnerDipL",
       "rolled_back": false,
       "suppressed": false,
@@ -2553,7 +2739,7 @@
     {
       "error": null,
       "id": 29,
-      "ms": 2.349222,
+      "ms": 1.9646569999999999,
       "name": "GridV1R",
       "rolled_back": false,
       "suppressed": false,
@@ -2563,7 +2749,7 @@
     {
       "error": null,
       "id": 30,
-      "ms": 5.375981,
+      "ms": 5.663435,
       "name": "GridV1L",
       "rolled_back": false,
       "suppressed": false,
@@ -2573,7 +2759,7 @@
     {
       "error": null,
       "id": 31,
-      "ms": 6.451256,
+      "ms": 5.879704,
       "name": "GridV2R",
       "rolled_back": false,
       "suppressed": false,
@@ -2583,7 +2769,7 @@
     {
       "error": null,
       "id": 32,
-      "ms": 7.502326999999999,
+      "ms": 7.602651,
       "name": "GridV2L",
       "rolled_back": false,
       "suppressed": false,
@@ -2593,7 +2779,7 @@
     {
       "error": null,
       "id": 33,
-      "ms": 25.918287000000003,
+      "ms": 25.268497,
       "name": "GridH1T",
       "rolled_back": false,
       "suppressed": false,
@@ -2603,7 +2789,7 @@
     {
       "error": null,
       "id": 34,
-      "ms": 35.960453,
+      "ms": 37.462224,
       "name": "GridH1B",
       "rolled_back": false,
       "suppressed": false,
@@ -2613,7 +2799,7 @@
     {
       "error": null,
       "id": 35,
-      "ms": 44.06558,
+      "ms": 44.546121,
       "name": "GridH2T",
       "rolled_back": false,
       "suppressed": false,
@@ -2623,7 +2809,7 @@
     {
       "error": null,
       "id": 36,
-      "ms": 43.097279,
+      "ms": 47.786704,
       "name": "GridH2B",
       "rolled_back": false,
       "suppressed": false,
@@ -2633,7 +2819,7 @@
     {
       "error": null,
       "id": 37,
-      "ms": 150.14229300000002,
+      "ms": 171.037567,
       "name": "GridClip",
       "rolled_back": false,
       "suppressed": false,
@@ -2643,7 +2829,7 @@
     {
       "error": null,
       "id": 38,
-      "ms": 27.748105,
+      "ms": 30.780535,
       "name": "RimBand",
       "rolled_back": false,
       "suppressed": false,
@@ -2653,7 +2839,7 @@
     {
       "error": null,
       "id": 39,
-      "ms": 109.209848,
+      "ms": 120.565192,
       "name": "RibsJoin",
       "rolled_back": false,
       "suppressed": false,
@@ -2663,7 +2849,7 @@
     {
       "error": null,
       "id": 40,
-      "ms": 0.259086,
+      "ms": 0.31820600000000004,
       "name": "RibEll",
       "rolled_back": false,
       "suppressed": false,
@@ -2673,7 +2859,7 @@
     {
       "error": null,
       "id": 41,
-      "ms": 790.182588,
+      "ms": 843.675493,
       "name": "RingRib",
       "rolled_back": false,
       "suppressed": false,
@@ -2683,7 +2869,7 @@
     {
       "error": null,
       "id": 42,
-      "ms": 653.00386,
+      "ms": 645.556601,
       "name": "RingClear",
       "rolled_back": false,
       "suppressed": false,
@@ -2693,7 +2879,7 @@
     {
       "error": null,
       "id": 43,
-      "ms": 109.094032,
+      "ms": 90.977385,
       "name": "ArmClearV",
       "rolled_back": false,
       "suppressed": false,
@@ -2703,7 +2889,7 @@
     {
       "error": null,
       "id": 44,
-      "ms": 119.315319,
+      "ms": 109.920899,
       "name": "ArmClearH",
       "rolled_back": false,
       "suppressed": false,
@@ -2713,8 +2899,8 @@
     {
       "error": null,
       "id": 45,
-      "ms": 57.342417,
-      "name": "KeyBossR",
+      "ms": 75.201652,
+      "name": "HangClear",
       "rolled_back": false,
       "suppressed": false,
       "type": "BoxFeature",
@@ -2723,8 +2909,8 @@
     {
       "error": null,
       "id": 46,
-      "ms": 53.559422000000005,
-      "name": "KeyBossL",
+      "ms": 47.432077,
+      "name": "KeyBossR",
       "rolled_back": false,
       "suppressed": false,
       "type": "BoxFeature",
@@ -2733,7 +2919,17 @@
     {
       "error": null,
       "id": 47,
-      "ms": 59.003596,
+      "ms": 67.181663,
+      "name": "KeyBossL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 48,
+      "ms": 70.143888,
       "name": "KeyEntryR",
       "rolled_back": false,
       "suppressed": false,
@@ -2742,8 +2938,8 @@
     },
     {
       "error": null,
-      "id": 48,
-      "ms": 51.127493,
+      "id": 49,
+      "ms": 103.747766,
       "name": "KeyChannelR",
       "rolled_back": false,
       "suppressed": false,
@@ -2752,8 +2948,8 @@
     },
     {
       "error": null,
-      "id": 49,
-      "ms": 59.448442,
+      "id": 50,
+      "ms": 68.532676,
       "name": "KeyChannelEndR",
       "rolled_back": false,
       "suppressed": false,
@@ -2762,8 +2958,8 @@
     },
     {
       "error": null,
-      "id": 50,
-      "ms": 112.516435,
+      "id": 51,
+      "ms": 89.16689,
       "name": "KeyNeckR",
       "rolled_back": false,
       "suppressed": false,
@@ -2772,8 +2968,8 @@
     },
     {
       "error": null,
-      "id": 51,
-      "ms": 74.351035,
+      "id": 52,
+      "ms": 60.749412,
       "name": "KeyNeckEndR",
       "rolled_back": false,
       "suppressed": false,
@@ -2782,8 +2978,8 @@
     },
     {
       "error": null,
-      "id": 52,
-      "ms": 58.88998,
+      "id": 53,
+      "ms": 53.98547,
       "name": "KeyEntryL",
       "rolled_back": false,
       "suppressed": false,
@@ -2792,8 +2988,8 @@
     },
     {
       "error": null,
-      "id": 53,
-      "ms": 55.070927999999995,
+      "id": 54,
+      "ms": 50.301022,
       "name": "KeyChannelL",
       "rolled_back": false,
       "suppressed": false,
@@ -2802,8 +2998,8 @@
     },
     {
       "error": null,
-      "id": 54,
-      "ms": 76.567335,
+      "id": 55,
+      "ms": 67.42770200000001,
       "name": "KeyChannelEndL",
       "rolled_back": false,
       "suppressed": false,
@@ -2812,8 +3008,8 @@
     },
     {
       "error": null,
-      "id": 55,
-      "ms": 126.266246,
+      "id": 56,
+      "ms": 92.064463,
       "name": "KeyNeckL",
       "rolled_back": false,
       "suppressed": false,
@@ -2822,8 +3018,8 @@
     },
     {
       "error": null,
-      "id": 56,
-      "ms": 62.010574999999996,
+      "id": 57,
+      "ms": 70.69346,
       "name": "KeyNeckEndL",
       "rolled_back": false,
       "suppressed": false,
@@ -2832,8 +3028,8 @@
     },
     {
       "error": null,
-      "id": 57,
-      "ms": 1215.782114,
+      "id": 58,
+      "ms": 1238.92556,
       "name": "BoardRibs",
       "rolled_back": false,
       "suppressed": false,
@@ -2842,8 +3038,8 @@
     },
     {
       "error": null,
-      "id": 58,
-      "ms": 615.4955050000001,
+      "id": 59,
+      "ms": 600.344938,
       "name": "SplitV",
       "rolled_back": false,
       "suppressed": false,
@@ -2852,8 +3048,8 @@
     },
     {
       "error": null,
-      "id": 59,
-      "ms": 271.353834,
+      "id": 60,
+      "ms": 283.21354399999996,
       "name": "SplitHR",
       "rolled_back": false,
       "suppressed": false,
@@ -2862,8 +3058,8 @@
     },
     {
       "error": null,
-      "id": 60,
-      "ms": 417.908614,
+      "id": 61,
+      "ms": 334.493422,
       "name": "SplitHL",
       "rolled_back": false,
       "suppressed": false,
@@ -2872,8 +3068,8 @@
     },
     {
       "error": null,
-      "id": 61,
-      "ms": 149.430373,
+      "id": 62,
+      "ms": 144.733163,
       "name": "DowelV1T",
       "rolled_back": false,
       "suppressed": false,
@@ -2882,8 +3078,8 @@
     },
     {
       "error": null,
-      "id": 62,
-      "ms": 137.66261,
+      "id": 63,
+      "ms": 162.499371,
       "name": "DowelH1R",
       "rolled_back": false,
       "suppressed": false,
@@ -2892,8 +3088,8 @@
     },
     {
       "error": null,
-      "id": 63,
-      "ms": 97.73029199999999,
+      "id": 64,
+      "ms": 98.04429400000001,
       "name": "DowelV1B",
       "rolled_back": false,
       "suppressed": false,
@@ -2902,8 +3098,8 @@
     },
     {
       "error": null,
-      "id": 64,
-      "ms": 112.549424,
+      "id": 65,
+      "ms": 119.740808,
       "name": "DowelH1L",
       "rolled_back": false,
       "suppressed": false,
@@ -2912,8 +3108,8 @@
     },
     {
       "error": null,
-      "id": 65,
-      "ms": 112.730282,
+      "id": 66,
+      "ms": 118.091804,
       "name": "DowelV2T",
       "rolled_back": false,
       "suppressed": false,
@@ -2922,8 +3118,8 @@
     },
     {
       "error": null,
-      "id": 66,
-      "ms": 140.89311700000002,
+      "id": 67,
+      "ms": 124.325587,
       "name": "DowelH2R",
       "rolled_back": false,
       "suppressed": false,
@@ -2932,8 +3128,8 @@
     },
     {
       "error": null,
-      "id": 67,
-      "ms": 98.170577,
+      "id": 68,
+      "ms": 99.926236,
       "name": "DowelV2B",
       "rolled_back": false,
       "suppressed": false,
@@ -2942,8 +3138,8 @@
     },
     {
       "error": null,
-      "id": 68,
-      "ms": 142.785066,
+      "id": 69,
+      "ms": 101.034014,
       "name": "DowelH2L",
       "rolled_back": false,
       "suppressed": false,
@@ -2952,8 +3148,8 @@
     },
     {
       "error": null,
-      "id": 69,
-      "ms": 182.810048,
+      "id": 70,
+      "ms": 181.45662000000002,
       "name": "SnapHoleB1",
       "rolled_back": false,
       "suppressed": false,
@@ -2962,8 +3158,8 @@
     },
     {
       "error": null,
-      "id": 70,
-      "ms": 144.947036,
+      "id": 71,
+      "ms": 125.49051,
       "name": "SnapHoleB2",
       "rolled_back": false,
       "suppressed": false,
@@ -2972,8 +3168,8 @@
     },
     {
       "error": null,
-      "id": 71,
-      "ms": 88.139778,
+      "id": 72,
+      "ms": 93.643687,
       "name": "SnapHoleB3",
       "rolled_back": false,
       "suppressed": false,
@@ -2982,8 +3178,8 @@
     },
     {
       "error": null,
-      "id": 72,
-      "ms": 95.780806,
+      "id": 73,
+      "ms": 82.761182,
       "name": "SnapHoleB4",
       "rolled_back": false,
       "suppressed": false,
@@ -2992,8 +3188,8 @@
     },
     {
       "error": null,
-      "id": 73,
-      "ms": 119.183759,
+      "id": 74,
+      "ms": 139.93162,
       "name": "SnapHoleB5",
       "rolled_back": false,
       "suppressed": false,
@@ -3002,8 +3198,8 @@
     },
     {
       "error": null,
-      "id": 74,
-      "ms": 92.99904000000001,
+      "id": 75,
+      "ms": 77.071104,
       "name": "SnapHoleB6",
       "rolled_back": false,
       "suppressed": false,
@@ -3012,8 +3208,8 @@
     },
     {
       "error": null,
-      "id": 75,
-      "ms": 93.674255,
+      "id": 76,
+      "ms": 89.64290299999999,
       "name": "SnapHoleB7",
       "rolled_back": false,
       "suppressed": false,
@@ -3022,8 +3218,8 @@
     },
     {
       "error": null,
-      "id": 76,
-      "ms": 42.511579,
+      "id": 77,
+      "ms": 51.35073,
       "name": "SnapHoleB8",
       "rolled_back": false,
       "suppressed": false,
@@ -3032,8 +3228,8 @@
     },
     {
       "error": null,
-      "id": 77,
-      "ms": 81.94688699999999,
+      "id": 78,
+      "ms": 72.909222,
       "name": "SnapHoleB9",
       "rolled_back": false,
       "suppressed": false,
@@ -3042,8 +3238,8 @@
     },
     {
       "error": null,
-      "id": 78,
-      "ms": 46.695157,
+      "id": 79,
+      "ms": 43.881121,
       "name": "SnapHoleB10",
       "rolled_back": false,
       "suppressed": false,
@@ -3052,8 +3248,8 @@
     },
     {
       "error": null,
-      "id": 79,
-      "ms": 42.744844,
+      "id": 80,
+      "ms": 44.075655,
       "name": "SnapHoleB11",
       "rolled_back": false,
       "suppressed": false,
@@ -3062,8 +3258,8 @@
     },
     {
       "error": null,
-      "id": 80,
-      "ms": 87.103576,
+      "id": 81,
+      "ms": 86.89699200000001,
       "name": "SnapHoleB12",
       "rolled_back": false,
       "suppressed": false,
@@ -3072,8 +3268,8 @@
     },
     {
       "error": null,
-      "id": 81,
-      "ms": 3.725949,
+      "id": 82,
+      "ms": 2.763692,
       "name": "CrossV",
       "rolled_back": false,
       "suppressed": false,
@@ -3082,8 +3278,8 @@
     },
     {
       "error": null,
-      "id": 82,
-      "ms": 13.5316,
+      "id": 83,
+      "ms": 9.405072,
       "name": "CrossH",
       "rolled_back": false,
       "suppressed": false,
@@ -3092,8 +3288,8 @@
     },
     {
       "error": null,
-      "id": 83,
-      "ms": 0.595555,
+      "id": 84,
+      "ms": 0.57414,
       "name": "NutHex",
       "rolled_back": false,
       "suppressed": false,
@@ -3102,8 +3298,8 @@
     },
     {
       "error": null,
-      "id": 84,
-      "ms": 79.447207,
+      "id": 85,
+      "ms": 65.349458,
       "name": "NutPockets",
       "rolled_back": false,
       "suppressed": false,
@@ -3112,8 +3308,8 @@
     },
     {
       "error": null,
-      "id": 85,
-      "ms": 35.683164000000005,
+      "id": 86,
+      "ms": 25.315939999999998,
       "name": "CrossBolt1",
       "rolled_back": false,
       "suppressed": false,
@@ -3122,8 +3318,8 @@
     },
     {
       "error": null,
-      "id": 86,
-      "ms": 26.806206,
+      "id": 87,
+      "ms": 27.204024,
       "name": "CrossBolt2",
       "rolled_back": false,
       "suppressed": false,
@@ -3132,8 +3328,8 @@
     },
     {
       "error": null,
-      "id": 87,
-      "ms": 27.077935,
+      "id": 88,
+      "ms": 27.058069,
       "name": "CrossBolt3",
       "rolled_back": false,
       "suppressed": false,
@@ -3142,8 +3338,8 @@
     },
     {
       "error": null,
-      "id": 88,
-      "ms": 28.582499000000002,
+      "id": 89,
+      "ms": 30.045756,
       "name": "CrossBolt4",
       "rolled_back": false,
       "suppressed": false,
@@ -3152,8 +3348,8 @@
     },
     {
       "error": null,
-      "id": 89,
-      "ms": 27.06484,
+      "id": 90,
+      "ms": 22.633753,
       "name": "CrossBolt5",
       "rolled_back": false,
       "suppressed": false,
@@ -3162,8 +3358,8 @@
     },
     {
       "error": null,
-      "id": 90,
-      "ms": 22.175948,
+      "id": 91,
+      "ms": 27.776042,
       "name": "CrossBolt6",
       "rolled_back": false,
       "suppressed": false,
@@ -3172,8 +3368,8 @@
     },
     {
       "error": null,
-      "id": 91,
-      "ms": 21.519888,
+      "id": 92,
+      "ms": 30.825114,
       "name": "CrossBolt7",
       "rolled_back": false,
       "suppressed": false,
@@ -3182,8 +3378,8 @@
     },
     {
       "error": null,
-      "id": 92,
-      "ms": 30.958031000000002,
+      "id": 93,
+      "ms": 30.653634,
       "name": "CrossBolt8",
       "rolled_back": false,
       "suppressed": false,
@@ -3192,19 +3388,9 @@
     },
     {
       "error": null,
-      "id": 93,
-      "ms": 10.162766999999999,
-      "name": "FrameBaseArcR",
-      "rolled_back": false,
-      "suppressed": false,
-      "type": "CylinderFeature",
-      "warning": null
-    },
-    {
-      "error": null,
       "id": 94,
-      "ms": 23.719152,
-      "name": "FrameBaseArcL",
+      "ms": 29.358676,
+      "name": "CrossBolt9",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3213,18 +3399,18 @@
     {
       "error": null,
       "id": 95,
-      "ms": 8.478798,
-      "name": "FrameBaseLensTop",
+      "ms": 29.096892,
+      "name": "CrossBolt10",
       "rolled_back": false,
       "suppressed": false,
-      "type": "BoxFeature",
+      "type": "CylinderFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 96,
-      "ms": 9.354026999999999,
-      "name": "FrameBaseTop",
+      "ms": 25.495459,
+      "name": "CrossLap",
       "rolled_back": false,
       "suppressed": false,
       "type": "BoxFeature",
@@ -3233,18 +3419,18 @@
     {
       "error": null,
       "id": 97,
-      "ms": 14.419222000000001,
-      "name": "FrameBaseDipR",
+      "ms": 2.4553000000000003,
+      "name": "HangArm",
       "rolled_back": false,
       "suppressed": false,
-      "type": "CylinderFeature",
+      "type": "BoxFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 98,
-      "ms": 15.110077,
-      "name": "FrameBaseDipL",
+      "ms": 22.229345000000002,
+      "name": "HangRingOuter",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3253,8 +3439,8 @@
     {
       "error": null,
       "id": 99,
-      "ms": 10.399323,
-      "name": "FrameBaseInArcR",
+      "ms": 17.278913,
+      "name": "HangRingHole",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3263,48 +3449,58 @@
     {
       "error": null,
       "id": 100,
-      "ms": 29.590264,
-      "name": "FrameBaseInArcL",
+      "ms": 7.533965,
+      "name": "HangLap",
       "rolled_back": false,
       "suppressed": false,
-      "type": "CylinderFeature",
+      "type": "BoxFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 101,
-      "ms": 66.71551000000001,
-      "name": "FrameBaseInLensTop",
+      "ms": 17.807097000000002,
+      "name": "HangBolt1",
       "rolled_back": false,
       "suppressed": false,
-      "type": "BoxFeature",
+      "type": "CylinderFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 102,
-      "ms": 11.719251,
-      "name": "FrameBaseInTop",
+      "ms": 14.136114,
+      "name": "HangBolt2",
       "rolled_back": false,
       "suppressed": false,
-      "type": "BoxFeature",
+      "type": "CylinderFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 103,
-      "ms": 13.219603999999999,
-      "name": "FrameBaseInDipR",
+      "ms": 0.294673,
+      "name": "HangNutHex",
       "rolled_back": false,
       "suppressed": false,
-      "type": "CylinderFeature",
+      "type": "Sketch",
       "warning": null
     },
     {
       "error": null,
       "id": 104,
-      "ms": 13.846413,
-      "name": "FrameBaseInDipL",
+      "ms": 33.970794,
+      "name": "HangNutPockets",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ExtrudeFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 105,
+      "ms": 9.466598,
+      "name": "FrameBaseArcR",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3312,19 +3508,9 @@
     },
     {
       "error": null,
-      "id": 105,
-      "ms": 36.921606000000004,
-      "name": "FrameBaseBand",
-      "rolled_back": false,
-      "suppressed": false,
-      "type": "CombineFeature",
-      "warning": null
-    },
-    {
-      "error": null,
       "id": 106,
-      "ms": 11.665791,
-      "name": "RidgeArcR",
+      "ms": 23.180415,
+      "name": "FrameBaseArcL",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3333,18 +3519,18 @@
     {
       "error": null,
       "id": 107,
-      "ms": 34.268693000000006,
-      "name": "RidgeArcL",
+      "ms": 10.306645999999999,
+      "name": "FrameBaseLensTop",
       "rolled_back": false,
       "suppressed": false,
-      "type": "CylinderFeature",
+      "type": "BoxFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 108,
-      "ms": 13.291913000000001,
-      "name": "RidgeLensTop",
+      "ms": 11.926724,
+      "name": "FrameBaseTop",
       "rolled_back": false,
       "suppressed": false,
       "type": "BoxFeature",
@@ -3353,18 +3539,18 @@
     {
       "error": null,
       "id": 109,
-      "ms": 18.088124,
-      "name": "RidgeTop",
+      "ms": 13.375639999999999,
+      "name": "FrameBaseDipR",
       "rolled_back": false,
       "suppressed": false,
-      "type": "BoxFeature",
+      "type": "CylinderFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 110,
-      "ms": 18.688982,
-      "name": "RidgeDipR",
+      "ms": 14.713231,
+      "name": "FrameBaseDipL",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3373,8 +3559,8 @@
     {
       "error": null,
       "id": 111,
-      "ms": 12.661149,
-      "name": "RidgeDipL",
+      "ms": 10.111315,
+      "name": "FrameBaseInArcR",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3383,8 +3569,8 @@
     {
       "error": null,
       "id": 112,
-      "ms": 8.264479,
-      "name": "RidgeInArcR",
+      "ms": 22.716002999999997,
+      "name": "FrameBaseInArcL",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3393,18 +3579,18 @@
     {
       "error": null,
       "id": 113,
-      "ms": 18.468442000000003,
-      "name": "RidgeInArcL",
+      "ms": 65.260695,
+      "name": "FrameBaseInLensTop",
       "rolled_back": false,
       "suppressed": false,
-      "type": "CylinderFeature",
+      "type": "BoxFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 114,
-      "ms": 7.968005,
-      "name": "RidgeInLensTop",
+      "ms": 11.856142,
+      "name": "FrameBaseInTop",
       "rolled_back": false,
       "suppressed": false,
       "type": "BoxFeature",
@@ -3413,18 +3599,18 @@
     {
       "error": null,
       "id": 115,
-      "ms": 10.388860999999999,
-      "name": "RidgeInTop",
+      "ms": 14.406974,
+      "name": "FrameBaseInDipR",
       "rolled_back": false,
       "suppressed": false,
-      "type": "BoxFeature",
+      "type": "CylinderFeature",
       "warning": null
     },
     {
       "error": null,
       "id": 116,
-      "ms": 12.702376,
-      "name": "RidgeInDipR",
+      "ms": 16.113732,
+      "name": "FrameBaseInDipL",
       "rolled_back": false,
       "suppressed": false,
       "type": "CylinderFeature",
@@ -3433,7 +3619,127 @@
     {
       "error": null,
       "id": 117,
-      "ms": 13.276425,
+      "ms": 33.938190999999996,
+      "name": "FrameBaseBand",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 118,
+      "ms": 10.066485,
+      "name": "RidgeArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 119,
+      "ms": 20.482832,
+      "name": "RidgeArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 120,
+      "ms": 9.867399,
+      "name": "RidgeLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 121,
+      "ms": 13.223352,
+      "name": "RidgeTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 122,
+      "ms": 14.088083,
+      "name": "RidgeDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 123,
+      "ms": 15.264043999999998,
+      "name": "RidgeDipL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 124,
+      "ms": 9.932407000000001,
+      "name": "RidgeInArcR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 125,
+      "ms": 23.45044,
+      "name": "RidgeInArcL",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 126,
+      "ms": 9.921948,
+      "name": "RidgeInLensTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 127,
+      "ms": 12.63664,
+      "name": "RidgeInTop",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 128,
+      "ms": 15.274451,
+      "name": "RidgeInDipR",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 129,
+      "ms": 16.488733,
       "name": "RidgeInDipL",
       "rolled_back": false,
       "suppressed": false,
@@ -3442,8 +3748,8 @@
     },
     {
       "error": null,
-      "id": 118,
-      "ms": 27.728364,
+      "id": 130,
+      "ms": 33.844255,
       "name": "RidgeBand",
       "rolled_back": false,
       "suppressed": false,
@@ -3452,8 +3758,8 @@
     },
     {
       "error": null,
-      "id": 119,
-      "ms": 86.123512,
+      "id": 131,
+      "ms": 107.034287,
       "name": "RidgeJoin",
       "rolled_back": false,
       "suppressed": false,
@@ -3462,8 +3768,8 @@
     },
     {
       "error": null,
-      "id": 120,
-      "ms": 32.313562,
+      "id": 132,
+      "ms": 31.395301,
       "name": "Rivet1",
       "rolled_back": false,
       "suppressed": false,
@@ -3472,8 +3778,8 @@
     },
     {
       "error": null,
-      "id": 121,
-      "ms": 30.318035000000002,
+      "id": 133,
+      "ms": 24.410554,
       "name": "Rivet3",
       "rolled_back": false,
       "suppressed": false,
@@ -3482,8 +3788,8 @@
     },
     {
       "error": null,
-      "id": 122,
-      "ms": 30.112149000000002,
+      "id": 134,
+      "ms": 30.16268,
       "name": "Rivet4",
       "rolled_back": false,
       "suppressed": false,
@@ -3492,8 +3798,8 @@
     },
     {
       "error": null,
-      "id": 123,
-      "ms": 24.849754,
+      "id": 135,
+      "ms": 31.862222000000003,
       "name": "Rivet5",
       "rolled_back": false,
       "suppressed": false,
@@ -3502,8 +3808,8 @@
     },
     {
       "error": null,
-      "id": 124,
-      "ms": 24.662737,
+      "id": 136,
+      "ms": 32.982138,
       "name": "Rivet7",
       "rolled_back": false,
       "suppressed": false,
@@ -3512,8 +3818,8 @@
     },
     {
       "error": null,
-      "id": 125,
-      "ms": 33.850501,
+      "id": 137,
+      "ms": 24.831678999999998,
       "name": "Rivet8",
       "rolled_back": false,
       "suppressed": false,
@@ -3522,8 +3828,8 @@
     },
     {
       "error": null,
-      "id": 126,
-      "ms": 39.344394,
+      "id": 138,
+      "ms": 32.580352,
       "name": "Rivet9",
       "rolled_back": false,
       "suppressed": false,
@@ -3532,8 +3838,8 @@
     },
     {
       "error": null,
-      "id": 127,
-      "ms": 29.03565,
+      "id": 139,
+      "ms": 33.892308,
       "name": "Rivet11",
       "rolled_back": false,
       "suppressed": false,
@@ -3542,8 +3848,8 @@
     },
     {
       "error": null,
-      "id": 128,
-      "ms": 34.362604,
+      "id": 140,
+      "ms": 34.025567,
       "name": "Rivet12",
       "rolled_back": false,
       "suppressed": false,
@@ -3552,8 +3858,8 @@
     },
     {
       "error": null,
-      "id": 129,
-      "ms": 39.102253,
+      "id": 141,
+      "ms": 36.527239,
       "name": "Rivet14",
       "rolled_back": false,
       "suppressed": false,
@@ -3562,8 +3868,8 @@
     },
     {
       "error": null,
-      "id": 130,
-      "ms": 38.79525,
+      "id": 142,
+      "ms": 34.540982,
       "name": "Rivet17",
       "rolled_back": false,
       "suppressed": false,
@@ -3572,8 +3878,8 @@
     },
     {
       "error": null,
-      "id": 131,
-      "ms": 41.606484,
+      "id": 143,
+      "ms": 36.490044,
       "name": "Rivet19",
       "rolled_back": false,
       "suppressed": false,
@@ -3582,8 +3888,8 @@
     },
     {
       "error": null,
-      "id": 132,
-      "ms": 38.981278,
+      "id": 144,
+      "ms": 37.672993000000005,
       "name": "Rivet20",
       "rolled_back": false,
       "suppressed": false,
@@ -3592,8 +3898,8 @@
     },
     {
       "error": null,
-      "id": 133,
-      "ms": 37.789621000000004,
+      "id": 145,
+      "ms": 39.063769,
       "name": "Rivet21",
       "rolled_back": false,
       "suppressed": false,
@@ -3602,8 +3908,8 @@
     },
     {
       "error": null,
-      "id": 134,
-      "ms": 36.547636000000004,
+      "id": 146,
+      "ms": 39.498351,
       "name": "Rivet23",
       "rolled_back": false,
       "suppressed": false,
@@ -3612,8 +3918,8 @@
     },
     {
       "error": null,
-      "id": 135,
-      "ms": 40.067015999999995,
+      "id": 147,
+      "ms": 31.129304,
       "name": "Rivet24",
       "rolled_back": false,
       "suppressed": false,
@@ -3622,8 +3928,8 @@
     },
     {
       "error": null,
-      "id": 136,
-      "ms": 53.591398999999996,
+      "id": 148,
+      "ms": 31.972585999999996,
       "name": "Rivet25",
       "rolled_back": false,
       "suppressed": false,
@@ -3632,8 +3938,8 @@
     },
     {
       "error": null,
-      "id": 137,
-      "ms": 41.603863999999994,
+      "id": 149,
+      "ms": 33.233712999999995,
       "name": "Rivet27",
       "rolled_back": false,
       "suppressed": false,
@@ -3642,8 +3948,8 @@
     },
     {
       "error": null,
-      "id": 138,
-      "ms": 56.538142,
+      "id": 150,
+      "ms": 34.484452999999995,
       "name": "Rivet28",
       "rolled_back": false,
       "suppressed": false,
@@ -3652,8 +3958,8 @@
     },
     {
       "error": null,
-      "id": 139,
-      "ms": 42.408463,
+      "id": 151,
+      "ms": 41.8414,
       "name": "Rivet30",
       "rolled_back": false,
       "suppressed": false,
@@ -3662,8 +3968,8 @@
     },
     {
       "error": null,
-      "id": 140,
-      "ms": 40.837118,
+      "id": 152,
+      "ms": 42.304151,
       "name": "Rivet33",
       "rolled_back": false,
       "suppressed": false,
@@ -3672,8 +3978,8 @@
     },
     {
       "error": null,
-      "id": 141,
-      "ms": 55.651013999999996,
+      "id": 153,
+      "ms": 32.525691,
       "name": "Rivet34",
       "rolled_back": false,
       "suppressed": false,
@@ -3682,8 +3988,8 @@
     },
     {
       "error": null,
-      "id": 142,
-      "ms": 84.547047,
+      "id": 154,
+      "ms": 66.857632,
       "name": "FrameTrim",
       "rolled_back": false,
       "suppressed": false,
@@ -3692,8 +3998,8 @@
     },
     {
       "error": null,
-      "id": 143,
-      "ms": 30.238113000000002,
+      "id": 155,
+      "ms": 33.59282,
       "name": "SnapHoleF1",
       "rolled_back": false,
       "suppressed": false,
@@ -3702,8 +4008,8 @@
     },
     {
       "error": null,
-      "id": 144,
-      "ms": 188.58693300000002,
+      "id": 156,
+      "ms": 169.20141,
       "name": "SnapSinkF1",
       "rolled_back": false,
       "suppressed": false,
@@ -3712,8 +4018,8 @@
     },
     {
       "error": null,
-      "id": 145,
-      "ms": 34.336665,
+      "id": 157,
+      "ms": 35.186747999999994,
       "name": "SnapHoleF2",
       "rolled_back": false,
       "suppressed": false,
@@ -3722,8 +4028,8 @@
     },
     {
       "error": null,
-      "id": 146,
-      "ms": 165.223453,
+      "id": 158,
+      "ms": 125.28220100000001,
       "name": "SnapSinkF2",
       "rolled_back": false,
       "suppressed": false,
@@ -3732,8 +4038,8 @@
     },
     {
       "error": null,
-      "id": 147,
-      "ms": 34.722984,
+      "id": 159,
+      "ms": 34.284481,
       "name": "SnapHoleF3",
       "rolled_back": false,
       "suppressed": false,
@@ -3742,8 +4048,8 @@
     },
     {
       "error": null,
-      "id": 148,
-      "ms": 204.599941,
+      "id": 160,
+      "ms": 157.850666,
       "name": "SnapSinkF3",
       "rolled_back": false,
       "suppressed": false,
@@ -3752,8 +4058,8 @@
     },
     {
       "error": null,
-      "id": 149,
-      "ms": 34.265316,
+      "id": 161,
+      "ms": 36.525627,
       "name": "SnapHoleF4",
       "rolled_back": false,
       "suppressed": false,
@@ -3762,8 +4068,8 @@
     },
     {
       "error": null,
-      "id": 150,
-      "ms": 183.91364499999997,
+      "id": 162,
+      "ms": 160.939644,
       "name": "SnapSinkF4",
       "rolled_back": false,
       "suppressed": false,
@@ -3772,8 +4078,8 @@
     },
     {
       "error": null,
-      "id": 151,
-      "ms": 42.432547,
+      "id": 163,
+      "ms": 38.891456999999996,
       "name": "SnapHoleF5",
       "rolled_back": false,
       "suppressed": false,
@@ -3782,8 +4088,8 @@
     },
     {
       "error": null,
-      "id": 152,
-      "ms": 179.80811899999998,
+      "id": 164,
+      "ms": 182.71221300000002,
       "name": "SnapSinkF5",
       "rolled_back": false,
       "suppressed": false,
@@ -3792,8 +4098,8 @@
     },
     {
       "error": null,
-      "id": 153,
-      "ms": 38.304271,
+      "id": 165,
+      "ms": 37.67556,
       "name": "SnapHoleF6",
       "rolled_back": false,
       "suppressed": false,
@@ -3802,8 +4108,8 @@
     },
     {
       "error": null,
-      "id": 154,
-      "ms": 168.370926,
+      "id": 166,
+      "ms": 163.75128999999998,
       "name": "SnapSinkF6",
       "rolled_back": false,
       "suppressed": false,
@@ -3812,8 +4118,8 @@
     },
     {
       "error": null,
-      "id": 155,
-      "ms": 38.778675,
+      "id": 167,
+      "ms": 39.471421,
       "name": "SnapHoleF7",
       "rolled_back": false,
       "suppressed": false,
@@ -3822,8 +4128,8 @@
     },
     {
       "error": null,
-      "id": 156,
-      "ms": 138.23603400000002,
+      "id": 168,
+      "ms": 124.196546,
       "name": "SnapSinkF7",
       "rolled_back": false,
       "suppressed": false,
@@ -3832,8 +4138,8 @@
     },
     {
       "error": null,
-      "id": 157,
-      "ms": 31.162778,
+      "id": 169,
+      "ms": 31.570066,
       "name": "SnapHoleF8",
       "rolled_back": false,
       "suppressed": false,
@@ -3842,8 +4148,8 @@
     },
     {
       "error": null,
-      "id": 158,
-      "ms": 110.877395,
+      "id": 170,
+      "ms": 138.355653,
       "name": "SnapSinkF8",
       "rolled_back": false,
       "suppressed": false,
@@ -3852,8 +4158,8 @@
     },
     {
       "error": null,
-      "id": 159,
-      "ms": 41.94936,
+      "id": 171,
+      "ms": 39.984186,
       "name": "SnapHoleF9",
       "rolled_back": false,
       "suppressed": false,
@@ -3862,8 +4168,8 @@
     },
     {
       "error": null,
-      "id": 160,
-      "ms": 92.87179499999999,
+      "id": 172,
+      "ms": 111.913869,
       "name": "SnapSinkF9",
       "rolled_back": false,
       "suppressed": false,
@@ -3872,8 +4178,8 @@
     },
     {
       "error": null,
-      "id": 161,
-      "ms": 42.690159,
+      "id": 173,
+      "ms": 32.611216,
       "name": "SnapHoleF10",
       "rolled_back": false,
       "suppressed": false,
@@ -3882,8 +4188,8 @@
     },
     {
       "error": null,
-      "id": 162,
-      "ms": 184.45704099999998,
+      "id": 174,
+      "ms": 169.398524,
       "name": "SnapSinkF10",
       "rolled_back": false,
       "suppressed": false,
@@ -3892,8 +4198,8 @@
     },
     {
       "error": null,
-      "id": 163,
-      "ms": 43.227593,
+      "id": 175,
+      "ms": 41.764357000000004,
       "name": "SnapHoleF11",
       "rolled_back": false,
       "suppressed": false,
@@ -3902,8 +4208,8 @@
     },
     {
       "error": null,
-      "id": 164,
-      "ms": 167.841151,
+      "id": 176,
+      "ms": 143.160445,
       "name": "SnapSinkF11",
       "rolled_back": false,
       "suppressed": false,
@@ -3912,8 +4218,8 @@
     },
     {
       "error": null,
-      "id": 165,
-      "ms": 43.114003999999994,
+      "id": 177,
+      "ms": 42.625885000000004,
       "name": "SnapHoleF12",
       "rolled_back": false,
       "suppressed": false,
@@ -3922,8 +4228,8 @@
     },
     {
       "error": null,
-      "id": 166,
-      "ms": 167.829483,
+      "id": 178,
+      "ms": 132.806391,
       "name": "SnapSinkF12",
       "rolled_back": false,
       "suppressed": false,
@@ -3932,8 +4238,8 @@
     },
     {
       "error": null,
-      "id": 167,
-      "ms": 0.682042,
+      "id": 179,
+      "ms": 0.539321,
       "name": "Frame_TopCopy",
       "rolled_back": false,
       "suppressed": false,
@@ -3942,8 +4248,8 @@
     },
     {
       "error": null,
-      "id": 168,
-      "ms": 38.852241,
+      "id": 180,
+      "ms": 33.066821000000004,
       "name": "Frame_TopClip",
       "rolled_back": false,
       "suppressed": false,
@@ -3952,8 +4258,8 @@
     },
     {
       "error": null,
-      "id": 169,
-      "ms": 0.270439,
+      "id": 181,
+      "ms": 0.277277,
       "name": "Frame_LCopy",
       "rolled_back": false,
       "suppressed": false,
@@ -3962,8 +4268,8 @@
     },
     {
       "error": null,
-      "id": 170,
-      "ms": 118.632953,
+      "id": 182,
+      "ms": 113.858835,
       "name": "Frame_LClip",
       "rolled_back": false,
       "suppressed": false,
@@ -3972,8 +4278,8 @@
     },
     {
       "error": null,
-      "id": 171,
-      "ms": 0.360785,
+      "id": 183,
+      "ms": 0.33528600000000003,
       "name": "Frame_RCopy",
       "rolled_back": false,
       "suppressed": false,
@@ -3982,8 +4288,8 @@
     },
     {
       "error": null,
-      "id": 172,
-      "ms": 32.723932999999995,
+      "id": 184,
+      "ms": 38.667282,
       "name": "Frame_RClip",
       "rolled_back": false,
       "suppressed": false,
@@ -3992,8 +4298,8 @@
     },
     {
       "error": null,
-      "id": 173,
-      "ms": 0.23671,
+      "id": 185,
+      "ms": 0.27817899999999995,
       "name": "Frame_LLCopy",
       "rolled_back": false,
       "suppressed": false,
@@ -4002,8 +4308,8 @@
     },
     {
       "error": null,
-      "id": 174,
-      "ms": 54.125465,
+      "id": 186,
+      "ms": 55.46346,
       "name": "Frame_LLClip",
       "rolled_back": false,
       "suppressed": false,
@@ -4012,8 +4318,8 @@
     },
     {
       "error": null,
-      "id": 175,
-      "ms": 0.25382,
+      "id": 187,
+      "ms": 0.246721,
       "name": "Frame_LRCopy",
       "rolled_back": false,
       "suppressed": false,
@@ -4022,8 +4328,8 @@
     },
     {
       "error": null,
-      "id": 176,
-      "ms": 34.327207,
+      "id": 188,
+      "ms": 27.022816000000002,
       "name": "Frame_LRClip",
       "rolled_back": false,
       "suppressed": false,
@@ -4032,8 +4338,8 @@
     },
     {
       "error": null,
-      "id": 177,
-      "ms": 37.333812,
+      "id": 189,
+      "ms": 29.984172,
       "name": "Frame_BClip",
       "rolled_back": false,
       "suppressed": false,
@@ -4042,8 +4348,8 @@
     },
     {
       "error": null,
-      "id": 178,
-      "ms": 6.603435999999999,
+      "id": 190,
+      "ms": 7.168891,
       "name": "PinShaft",
       "rolled_back": false,
       "suppressed": false,
@@ -4052,8 +4358,8 @@
     },
     {
       "error": null,
-      "id": 179,
-      "ms": 47.469459,
+      "id": 191,
+      "ms": 38.587253000000004,
       "name": "PinCone",
       "rolled_back": false,
       "suppressed": false,
@@ -4062,8 +4368,8 @@
     },
     {
       "error": null,
-      "id": 180,
-      "ms": 33.70288,
+      "id": 192,
+      "ms": 42.123006,
       "name": "PinCap",
       "rolled_back": false,
       "suppressed": false,
@@ -4072,8 +4378,8 @@
     },
     {
       "error": null,
-      "id": 181,
-      "ms": 5.691250999999999,
+      "id": 193,
+      "ms": 6.026199,
       "name": "DowelBody",
       "rolled_back": false,
       "suppressed": false,
@@ -4082,8 +4388,8 @@
     },
     {
       "error": null,
-      "id": 182,
-      "ms": 80.678071,
+      "id": 194,
+      "ms": 62.426964,
       "name": "DowelChamfer",
       "rolled_back": false,
       "suppressed": false,
@@ -4092,8 +4398,8 @@
     },
     {
       "error": null,
-      "id": 183,
-      "ms": 14.407022,
+      "id": 195,
+      "ms": 12.037531000000001,
       "name": "SnapBarb",
       "rolled_back": false,
       "suppressed": false,
@@ -4102,8 +4408,8 @@
     },
     {
       "error": null,
-      "id": 184,
-      "ms": 20.177026,
+      "id": 196,
+      "ms": 12.610510999999999,
       "name": "SnapShaft",
       "rolled_back": false,
       "suppressed": false,
@@ -4112,8 +4418,8 @@
     },
     {
       "error": null,
-      "id": 185,
-      "ms": 60.730187,
+      "id": 197,
+      "ms": 48.080742,
       "name": "SnapCone",
       "rolled_back": false,
       "suppressed": false,
@@ -4122,8 +4428,8 @@
     },
     {
       "error": null,
-      "id": 186,
-      "ms": 19.607658999999998,
+      "id": 198,
+      "ms": 13.558900000000001,
       "name": "SnapDomeBall",
       "rolled_back": false,
       "suppressed": false,
@@ -4132,8 +4438,8 @@
     },
     {
       "error": null,
-      "id": 187,
-      "ms": 9.866387000000001,
+      "id": 199,
+      "ms": 6.348696,
       "name": "SnapDomeTrim",
       "rolled_back": false,
       "suppressed": false,
@@ -4142,8 +4448,8 @@
     },
     {
       "error": null,
-      "id": 188,
-      "ms": 9.148627,
+      "id": 200,
+      "ms": 9.327950999999999,
       "name": "SnapDomeJoin",
       "rolled_back": false,
       "suppressed": false,
@@ -4152,8 +4458,8 @@
     },
     {
       "error": null,
-      "id": 189,
-      "ms": 24.500263,
+      "id": 201,
+      "ms": 27.89627,
       "name": "SnapSlot",
       "rolled_back": false,
       "suppressed": false,
@@ -4162,8 +4468,8 @@
     },
     {
       "error": null,
-      "id": 190,
-      "ms": 2.5570060000000003,
+      "id": 202,
+      "ms": 2.660914,
       "name": "SnapTestBoardBlock",
       "rolled_back": false,
       "suppressed": false,
@@ -4172,8 +4478,8 @@
     },
     {
       "error": null,
-      "id": 191,
-      "ms": 7.84553,
+      "id": 203,
+      "ms": 9.984263,
       "name": "SnapTestBoardMark",
       "rolled_back": false,
       "suppressed": false,
@@ -4182,8 +4488,8 @@
     },
     {
       "error": null,
-      "id": 192,
-      "ms": 16.9698,
+      "id": 204,
+      "ms": 14.971751,
       "name": "SnapTestBoardHole1",
       "rolled_back": false,
       "suppressed": false,
@@ -4192,8 +4498,8 @@
     },
     {
       "error": null,
-      "id": 193,
-      "ms": 17.350659,
+      "id": 205,
+      "ms": 15.41924,
       "name": "SnapTestBoardHole2",
       "rolled_back": false,
       "suppressed": false,
@@ -4202,8 +4508,8 @@
     },
     {
       "error": null,
-      "id": 194,
-      "ms": 16.754178000000003,
+      "id": 206,
+      "ms": 19.366693,
       "name": "SnapTestBoardHole3",
       "rolled_back": false,
       "suppressed": false,
@@ -4212,8 +4518,8 @@
     },
     {
       "error": null,
-      "id": 195,
-      "ms": 2.134778,
+      "id": 207,
+      "ms": 2.941868,
       "name": "SnapTestFrameBlock",
       "rolled_back": false,
       "suppressed": false,
@@ -4222,8 +4528,8 @@
     },
     {
       "error": null,
-      "id": 196,
-      "ms": 7.34017,
+      "id": 208,
+      "ms": 9.946824999999999,
       "name": "SnapTestFrameMark",
       "rolled_back": false,
       "suppressed": false,
@@ -4232,8 +4538,8 @@
     },
     {
       "error": null,
-      "id": 197,
-      "ms": 16.292824,
+      "id": 209,
+      "ms": 23.609666,
       "name": "SnapTestFrameHole1",
       "rolled_back": false,
       "suppressed": false,
@@ -4242,8 +4548,8 @@
     },
     {
       "error": null,
-      "id": 198,
-      "ms": 77.39632,
+      "id": 210,
+      "ms": 95.319096,
       "name": "SnapTestFrameSink1",
       "rolled_back": false,
       "suppressed": false,
@@ -4252,8 +4558,8 @@
     },
     {
       "error": null,
-      "id": 199,
-      "ms": 18.318116999999997,
+      "id": 211,
+      "ms": 18.504171,
       "name": "SnapTestFrameHole2",
       "rolled_back": false,
       "suppressed": false,
@@ -4262,8 +4568,8 @@
     },
     {
       "error": null,
-      "id": 200,
-      "ms": 79.048497,
+      "id": 212,
+      "ms": 78.793948,
       "name": "SnapTestFrameSink2",
       "rolled_back": false,
       "suppressed": false,
@@ -4272,8 +4578,8 @@
     },
     {
       "error": null,
-      "id": 201,
-      "ms": 19.218638,
+      "id": 213,
+      "ms": 19.974095000000002,
       "name": "SnapTestFrameHole3",
       "rolled_back": false,
       "suppressed": false,
@@ -4282,8 +4588,8 @@
     },
     {
       "error": null,
-      "id": 202,
-      "ms": 86.426951,
+      "id": 214,
+      "ms": 84.44505500000001,
       "name": "SnapTestFrameSink3",
       "rolled_back": false,
       "suppressed": false,
@@ -4292,12 +4598,12 @@
     }
   ],
   "total": {
-    "area_mm2": 200436.53220271654,
-    "edges": 3118,
-    "faces": 1145,
-    "mass_g": 568.6576671599975,
+    "area_mm2": 206702.12086584847,
+    "edges": 3211,
+    "faces": 1180,
+    "mass_g": 586.4615376523047,
     "open_bodies_skipped": 0,
-    "vertices": 2089,
-    "volume_mm3": 440819.89702325396
+    "vertices": 2151,
+    "volume_mm3": 454621.3470172906
   }
 }

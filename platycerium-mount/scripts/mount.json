@@ -367,6 +367,41 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "hang_ring_d",
+    "expression": "15.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hang_ring_w",
+    "expression": "5.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hang_gap",
+    "expression": "7.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hang_lap",
+    "expression": "29.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hang_bolt_y",
+    "expression": "63.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "dowel_hole",
     "expression": "3.2 mm"
    }
@@ -1638,6 +1673,68 @@
     ],
     "type": "vertical",
     "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     6.0,
+     63.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p9"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p9"
+    ],
+    "type": "vertical",
+    "value": "hang_bolt_y"
+   }
+  },
+  {
+   "command": "sketch.point",
+   "params": {
+    "point": [
+     -6.0,
+     63.0
+    ]
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p10"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "p10"
+    ],
+    "type": "vertical",
+    "value": "hang_bolt_y"
    }
   },
   {
@@ -3394,6 +3491,24 @@
   {
    "command": "solid.box",
    "params": {
+    "length": "arm_w + 1 mm",
+    "width": "Ytop + 10 mm - arm_len/2",
+    "height": "rib_h + 1 mm",
+    "center": [
+     0,
+     "(arm_len/2 + Ytop + 10 mm)/2",
+     "T + rib_h/2 + 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ribs"
+    ],
+    "name": "HangClear"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
     "length": "key_boss_w",
     "width": "key_boss_h",
     "height": "rib_h",
@@ -4585,6 +4700,265 @@
      "Cross"
     ],
     "name": "CrossBolt8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "arm_w/4",
+     "hang_bolt_y",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "-arm_w/4",
+     "hang_bolt_y",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossBolt10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_w + 2 mm",
+    "width": "hang_lap + 1 mm",
+    "height": "arm_t/2 + 1 mm",
+    "center": [
+     0,
+     "arm_len/2 - hang_lap/2 + 0.5 mm",
+     "T + arm_t*3/4 + 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cross"
+    ],
+    "name": "CrossLap"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_w",
+    "width": "(Ytop + hang_gap + hang_ring_d/2) - (arm_len/2 - hang_lap)",
+    "height": "arm_t",
+    "center": [
+     0,
+     "((Ytop + hang_gap + hang_ring_d/2) + (arm_len/2 - hang_lap))/2",
+     "T + arm_t/2"
+    ],
+    "operation": "new",
+    "body_name": "Hanger",
+    "name": "HangArm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "radius": "hang_ring_d/2 + hang_ring_w",
+    "height": "arm_t",
+    "base": [
+     0,
+     "Ytop + hang_gap + hang_ring_d/2",
+     "T"
+    ],
+    "operation": "join",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "HangRingOuter"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hang_ring_d",
+    "height": "arm_t + 2 mm",
+    "base": [
+     0,
+     "Ytop + hang_gap + hang_ring_d/2",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "HangRingHole"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "arm_w + 2 mm",
+    "width": "hang_lap + 1 mm",
+    "height": "arm_t/2 + 1 mm",
+    "center": [
+     0,
+     "arm_len/2 - hang_lap/2 - 0.5 mm",
+     "T + arm_t/4 - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "HangLap"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "arm_w/4",
+     "hang_bolt_y",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "HangBolt1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bolt_clear",
+    "height": "arm_t + 2 mm",
+    "base": [
+     "-arm_w/4",
+     "hang_bolt_y",
+     "T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "HangBolt2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "T + arm_t",
+    "name": "HangNutHex"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     6.0,
+     63.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l1"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "vertical",
+    "value": "hang_bolt_y"
+   }
+  },
+  {
+   "command": "sketch.polygon.circumscribed",
+   "params": {
+    "center": [
+     -6.0,
+     63.0
+    ],
+    "diameter": "nut_af",
+    "sides": 6,
+    "angle": 0
+   }
+  },
+  {
+   "command": "sketch.constraint.horizontal",
+   "params": {
+    "line": "l7"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "horizontal",
+    "value": "arm_w/4"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "vertical",
+    "value": "hang_bolt_y"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "HangNutHex",
+    "distance": "nut_depth",
+    "direction": "negative",
+    "operation": "cut",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "HangNutPockets"
    }
   },
   {

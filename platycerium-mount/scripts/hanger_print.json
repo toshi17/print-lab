@@ -1,0 +1,45 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Hanger"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Hanger"
+    ],
+    "translate": [
+     90.0,
+     199.25,
+     16.0
+    ]
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "print/hanger.3mf",
+    "bodies": [
+     "Hanger"
+    ]
+   }
+  }
+ ]
+}

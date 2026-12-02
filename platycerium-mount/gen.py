@@ -61,6 +61,12 @@ P = dict(
     arm_w=24.0, arm_len=170.0, arm_t=10.0,
     bolt_d=50.0,      # 中心からボルトまで (ボルトはつなぎ目から arm_w/4)
     bolt_clear=3.4, nut_af=5.8, nut_depth=2.6,
+    # 吊り輪: 連結板の上の端に半分の厚さで重ね、上辺の真ん中の尖りの上に壁と平行な輪を出す
+    hang_ring_d=15.0,   # 輪の内径 (壁のフックや釘に掛ける)
+    hang_ring_w=5.5,    # 輪の太さ
+    hang_gap=7.0,       # 上辺の真ん中の尖りから輪の穴の下まで
+    hang_lap=29.0,      # 連結板と重ねる長さ (連結板の上の端から下へ)
+    hang_bolt_y=63.0,   # 重ねたところを留める M3 皿ボルトの高さ (つなぎ目から arm_w/4)
     # ダボ
     dowel_hole=3.2, dowel_depth=6.0, dowel_d=3.0,
     dowel_v=(30.0, 115.0), dowel_h=(30.0, 95.0),  # 縦と横のつなぎ目に沿った位置 (±)
@@ -80,7 +86,7 @@ FRAMES = {   # 枠の部品: (名前, 範囲 [xmin, xmax, ymin, ymax] の式)
     "Frame_B": ("-frame_cut_xb", "frame_cut_xb", "Ytop - H - 10 mm", "-frame_cut_y"),
 }
 PRINT_GROUPS = {"frame_a": [["Frame_L", "Frame_R", "Frame_Top"]], "frame_b": [["Frame_LL", "Frame_LR"], ["Frame_B"]]}
-PARTS = ("plate_tr", "plate_tl", "plate_br", "plate_bl", "cross", "frame_a", "frame_b", "pins", "snap_test")
+PARTS = ("plate_tr", "plate_tl", "plate_br", "plate_bl", "cross", "hanger", "frame_a", "frame_b", "pins", "snap_test")
 SNAP_TEST_HOLES = (3.5, 3.6, 3.7)   # 試し片の穴 (左から)
 LENGTHS = [k for k, v in P.items() if isinstance(v, float)]
 
@@ -215,6 +221,9 @@ def pin_points(p):
                 pts.append((sx*p["pin_a"]*math.cos(r), sy*p["pin_b"]*math.sin(r), f"pin_a*cos({ph} deg)", f"pin_b*sin({ph} deg)"))
     return pts
 
+def hang_points(p):
+    return [(sx*p["arm_w"]/4, p["hang_bolt_y"], "arm_w/4", "hang_bolt_y") for sx in (1, -1)]
+
 def bolt_points(p):
     pts = []
     for sx in (1, -1):
@@ -287,7 +296,7 @@ def mount(p=P):
 
     # ピン穴 (表から止まり穴)、皿ボルトの穴、水抜き
     c += points_sketch("PinPts", pin_points(p))
-    c += points_sketch("BoltPts", bolt_points(p))
+    c += points_sketch("BoltPts", bolt_points(p) + hang_points(p))
     c += points_sketch("DrainPts", [(sx*p["drain_x"], -p["drain_y"], "drain_x", "drain_y") for sx in (1, -1)])
     c += [S("solid.hole", sketch="PinPts", diameter="pin_hole", depth="pin_depth", name="PinHoles"),
           S("solid.hole", sketch="BoltPts", type="countersink", clearance="M3", head="ISO 10642", name="BoltHoles"),
@@ -333,7 +342,9 @@ def mount(p=P):
           S("solid.box", length="arm_w + 1 mm", width="arm_len + 1 mm", height="rib_h + 1 mm", center=[0, 0, "T + rib_h/2 + 0.5 mm"],
             operation="cut", targets=["Ribs"], name="ArmClearV"),
           S("solid.box", length="arm_len + 1 mm", width="arm_w + 1 mm", height="rib_h + 1 mm", center=[0, 0, "T + rib_h/2 + 0.5 mm"],
-            operation="cut", targets=["Ribs"], name="ArmClearH")]
+            operation="cut", targets=["Ribs"], name="ArmClearH"),
+          S("solid.box", length="arm_w + 1 mm", width="Ytop + 10 mm - arm_len/2", height="rib_h + 1 mm",
+            center=[0, "(arm_len/2 + Ytop + 10 mm)/2", "T + rib_h/2 + 0.5 mm"], operation="cut", targets=["Ribs"], name="HangClear")]
 
     # キーホール: 入口 key_head から上へ key_slot の溝。首 (幅 key_neck、深さ key_neck_t) の奥に頭の入る溝
     for s, tag in (("", "R"), ("-", "L")):
@@ -380,9 +391,13 @@ def mount(p=P):
               S("sketch.dimension", entities=["origin", f"c{2*i + 1}.center"], type="vertical", value=ey)]
     c += [S("sketch.finish"),
           S("solid.extrude", sketch="NutHex", distance="nut_depth", direction="negative", operation="cut", targets=["Cross"], name="NutPockets")]
-    for i, (x, y, ex, ey) in enumerate(bolt_points(p), 1):
+    for i, (x, y, ex, ey) in enumerate(bolt_points(p) + hang_points(p), 1):
         c.append(S("solid.cylinder", diameter="bolt_clear", height="arm_t + 2 mm",
                    base=[("" if x > 0 else "-") + ex, ("" if y > 0 else "-") + ey, "T - 1 mm"], operation="cut", targets=["Cross"], name=f"CrossBolt{i}"))
+    # 吊り輪と重ねるところ: 連結板の上の端の、壁側の半分を落とす
+    c.append(S("solid.box", length="arm_w + 2 mm", width="hang_lap + 1 mm", height="arm_t/2 + 1 mm",
+               center=[0, "arm_len/2 - hang_lap/2 + 0.5 mm", "T + arm_t*3/4 + 0.5 mm"], operation="cut", targets=["Cross"], name="CrossLap"))
+    c += hanger(p)
 
     # 表の枠: 土台の帯、その上の盛り上がり、鋲 (球の頭)。板に当たる側 (Z>0) は削る
     c += band("Frame", "-frame_t", "frame_t", "0", "frame_w", "FrameBase")
@@ -426,6 +441,30 @@ def mount(p=P):
           S("solid.chamfer", edges=[[px + p["dowel_d"]/2, 30, 0], [px + p["dowel_d"]/2, 30, 2*p["dowel_depth"] - 1]], distance=0.5, body="Dowel", name="DowelChamfer")]
     c += snap_pin(px, -30)
     c += snap_test(px + 40, 0)
+    return c
+
+def hanger(p):
+    """吊り輪: 連結板の腕と同じ幅で、連結板の上の端に壁側の半分で重なり、板の裏に沿って上へ伸び、
+    上辺の真ん中の尖りの上で壁と平行な輪になる。重ねたところは板の表から皿ボルト 2 本で留め、ナットは壁側の凹みに入れる。"""
+    ring_c = "Ytop + hang_gap + hang_ring_d/2"
+    y0 = "arm_len/2 - hang_lap"
+    c = [S("solid.box", length="arm_w", width=f"({ring_c}) - ({y0})", height="arm_t", center=[0, f"(({ring_c}) + ({y0}))/2", "T + arm_t/2"],
+           operation="new", body_name="Hanger", name="HangArm"),
+         S("solid.cylinder", radius="hang_ring_d/2 + hang_ring_w", height="arm_t", base=[0, ring_c, "T"], operation="join", targets=["Hanger"], name="HangRingOuter"),
+         S("solid.cylinder", diameter="hang_ring_d", height="arm_t + 2 mm", base=[0, ring_c, "T - 1 mm"], operation="cut", targets=["Hanger"], name="HangRingHole"),
+         S("solid.box", length="arm_w + 2 mm", width="hang_lap + 1 mm", height="arm_t/2 + 1 mm",
+           center=[0, "arm_len/2 - hang_lap/2 - 0.5 mm", "T + arm_t/4 - 0.5 mm"], operation="cut", targets=["Hanger"], name="HangLap")]
+    for i, (x, y, ex, ey) in enumerate(hang_points(p), 1):
+        c.append(S("solid.cylinder", diameter="bolt_clear", height="arm_t + 2 mm", base=[("" if x > 0 else "-") + ex, ey, "T - 1 mm"],
+                   operation="cut", targets=["Hanger"], name=f"HangBolt{i}"))
+    c.append(S("sketch.create", plane="XY", offset="T + arm_t", name="HangNutHex"))
+    for i, (x, y, ex, ey) in enumerate(hang_points(p)):
+        c += [S("sketch.polygon.circumscribed", center=[x, y], diameter="nut_af", sides=6, angle=0),
+              S("sketch.constraint.horizontal", line=f"l{6*i + 1}"),
+              S("sketch.dimension", entities=["origin", f"c{2*i + 1}.center"], type="horizontal", value=ex),
+              S("sketch.dimension", entities=["origin", f"c{2*i + 1}.center"], type="vertical", value=ey)]
+    c += [S("sketch.finish"),
+          S("solid.extrude", sketch="HangNutHex", distance="nut_depth", direction="negative", operation="cut", targets=["Hanger"], name="HangNutPockets")]
     return c
 
 def snap_pin(x, y, name="Snap"):
@@ -505,6 +544,8 @@ def print_pose(part, bbox, p=P):
         return place_rows([[(body, False)]], bbox, False) + [S("file.export", path=f"print/{part}.3mf", bodies=[body])]
     if part == "cross":
         return place_rows([[("Cross", False)]], bbox, False) + [S("file.export", path="print/cross.3mf", bodies=["Cross"])]
+    if part == "hanger":   # 壁側を下にする (重ねたところの段とナットの凹みは壁側から見て上と下)
+        return place_rows([[("Hanger", False)]], bbox, True) + [S("file.export", path="print/hanger.3mf", bodies=["Hanger"])]
     if part.startswith("frame_"):
         rows = PRINT_GROUPS[part]
         layout = [[(n, n == "Frame_Top") for n in row] for row in rows]
@@ -565,6 +606,17 @@ def check_params(p):
         for bx, by, *_ in bolt_points(p):
             if math.dist((x, y), (bx, by)) < p["pin_hole"]/2 + CS_R + 2:
                 raise SystemExit(f"pin at ({x:.1f}, {y:.1f}) is too close to the bolt at ({bx}, {by})")
+    for hx, hy, *_ in hang_points(p):
+        for x, y, *_ in pin_points(p):
+            if math.dist((x, y), (hx, hy)) < p["pin_hole"]/2 + CS_R + 2:
+                raise SystemExit(f"hanger bolt at ({hx}, {hy}) is too close to the pin at ({x:.1f}, {y:.1f})")
+        for bx, by, *_ in bolt_points(p):
+            if math.dist((bx, by), (hx, hy)) < 2*CS_R + 2:
+                raise SystemExit(f"hanger bolt at ({hx}, {hy}) is too close to the bolt at ({bx}, {by})")
+        if not (p["arm_len"]/2 - p["hang_lap"] + p["nut_af"] < hy < p["arm_len"]/2 - p["nut_af"]):
+            raise SystemExit("hanger bolt is not inside the lap")
+    if p["arm_len"]/2 - p["hang_lap"] < p["bolt_d"] + p["nut_af"]:
+        raise SystemExit("the lap reaches the cross plate's own nut pocket")
     if p["pin_a"] - p["pin_hole"]/2 < p["ell_a"] + 1 or p["pin_b"] - p["pin_hole"]/2 < p["ell_b"] + 1:
         raise SystemExit("pin holes overlap the hex field")
     snaps(p)   # 枠の部品ごとに 2 つ置けなければ止まる
