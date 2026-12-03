@@ -2,7 +2,7 @@
 import json, math, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, hook_path, opening, base_z, thread_name, bar_geom
+from gen import P, hook_path, opening, base_z, thread_name, bar_geom, PLATE_GAP
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/octopus-hook/designs"
 REF = "https://item.rakuten.co.jp/nattyandco/item-0414/"
@@ -44,6 +44,10 @@ def main():
         lines.append(f"| `{k}` {names[k]} | {pose[k]} | {vol[k]:.1f} cm³ | {tm} | {gr} |")
     lines.append(f"| 合計 (hook、body、base) | | {vol['hook'] + vol['body'] + vol['base']:.1f} cm³ | {tm_total//60} 時間 {tm_total%60} 分 | {g_total:.1f} g |")
     print_table = "\n".join(lines)
+    def plate_line(k, name):
+        v = sr["parts"].get(k)
+        return f"- `{k}` ({name}): " + (f"{v['minutes']//60} 時間 {v['minutes']%60} 分、{v['grams']} g、サポートなし" if v else "-")
+    plate_lines = "\n".join([plate_line("plate", "丸いフック、胴、base"), plate_line("plate_bar", "角棒用のフック、胴、base")])
     dm = p["rod_d"] + 2*p["thread_clr"]
     text = f"""# タコ足フック
 
@@ -129,6 +133,17 @@ def main():
 そのまま開いてプリンタに送れる。どの部品もサポートは要らない。
 
 {print_table}
+
+### 1 枚のプレートでまとめて刷る
+
+![1 枚のプレート](images/plate.png)
+
+`print/plate.3mf` (丸いフック) と `print/plate_bar.3mf` (角棒用のフック) は、フック、胴、`base` を刷る向きで 1 枚のプレートに並べたもの
+(部品の間 {PLATE_GAP:g} mm)。スライス済みの `print/sliced/plate.gcode.3mf`、`print/sliced/plate_bar.gcode.3mf` を送れば 1 回で全部刷れる。
+
+{plate_lines}
+
+ネジのはめあいを先に確かめたいときは、部品ごとの 3MF で `hook` と `base` だけを先に刷る。
 
 - フックは背中を {p['hook_flat']:g} mm 平らに削ってあり、そこを下にして寝かせて刷る。軸のオスネジも横向きに刷られ、下側の山が少し平らになる。
 - 足は下を {p['leg_flat']:g} mm 平らに削ってあり、ふくらみの下と同じ面でベッドに乗る。

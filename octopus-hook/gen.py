@@ -327,17 +327,47 @@ def script(cmds): return {"commands": cmds}
 
 BED = 180.0
 
-def print_pose(part, p=P):
-    """刷る向きにして、ベッドの真ん中に置くコマンド。"""
+def print_pose(part, p=P, cx=None, cy=None):
+    """刷る向きにして、ベッドの (cx, cy) (既定は真ん中) に置くコマンド。"""
+    cx = BED/2 if cx is None else cx
+    cy = BED/2 if cy is None else cy
     zn, hb, zf = base_z(p)
     if part in ("hook", "hook_bar"):
         # 背中 (Y の負の側の平らな面) を下に: X 軸まわりに +90 度 (Y が Z へ、Z が -Y へ)
         y_lo, z_hi = hb, (p["height"] if part == "hook" else bar_geom(p)["height"])
         return [dict(command="solid.move", params=dict(bodies=["Hook"], axis=[1, 0, 0], angle="90 deg", origin=[0, 0, 0],
-                                                       translate=[BED/2, round(BED/2 + (y_lo + z_hi)/2, 4), round(p["rod_d"]/2 - p["hook_flat"], 4)]))]
+                                                       translate=[round(cx, 4), round(cy + (y_lo + z_hi)/2, 4), round(p["rod_d"]/2 - p["hook_flat"], 4)]))]
     if part == "body":
-        return [dict(command="solid.move", params=dict(bodies=["Body"], translate=[BED/2, BED/2, round(-zf, 4)]))]
-    return [dict(command="solid.move", params=dict(bodies=["Base"], translate=[BED/2, BED/2, 0]))]
+        return [dict(command="solid.move", params=dict(bodies=["Body"], translate=[round(cx, 4), round(cy, 4), round(-zf, 4)]))]
+    return [dict(command="solid.move", params=dict(bodies=["Base"], translate=[round(cx, 4), round(cy, 4), 0]))]
+
+PLATE_MARGIN = 6.0   # ベッドの端からの余白
+PLATE_GAP = 6.0      # 部品の間
+
+def half_widths(p=P):
+    """刷る向きでの、各部品の X の幅の半分。"""
+    return {"hook": p["loop_w"]/2, "hook_bar": bar_geom(p)["xf"] + p["rod_d"]/2,
+            "body": (p["leg_reach"] + p["leg_d"]/2)/math.sqrt(2), "base": p["ring_ro"]}
+
+def plate_layout(hook_part, p=P):
+    """1 枚のプレートにフック、胴、base を左から並べる: {部品: (cx, cy)}。"""
+    w = half_widths(p)
+    parts = (hook_part, "body", "base")
+    total = sum(2*w[k] for k in parts) + PLATE_GAP*(len(parts) - 1)
+    if total > BED - 2*PLATE_MARGIN:
+        raise SystemExit(f"{hook_part} のプレートに部品が収まらない ({total:.0f} mm)")
+    x, out = (BED - total)/2, {}          # 並び全体をベッドの真ん中に
+    for k in parts:
+        out[k] = (x + w[k], BED/2)
+        x += 2*w[k] + PLATE_GAP
+    return out
+
+def plate_pose(hook_part, p=P):
+    """組んだ状態 (assembly / assembly_bar) の 3 つの部品を、刷る向きで 1 枚のプレートに並べるコマンド。"""
+    c = []
+    for k, (cx, cy) in plate_layout(hook_part, p).items():
+        c += print_pose(k, p, cx, cy)
+    return c
 
 PARTS = {"hook": hook, "hook_bar": hook_bar, "body": body, "base": base}
 
@@ -368,6 +398,9 @@ if __name__ == "__main__":
         json.dump(script(print_pose(k)), open(f"{out}/{k}_print.json", "w"), indent=1)
     json.dump(script(hook() + body() + base()), open(f"{out}/assembly.json", "w"), indent=1)
     json.dump(script(hook_bar() + body() + base()), open(f"{out}/assembly_bar.json", "w"), indent=1)
+    # 1 枚のプレートにまとめて刷る: plate (丸いフック)、plate_bar (角棒用のフック)
+    json.dump(script(plate_pose("hook")), open(f"{out}/plate_print.json", "w"), indent=1)
+    json.dump(script(plate_pose("hook_bar")), open(f"{out}/plate_bar_print.json", "w"), indent=1)
     h = hook_path(P)
     print(f"opening {opening(P):.1f} mm, S phi {math.degrees(h['phi']):.1f} deg, flange top (leg bottom) z {base_z(P)[2]:.1f}, "
           f"hook length {P['height'] - base_z(P)[1]:.1f}")

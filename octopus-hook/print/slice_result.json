@@ -26,6 +26,18 @@
    "grams": 4.8,
    "support_grams": 0.0,
    "support": false
+  },
+  "plate": {
+   "minutes": 72,
+   "grams": 36.2,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "plate_bar": {
+   "minutes": 71,
+   "grams": 35.1,
+   "support_grams": 0.0,
+   "support": false
   }
  },
  "process_overrides": {

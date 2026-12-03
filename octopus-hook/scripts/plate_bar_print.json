@@ -1,0 +1,54 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Hook"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "90 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "translate": [
+     37.9982,
+     178.5707,
+     3.2
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body"
+    ],
+    "translate": [
+     95.5,
+     90.0,
+     -27.1853
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Base"
+    ],
+    "translate": [
+     147.5018,
+     90.0,
+     0
+    ]
+   }
+  }
+ ]
+}

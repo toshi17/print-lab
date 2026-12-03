@@ -1,2 +1,7 @@
 {"_default": {"process": {"wall_loops": "6", "sparse_infill_density": "40%", "curr_bed_type": "Textured PEI Plate"}},
- "hook": {}, "hook_bar": {}, "body": {}, "base": {}}
+ "hook": {},
+ "hook_bar": {},
+ "body": {},
+ "base": {},
+ "plate": {},
+ "plate_bar": {}}
