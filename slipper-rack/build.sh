@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 gen.py scripts
-for part in hanger rack link; do
+for part in hanger spacer rack link; do
   solidcraft-cli run "scripts/$part.json" --save "designs/$part.sc" --out "print/$part.step" --quiet
   # 印刷用の 3MF は刷る向きで書き出す (hanger と rack は横に寝かせる: gen.py の print_pose)
   solidcraft-cli run "scripts/${part}_print.json" --in "designs/$part.sc" --out "print/$part.3mf" --quiet

@@ -48,12 +48,12 @@ def rows():
     arm = sole_gap(p) + p["hook_t"]/2
     Zs = math.pi * p["stem_d"]**3 / 32
     add("軸の付け根の曲げ", F * arm / Zs, strength("rack", "Y"), f"直径 {p['stem_d']:.0f} mm, 腕 {arm:.0f} mm")
-    # 4. 背板の曲げ: スリッパが扉から前に出ている分のモーメントを、上のピンと下の扉への当たりで受ける
+    # 4. 背板の曲げ: スリッパが壁から前に出ている分のモーメントを、上のピンと下の壁への当たりで受ける
     zt = p["rack_hp"] + p["gap"] + p["pin_z"]        # 上の部品のピンが掛かる高さ
     H = F * arm / zt
     zc = p["hook_bottom"] + p["rod_w"] - p["disc_overlap"] + R
     Mp = H * (zt - zc)
-    add("ラックの背板の曲げ (軸の上)", Mp / rect_z(p["plate_w"] - p["stem_d"], p["t"]), strength("rack", "Z"), f"扉を押す力 {H:.0f} N")
+    add("ラックの背板の曲げ (軸の上)", Mp / rect_z(p["plate_w"] - p["stem_d"], p["t"]), strength("rack", "Z"), f"壁を押す力 {H:.0f} N")
     # 5. ピンの首: 2 本で縦の力を受け、首の根元で曲がる (引っ張りはピンの向き Y)
     neck = p["t"] + 2*p["clr"]
     Mn = (F / 2) * neck / 2
@@ -61,9 +61,14 @@ def rows():
     # 6. キーホールの上: 溝の上の帯 (タブの厚さ x 溝の上の高さ) が 1 本分の力をせん断で受ける
     above = 6.0
     add("キーホールの溝の上 (1 本)", (F / 2) / (2 * above * p["t"]), strength("rack", "Z"), f"溝の上 {above:.0f} mm")
-    # 7. 取っ手用フック: 棒の上の天井の付け根 (引っ張りは Y)
-    ceil_arm = (p["bar_gap"] + p["bar_d"]/2) - (p["bar_gap"] - p["bar_clr"])
-    add("フックの天井 (棒の上)", F * ceil_arm / rect_z(p["hanger_w"], 5.0), strength("hanger", "Y"), f"幅 {p['hanger_w']:.0f} mm, 腕 {ceil_arm:.0f} mm")
+    # 7. バー用フック: バーの上の天井の付け根 (引っ張りは Y)
+    ceil_arm = (p["upper_gap"] + p["upper_d"]/2) - (p["upper_gap"] - p["bar_clr"])
+    add("フックの天井 (上のバーの上)", F * ceil_arm / rect_z(p["hanger_w"], 5.0), strength("hanger", "Y"), f"幅 {p['hanger_w']:.0f} mm, 腕 {ceil_arm:.0f} mm")
+    # 8. フックの背板の曲げ: ラックの上が壁から離れようとする力 H がフックの下のピンを引き、
+    #    下のバーの裏の当てがそれを受ける。ピンから当てまでの背板が曲がる (引っ張りは Z)
+    h = hanger_geom(p)
+    lever = (h["s0"] + h["s1"]) / 2 - p["pin_z"]
+    add("フックの背板の曲げ", H * lever / rect_z(p["plate_w"], p["t"]), strength("hanger", "Z"), f"ピンから当てまで {lever:.0f} mm, 幅 {p['plate_w']:.0f} mm")
 
     return rows, F
 

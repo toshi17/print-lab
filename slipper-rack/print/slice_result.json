@@ -4,22 +4,31 @@
  "filament": "Bambu PLA Basic @BBL A1M",
  "parts": {
   "hanger": {
-   "minutes": 52,
+   "minutes": 68,
+   "grams": 38.5,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "spacer": {
+   "minutes": 24,
    "grams": 20.1,
    "support_grams": 0.0,
    "support": false
   },
   "rack": {
-   "minutes": 173,
-   "grams": 69.9,
-   "support_grams": 13.3,
+   "minutes": 151,
+   "grams": 61.8,
+   "support_grams": 11.7,
    "support": true
   },
   "link": {
-   "minutes": 104,
-   "grams": 39.5,
+   "minutes": 103,
+   "grams": 35.5,
    "support_grams": 0.0,
    "support": false
   }
+ },
+ "process_overrides": {
+  "curr_bed_type": "Textured PEI Plate"
  }
 }

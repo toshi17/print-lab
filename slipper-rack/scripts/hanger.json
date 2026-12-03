@@ -21,11 +21,11 @@
      ],
      [
       40.0,
-      -68.0
+      -106.8
      ],
      [
       -40.0,
-      -68.0
+      -106.8
      ]
     ],
     "closed": true
@@ -70,7 +70,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 5.0,
+    "distance": 3.5,
     "operation": "new",
     "body_name": "Hanger",
     "name": "Plate"
@@ -89,35 +89,35 @@
     "points": [
      [
       0,
-      47.0
+      83.8
      ],
      [
-      32.0,
-      47.0
+      23.0,
+      83.8
      ],
      [
-      32.0,
-      63.0
+      23.0,
+      101.8
      ],
      [
-      42.0,
-      63.0
+      46.0,
+      101.8
      ],
      [
-      42.0,
-      55.0
+      46.0,
+      93.8
      ],
      [
-      47.0,
-      55.0
+      51.0,
+      93.8
      ],
      [
-      47.0,
-      68.0
+      51.0,
+      106.8
      ],
      [
       0,
-      68.0
+      106.8
      ]
     ],
     "closed": true
@@ -130,7 +130,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 16.0,
+    "distance": 64.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -145,8 +145,8 @@
     "edges": [
      [
       0,
-      47.0,
-      68.0
+      51.0,
+      106.8
      ]
     ],
     "radius": 4,
@@ -159,8 +159,8 @@
     "edges": [
      [
       0,
-      47.0,
-      55.0
+      51.0,
+      93.8
      ]
     ],
     "radius": 2,
@@ -168,13 +168,68 @@
    }
   },
   {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "36.8",
+    "name": "RailSketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -3.0,
+      3.49
+     ],
+     [
+      3.0,
+      3.49
+     ],
+     [
+      7.0,
+      7.5
+     ],
+     [
+      7.0,
+      9.5
+     ],
+     [
+      -7.0,
+      9.5
+     ],
+     [
+      -7.0,
+      7.5
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": 19.0,
+    "operation": "join",
+    "targets": [
+     "Hanger"
+    ],
+    "name": "Rail"
+   }
+  },
+  {
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 5.6,
+    "height": 4.1,
     "base": [
      -18.0,
-     5.0,
+     3.5,
      16.0
     ],
     "axis": "Y",
@@ -192,7 +247,7 @@
     "height": 3.0,
     "base": [
      -18.0,
-     10.6,
+     7.6,
      16.0
     ],
     "axis": "Y",
@@ -207,10 +262,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 5.6,
+    "height": 4.1,
     "base": [
      18.0,
-     5.0,
+     3.5,
      16.0
     ],
     "axis": "Y",
@@ -228,7 +283,7 @@
     "height": 3.0,
     "base": [
      18.0,
-     10.6,
+     7.6,
      16.0
     ],
     "axis": "Y",
@@ -245,12 +300,12 @@
     "edges": [
      [
       -12.0,
-      13.6,
+      10.6,
       16.0
      ],
      [
       24.0,
-      13.6,
+      10.6,
       16.0
      ]
     ],

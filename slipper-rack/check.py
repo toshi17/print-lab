@@ -1,6 +1,6 @@
-"""組んだ状態で、スリッパを掛ける途中に部品や取っ手に当たらないかを SolidCraft で確かめる。
+"""組んだ状態で、スリッパを掛ける途中に部品やバーに当たらないかを SolidCraft で確かめる。
 
-スリッパの代わりの形 (左右 1 足): 底 (扉側)、甲 (手前)、つま先の先端。
+スリッパの代わりの形 (左右 1 足): 底 (壁側)、甲 (手前)、つま先の先端。
 各段について、掛けた位置と、そこから持ち上げた位置 (甲を爪にかぶせ始めるまで) で当たりを調べる。
 持ち上げた位置では、スリッパの上を手前に傾けて (かかとを中心に 0, 3, ... 18 度) 当たらない角度があれば通れるとする。
 掛けた位置はまっすぐ下がる (0 度) だけを調べる。
@@ -8,18 +8,18 @@
 使い方: python3 check.py   (solidcraft-cli が要る)"""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, piece, script, handle_proxy, layout, sole_back, sole_gap
+from gen import P, piece, script, handle_proxy, layout, sole_back, sole_gap, spacer_window, hanger_geom
 
 SOLE_T = P["sole_t"]               # 底の厚さ (冬用)
 LENGTH = P["slipper_len"]          # スリッパの長さ (26cm 用)
 BOX = P["toe_box"]                 # つま先から甲の入り口まで
-COVER_Y = P["t"] + sole_gap(P) + P["hook_t"] + 20   # 甲の裏 (扉から): U の前に 20mm
+COVER_Y = P["t"] + sole_gap(P) + P["hook_t"] + 20   # 甲の裏 (壁から): U の前に 20mm
 LIFTS = (0.0, 40.0, 80.0, 120.0, BOX + 5)   # 最後 = 甲の入り口が爪の先より上に来る高さ
 TILTS = (0, 3, 6, 9, 12, 15, 18)          # 持ち上げた位置で試す傾き (度)
 
 def slipper(prong_z, lift, tag, p=P, tilt=0.0):
     """爪の先が prong_z のラックに掛けた (lift だけ持ち上げ、上を手前に tilt 度傾けた) 左右のスリッパ。"""
-    y0 = sole_back(p)                      # ピンの頭と取っ手の棒の前
+    y0 = sole_back(p)                      # ピンの頭の前 (sole_front_of_bar ならバーの前)
     top = prong_z + p["toe_up"] + lift     # つま先の先端の上
     x_in = p["prong_x"] - p["rod_w"]/2 - p["clamp_gap"] + 1   # 円板の縁の外
     c = []
@@ -65,9 +65,26 @@ def main(racks=2):
     hits = run(parts)
     print(f"parts only: {'ok' if not hits else hits}")
     bad += len(hits)
-    # 掛ける途中: ある部品から下を drop だけ持ち上げた位置 (ピンを大きい穴に通した位置)
+    # 取り付け: hanger をタオル掛けの上からバーの裏に沿って下ろす途中 (当てなし)
     lay = layout(P, racks)
-    for i in range(1, len(lay)):
+    (hk, htag, hz), (sk, stag, sz) = lay[0], lay[1]
+    for up in (120.0, 60.0, 20.0):
+        hits = run(piece(hk, hz + up, P, htag) + handle_proxy(0, P))
+        print(f"lowering the hanger behind the bars, {up:.0f} mm above its place: {'ok' if not hits else [(h['a'], h['b']) for h in hits]}")
+        bad += len(hits)
+    # 当てを上下のバーの間から差し込み (壁から離した位置から寄せる途中)、レールにはめて下ろす途中
+    lo, hi = spacer_window(P)
+    hg = hanger_geom(P)
+    start = (hg["lower_top"] + (lo + hi) / 2) - hg["s0"]          # 当てを持ち上げる量 (差し込む高さ)
+    for up, dy in ((start, 80.0), (start, 30.0), (start, 0.0), (start / 2, 0.0)):
+        cmds = piece(hk, hz, P, htag) + piece(sk, sz + up, P, stag) + handle_proxy(0, P)
+        if dy:
+            cmds.append(dict(command="solid.move", params=dict(bodies=[f"{stag}Spacer"], translate=[0, dy, 0])))
+        hits = run(cmds)
+        print(f"sliding the spacer in, {up:.0f} mm up and {dy:.0f} mm off the wall: {'ok' if not hits else [(h['a'], h['b']) for h in hits]}")
+        bad += len(hits)
+    # 掛ける途中: ある部品から下を drop だけ持ち上げた位置 (ピンを大きい穴に通した位置)
+    for i in range(2, len(lay)):
         moved = []
         for j, (kind, tag, z0) in enumerate(lay):
             moved += piece(kind, z0 + (P["drop"] if j >= i else 0), P, tag)
@@ -92,7 +109,7 @@ def main(racks=2):
             bad += len(hits)
     # 両方の段に掛けたときの、下の段の下端
     low = prongs[-1][1] + 4 - LENGTH
-    print(f"bottom of the lowest slipper: {low:.0f} mm from the bar bottom ({low - P['bar_h']:.0f} from the handle top)")
+    print(f"bottom of the lowest slipper: {low:.0f} mm from the lower bar bottom ({low - P['bar_h']:.0f} from its top)")
     return bad
 
 if __name__ == "__main__":
