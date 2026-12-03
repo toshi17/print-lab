@@ -70,6 +70,13 @@ def rows():
     lever = (h["s0"] + h["s1"]) / 2 - p["pin_z"]
     add("フックの背板の曲げ", H * lever / rect_z(p["plate_w"], p["t"]), strength("hanger", "Z"), f"ピンから当てまで {lever:.0f} mm, 幅 {p['plate_w']:.0f} mm")
 
+    # 10. 片側だけにスリッパを掛けたとき: 片方 (1 足の半分) の重さが、ラックを壁に沿って回そうとする。
+    #     L 字の溝で上下を押さえられた 2 本のピンが、上下の力の組でそれを受ける (ピンの間隔 2 x pin_x)
+    W1 = F / 2
+    x_com = p["prong_x"] + 40.0                       # 片方のスリッパの重心 (爪の外に約 4cm)
+    Fp = W1 * x_com / (2 * p["pin_x"]) + W1 / 2       # 重い側のピン 1 本の力
+    add("片側だけ掛けたときのピンの首", Fp * neck / 2 / (math.pi * p["neck_d"]**3 / 32), strength("rack", "Y"), f"ピン 1 本 {Fp:.0f} N")
+    add("片側だけ掛けたときの溝の壁", Fp / (2 * above * p["t"]), strength("rack", "Z"), f"ピン 1 本 {Fp:.0f} N, 壁 {above:.0f} mm")
     return rows, F
 
 def main():

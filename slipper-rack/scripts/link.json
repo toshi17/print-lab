@@ -12,19 +12,19 @@
    "params": {
     "points": [
      [
-      -35.0,
+      -30.0,
       -0.0
      ],
      [
-      35.0,
+      30.0,
       -0.0
      ],
      [
-      35.0,
+      30.0,
       -131.0
      ],
      [
-      -35.0,
+      -30.0,
       -131.0
      ]
     ],
@@ -70,7 +70,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "Link",
     "name": "Plate"
@@ -89,34 +89,34 @@
     "points": [
      [
       0,
-      121.2
+      120.2
      ],
      [
-      3.5,
-      121.2
+      4.5,
+      120.2
      ],
      [
-      7.3,
+      9.3,
       125.0
      ],
      [
-      7.3,
+      9.3,
       168.8
      ],
      [
-      3.8,
+      4.8,
       168.8
      ],
      [
-      3.8,
+      4.8,
       132.0
      ],
      [
-      3.5,
+      4.5,
       132.0
      ],
      [
-      3.5,
+      4.5,
       125.01
      ],
      [
@@ -134,7 +134,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 54.0,
+    "distance": 58.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -154,7 +154,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -15.0,
+     -19.5,
      -149.0
     ],
     "diameter": 13.0
@@ -164,7 +164,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     15.0,
+     0.5,
      -149.0
     ],
     "diameter": 13.0
@@ -190,18 +190,18 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "KeySlotSketch"
+    "name": "KeyDropSketch"
    }
   },
   {
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     -15.0,
+     -19.5,
      -149.0
     ],
     "p1": [
-     -15.0,
+     -19.5,
      -159.0
     ],
     "width": 7.6
@@ -211,11 +211,11 @@
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     15.0,
+     0.5,
      -149.0
     ],
     "p1": [
-     15.0,
+     0.5,
      -159.0
     ],
     "width": 7.6
@@ -234,7 +234,94 @@
     "targets": [
      "Link"
     ],
-    "name": "KeySlot"
+    "name": "KeyDrop"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "KeySlideSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -19.5,
+     -159.0
+    ],
+    "p1": [
+     -10.0,
+     -159.0
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0.5,
+     -159.0
+    ],
+    "p1": [
+     10.0,
+     -159.0
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "Link"
+    ],
+    "name": "KeySlide"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     -14.100000000000001,
+     4.795,
+     154.5
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Link"
+    ],
+    "name": "Detent0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     5.9,
+     4.795,
+     154.5
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "Link"
+    ],
+    "name": "Detent1"
    }
   },
   {
@@ -242,17 +329,17 @@
    "params": {
     "edges": [
      [
-      -27.0,
-      5.55,
+      -29.0,
+      7.050000000000001,
       168.8
      ],
      [
-      27.0,
-      5.55,
+      29.0,
+      7.050000000000001,
       168.8
      ]
     ],
-    "radius": 12,
+    "radius": 10,
     "name": "TabRound"
    }
   },
@@ -260,10 +347,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      16.0
     ],
     "axis": "Y",
@@ -280,8 +367,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      16.0
     ],
     "axis": "Y",
@@ -296,10 +383,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      16.0
     ],
     "axis": "Y",
@@ -316,8 +403,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      16.0
     ],
     "axis": "Y",
@@ -333,13 +420,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       16.0
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       16.0
      ]
     ],
