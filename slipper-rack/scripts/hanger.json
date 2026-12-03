@@ -70,7 +70,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 5.0,
+    "distance": 3.5,
     "operation": "new",
     "body_name": "Hanger",
     "name": "Plate"
@@ -181,27 +181,27 @@
     "points": [
      [
       -3.0,
-      4.99
+      3.49
      ],
      [
       3.0,
-      4.99
+      3.49
      ],
      [
       7.0,
-      9.0
+      7.5
      ],
      [
       7.0,
-      11.0
+      9.5
      ],
      [
       -7.0,
-      11.0
+      9.5
      ],
      [
       -7.0,
-      9.0
+      7.5
      ]
     ],
     "closed": true
@@ -226,10 +226,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 5.6,
+    "height": 4.1,
     "base": [
      -18.0,
-     5.0,
+     3.5,
      16.0
     ],
     "axis": "Y",
@@ -247,7 +247,7 @@
     "height": 3.0,
     "base": [
      -18.0,
-     10.6,
+     7.6,
      16.0
     ],
     "axis": "Y",
@@ -262,10 +262,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 5.6,
+    "height": 4.1,
     "base": [
      18.0,
-     5.0,
+     3.5,
      16.0
     ],
     "axis": "Y",
@@ -283,7 +283,7 @@
     "height": 3.0,
     "base": [
      18.0,
-     10.6,
+     7.6,
      16.0
     ],
     "axis": "Y",
@@ -300,12 +300,12 @@
     "edges": [
      [
       -12.0,
-      13.6,
+      10.6,
       16.0
      ],
      [
       24.0,
-      13.6,
+      10.6,
       16.0
      ]
     ],
