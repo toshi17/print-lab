@@ -78,11 +78,11 @@ P = dict(
     upper_h=14.0,   # 上のバーの高さ
     upper_rise=45.0,  # 下のバーの上端から上のバーの上端まで
     spacer_over=3.0,  # 下のバーの裏の当てを、バーの上下にはみ出させる量
-    spacer_w=24.0,    # 当ての幅 (X)。左右のスリッパの間 (±19mm) に収める
+    spacer_w=50.0,    # 当ての幅 (X)。フックと当ては 1 段目のスリッパより 20cm 以上上にあるので、スリッパの間に収めなくてよい
     spacer_roof=2.0,  # 当ての溝の上のふた (これがレールの上端に乗る)
     rail_neck=6.0, rail_head=14.0, rail_d=6.0,  # 背板の前の蟻溝のレール: 根元の幅、先の幅、出っ張り (45 度の斜面)
     slot_clr=0.3,     # レールと当ての溝の隙間
-    hanger_w=16.0,  # バーに掛けるフックの幅。左右のスリッパの間 (±21mm より内) に収める
+    hanger_w=64.0,  # バーに掛けるフックの幅。上のバーには何も掛けないので広くとり、左右に傾いたりねじれたりしにくくする
     hanger_r=20.0,  # hanger の背板 (角を丸めた四角) の角の丸み
     lip=8.0,        # 棒の前に下ろす返しの長さ
 )
@@ -163,7 +163,7 @@ def hanger(z0, p, n, body):
     """上のバーに上から掛けるフックと、下のバーの裏の当て。
     フック: 背板が上のバーの裏を通り、上で前に折れてバーをまたぎ、前に返しを下ろす。バーの裏の隙間は塊で埋める。
     当て: 背板から下のバーの裏まで届く塊。ラックが前に倒れようとする力を、下のバーの裏で受ける。
-    幅は左右のスリッパの間に収める。hanger は横に寝かせて刷るので、塊の下に斜面は要らない。"""
+    幅は広くとる (上のバーには何も掛けない)。hanger は横に寝かせて刷るので、塊の下に斜面は要らない。"""
     t = p["t"]
     h = hanger_geom(p)
     w = p["hanger_w"]
@@ -333,8 +333,8 @@ def check_params(p):
     lo, hi = spacer_window(p)
     if not 0 < lo < hi:
         raise SystemExit(f"the spacer cannot be slid in between the bars onto its rail: window {lo}..{hi} mm above the lower bar")
-    if p["spacer_w"] / 2 > p["prong_x"] - p["rod_w"] / 2 - p["clamp_gap"]:
-        raise SystemExit("the spacer is wider than the gap between the slippers")
+    if max(p["hanger_w"], p["spacer_w"]) > p["plate_w"]:
+        raise SystemExit("the hook or the spacer is wider than the hanger's back plate")
 
 MAX_PART = 175.0   # A1 mini の造形サイズ 180 mm から余白を引いた、1 部品の高さの上限
 
