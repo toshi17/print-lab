@@ -8,7 +8,7 @@
 使い方: python3 check.py   (solidcraft-cli が要る)"""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, piece, script, handle_proxy, layout, sole_back, sole_gap
+from gen import P, piece, script, handle_proxy, layout, sole_back, sole_gap, spacer_window, hanger_geom
 
 SOLE_T = P["sole_t"]               # 底の厚さ (冬用)
 LENGTH = P["slipper_len"]          # スリッパの長さ (26cm 用)
@@ -65,9 +65,26 @@ def main(racks=2):
     hits = run(parts)
     print(f"parts only: {'ok' if not hits else hits}")
     bad += len(hits)
-    # 掛ける途中: ある部品から下を drop だけ持ち上げた位置 (ピンを大きい穴に通した位置)
+    # 取り付け: hanger をタオル掛けの上からバーの裏に沿って下ろす途中 (当てなし)
     lay = layout(P, racks)
-    for i in range(1, len(lay)):
+    (hk, htag, hz), (sk, stag, sz) = lay[0], lay[1]
+    for up in (120.0, 60.0, 20.0):
+        hits = run(piece(hk, hz + up, P, htag) + handle_proxy(0, P))
+        print(f"lowering the hanger behind the bars, {up:.0f} mm above its place: {'ok' if not hits else [(h['a'], h['b']) for h in hits]}")
+        bad += len(hits)
+    # 当てを上下のバーの間から差し込み (壁から離した位置から寄せる途中)、レールにはめて下ろす途中
+    lo, hi = spacer_window(P)
+    hg = hanger_geom(P)
+    start = (hg["lower_top"] + (lo + hi) / 2) - hg["s0"]          # 当てを持ち上げる量 (差し込む高さ)
+    for up, dy in ((start, 80.0), (start, 30.0), (start, 0.0), (start / 2, 0.0)):
+        cmds = piece(hk, hz, P, htag) + piece(sk, sz + up, P, stag) + handle_proxy(0, P)
+        if dy:
+            cmds.append(dict(command="solid.move", params=dict(bodies=[f"{stag}Spacer"], translate=[0, dy, 0])))
+        hits = run(cmds)
+        print(f"sliding the spacer in, {up:.0f} mm up and {dy:.0f} mm off the wall: {'ok' if not hits else [(h['a'], h['b']) for h in hits]}")
+        bad += len(hits)
+    # 掛ける途中: ある部品から下を drop だけ持ち上げた位置 (ピンを大きい穴に通した位置)
+    for i in range(2, len(lay)):
         moved = []
         for j, (kind, tag, z0) in enumerate(lay):
             moved += piece(kind, z0 + (P["drop"] if j >= i else 0), P, tag)
@@ -92,7 +109,7 @@ def main(racks=2):
             bad += len(hits)
     # 両方の段に掛けたときの、下の段の下端
     low = prongs[-1][1] + 4 - LENGTH
-    print(f"bottom of the lowest slipper: {low:.0f} mm from the bar bottom ({low - P['bar_h']:.0f} from the bar top)")
+    print(f"bottom of the lowest slipper: {low:.0f} mm from the lower bar bottom ({low - P['bar_h']:.0f} from its top)")
     return bad
 
 if __name__ == "__main__":

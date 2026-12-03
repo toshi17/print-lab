@@ -62,12 +62,13 @@ def rows():
     above = 6.0
     add("キーホールの溝の上 (1 本)", (F / 2) / (2 * above * p["t"]), strength("rack", "Z"), f"溝の上 {above:.0f} mm")
     # 7. バー用フック: バーの上の天井の付け根 (引っ張りは Y)
-    ceil_arm = (p["bar_gap"] + p["bar_d"]/2) - (p["bar_gap"] - p["bar_clr"])
-    add("フックの天井 (バーの上)", F * ceil_arm / rect_z(p["hanger_w"], 5.0), strength("hanger", "Y"), f"幅 {p['hanger_w']:.0f} mm, 腕 {ceil_arm:.0f} mm")
+    ceil_arm = (p["upper_gap"] + p["upper_d"]/2) - (p["upper_gap"] - p["bar_clr"])
+    add("フックの天井 (上のバーの上)", F * ceil_arm / rect_z(p["hanger_w"], 5.0), strength("hanger", "Y"), f"幅 {p['hanger_w']:.0f} mm, 腕 {ceil_arm:.0f} mm")
     # 8. フックの背板の曲げ: ラックの上が壁から離れようとする力 H がフックの下のピンを引き、
-    #    バーに掛かったところを支点に、背板を曲げる (引っ張りは Z)
-    lever = hanger_geom(p)[0] - p["pin_z"]
-    add("フックの背板の曲げ", H * lever / rect_z(p["plate_w"], p["t"]), strength("hanger", "Z"), f"ピンからバーまで {lever:.0f} mm, 幅 {p['plate_w']:.0f} mm")
+    #    下のバーの裏の当てがそれを受ける。ピンから当てまでの背板が曲がる (引っ張りは Z)
+    h = hanger_geom(p)
+    lever = (h["s0"] + h["s1"]) / 2 - p["pin_z"]
+    add("フックの背板の曲げ", H * lever / rect_z(p["plate_w"], p["t"]), strength("hanger", "Z"), f"ピンから当てまで {lever:.0f} mm, 幅 {p['plate_w']:.0f} mm")
 
     return rows, F
 
