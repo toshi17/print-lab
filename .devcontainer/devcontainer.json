@@ -1,0 +1,9 @@
+{
+  "name": "print-lab",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".",
+    "options": ["--platform=linux/amd64"]
+  },
+  "remoteUser": "printlab"
+}
