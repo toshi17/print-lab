@@ -12,19 +12,19 @@
    "params": {
     "points": [
      [
-      -35.0,
+      -30.0,
       -0.0
      ],
      [
-      35.0,
+      30.0,
       -0.0
      ],
      [
-      35.0,
+      30.0,
       -106.8
      ],
      [
-      -35.0,
+      -30.0,
       -106.8
      ]
     ],
@@ -70,7 +70,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "Hanger",
     "name": "Plate"
@@ -130,7 +130,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 56.0,
+    "distance": 52.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -181,27 +181,27 @@
     "points": [
      [
       -3.0,
-      3.49
+      4.49
      ],
      [
       3.0,
-      3.49
+      4.49
      ],
      [
       7.0,
-      7.5
+      8.5
      ],
      [
       7.0,
-      9.5
+      10.5
      ],
      [
       -7.0,
-      9.5
+      10.5
      ],
      [
       -7.0,
-      7.5
+      8.5
      ]
     ],
     "closed": true
@@ -226,10 +226,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      16.0
     ],
     "axis": "Y",
@@ -246,8 +246,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      16.0
     ],
     "axis": "Y",
@@ -262,10 +262,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      16.0
     ],
     "axis": "Y",
@@ -282,8 +282,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      16.0
     ],
     "axis": "Y",
@@ -299,13 +299,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       16.0
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       16.0
      ]
     ],

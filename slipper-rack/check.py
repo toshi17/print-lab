@@ -83,14 +83,18 @@ def main(racks=2):
         hits = run(cmds)
         print(f"sliding the spacer in, {up:.0f} mm up and {dy:.0f} mm off the wall: {'ok' if not hits else [(h['a'], h['b']) for h in hits]}")
         bad += len(hits)
-    # 掛ける途中: ある部品から下を drop だけ持ち上げた位置 (ピンを大きい穴に通した位置)
+    # 掛ける途中: ある部品から下を、横に slide ずらして drop だけ持ち上げた位置 (大きい穴にピンを通した位置) と、
+    # 横にずらしたまま下ろした位置 (L 字の溝の角)。そこから横に戻すと掛け終わる
     for i in range(2, len(lay)):
-        moved = []
-        for j, (kind, tag, z0) in enumerate(lay):
-            moved += piece(kind, z0 + (P["drop"] if j >= i else 0), P, tag)
-        hits = run(moved + handle_proxy(0, P))
-        print(f"hooking {lay[i][1]} onto {lay[i-1][1]}: {'ok' if not hits else hits}")
-        bad += len(hits)
+        for dz, label in ((P["drop"], "through the big hole"), (0.0, "dropped, before sliding")):
+            moved = []
+            for j, (kind, tag, z0) in enumerate(lay):
+                moved += piece(kind, z0 + (dz if j >= i else 0), P, tag)
+                if j >= i:
+                    moved.append(dict(command="solid.move", params=dict(bodies=[f"{tag}{kind.capitalize()}"], translate=[P["slide"], 0, 0])))
+            hits = run(moved + handle_proxy(0, P))
+            print(f"hooking {lay[i][1]} onto {lay[i-1][1]} ({label}): {'ok' if not hits else [(h['a'], h['b']) for h in hits]}")
+            bad += len(hits)
     for tag, pz in prongs:
         for lift in LIFTS:
             tilt, hits = first_fit(parts, pz, lift, "S_", keep=lambda h: not (h["a"].startswith("S_") and h["b"].startswith("S_")))
