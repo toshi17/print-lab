@@ -38,10 +38,33 @@
 (A1 mini 0.4 mm ノズル、0.20mm Standard、Bambu PLA Basic)。結果は `print/sliced/` と `print/slice_result.json`。
 フィラメントやプロセスの値は `print/slice.json` の `filament` と `process` で部品ごとに、`_default` でモデル全体に変えられる。
 
-## 作り直し
+## Docker で作り直す
+
+Docker で SolidCraft CLI 0.53.0 と Bambu Studio 2.9.2.62 を使う。
+SolidCraft CLI は `octopus-hook` のカスタムねじを再生成できるバージョンに固定している。
+この環境は Linux x86-64 の CLI 用。ARM のホストでは amd64 のエミュレーションが必要。
+
+Dev Containers に対応するエディターでは、このリポジトリをコンテナで開き、
+端末で `bash slipper-rack/build.sh` を実行する。
+
+Docker CLI からは、リポジトリのルートで次を実行する。
 
 ```sh
-cd slipper-rack && ./build.sh   # python3 と solidcraft-cli が必要
+docker build --platform linux/amd64 -t print-lab .devcontainer
+docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$PWD,target=/workspace/print-lab" \
+  print-lab bash slipper-rack/build.sh
+```
+
+生成物はホスト側のモデルフォルダに書き出される。
+スライスだけやり直す場合は、最後のコマンドを `python3 tools/slice.py slipper-rack` に変える。
+rootless Docker でマウント先への書き込みが拒否される場合は、`--user` の指定を外す。
+Codex Cloud など、プロキシの CA が必要な環境では、ビルド時に信頼済みの CA バンドルを渡す。
+
+```sh
+docker build --platform linux/amd64 \
+  --secret id=build_ca,src=/etc/ssl/certs/ca-certificates.crt \
+  -t print-lab .devcontainer
 ```
 
 ## プリンタ
