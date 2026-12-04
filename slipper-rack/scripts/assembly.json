@@ -12,19 +12,19 @@
    "params": {
     "points": [
      [
-      -35.0,
+      -30.0,
       39.8
      ],
      [
-      35.0,
+      30.0,
       39.8
      ],
      [
-      35.0,
+      30.0,
       -67.0
      ],
      [
-      -35.0,
+      -30.0,
       -67.0
      ]
     ],
@@ -70,7 +70,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "A_Hanger",
     "name": "A_Plate"
@@ -105,11 +105,11 @@
      ],
      [
       46.0,
-      54.0
+      48.0
      ],
      [
       51.0,
-      54.0
+      48.0
      ],
      [
       51.0,
@@ -130,7 +130,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 56.0,
+    "distance": 52.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -160,7 +160,7 @@
      [
       0,
       51.0,
-      54.0
+      48.0
      ]
     ],
     "radius": 2,
@@ -181,27 +181,27 @@
     "points": [
      [
       -3.0,
-      3.49
+      4.49
      ],
      [
       3.0,
-      3.49
+      4.49
      ],
      [
       7.0,
-      7.5
+      8.5
      ],
      [
       7.0,
-      9.5
+      10.5
      ],
      [
       -7.0,
-      9.5
+      10.5
      ],
      [
       -7.0,
-      7.5
+      8.5
      ]
     ],
     "closed": true
@@ -226,10 +226,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      -23.799999999999997
     ],
     "axis": "Y",
@@ -246,8 +246,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      -23.799999999999997
     ],
     "axis": "Y",
@@ -262,10 +262,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      -23.799999999999997
     ],
     "axis": "Y",
@@ -282,8 +282,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      -23.799999999999997
     ],
     "axis": "Y",
@@ -299,13 +299,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       -23.799999999999997
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       -23.799999999999997
      ]
     ],
@@ -316,12 +316,12 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 46.0,
-    "width": 57.2,
+    "length": 44.0,
+    "width": 56.2,
     "height": 21.0,
     "corner": [
-     -23.0,
-     3.8,
+     -22.0,
+     4.8,
      -3.0
     ],
     "operation": "new",
@@ -343,27 +343,27 @@
     "points": [
      [
       -3.3,
-      2.5
+      3.5
      ],
      [
       3.3,
-      2.5
+      3.5
      ],
      [
       7.3,
-      7.5
+      8.5
      ],
      [
       7.3,
-      9.8
+      10.8
      ],
      [
       -7.3,
-      9.8
+      10.8
      ],
      [
       -7.3,
-      7.5
+      8.5
      ]
     ],
     "closed": true
@@ -410,19 +410,19 @@
    "params": {
     "points": [
      [
-      -35.0,
+      -30.0,
       182.8
      ],
      [
-      35.0,
+      30.0,
       182.8
      ],
      [
-      35.0,
+      30.0,
       51.80000000000001
      ],
      [
-      -35.0,
+      -30.0,
       51.80000000000001
      ]
     ],
@@ -468,7 +468,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "LA_Link",
     "name": "LA_Plate"
@@ -487,34 +487,34 @@
     "points": [
      [
       0,
-      -61.60000000000001
+      -62.60000000000001
      ],
      [
-      3.5,
-      -61.60000000000001
+      4.5,
+      -62.60000000000001
      ],
      [
-      7.3,
+      9.3,
       -57.80000000000001
      ],
      [
-      7.3,
+      9.3,
       -14.000000000000014
      ],
      [
-      3.8,
+      4.8,
       -14.000000000000014
      ],
      [
-      3.8,
+      4.8,
       -50.80000000000001
      ],
      [
-      3.5,
+      4.5,
       -50.80000000000001
      ],
      [
-      3.5,
+      4.5,
       -57.79000000000001
      ],
      [
@@ -532,7 +532,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 54.0,
+    "distance": 58.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -552,7 +552,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -15.0,
+     -19.5,
      33.80000000000001
     ],
     "diameter": 13.0
@@ -562,7 +562,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     15.0,
+     0.5,
      33.80000000000001
     ],
     "diameter": 13.0
@@ -588,18 +588,18 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "LA_KeySlotSketch"
+    "name": "LA_KeyDropSketch"
    }
   },
   {
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     -15.0,
+     -19.5,
      33.80000000000001
     ],
     "p1": [
-     -15.0,
+     -19.5,
      23.80000000000001
     ],
     "width": 7.6
@@ -609,11 +609,11 @@
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     15.0,
+     0.5,
      33.80000000000001
     ],
     "p1": [
-     15.0,
+     0.5,
      23.80000000000001
     ],
     "width": 7.6
@@ -632,7 +632,94 @@
     "targets": [
      "LA_Link"
     ],
-    "name": "LA_KeySlot"
+    "name": "LA_KeyDrop"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "LA_KeySlideSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -19.5,
+     23.80000000000001
+    ],
+    "p1": [
+     -10.0,
+     23.80000000000001
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0.5,
+     23.80000000000001
+    ],
+    "p1": [
+     10.0,
+     23.80000000000001
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "LA_Link"
+    ],
+    "name": "LA_KeySlide"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     -14.100000000000001,
+     4.795,
+     -28.30000000000001
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "LA_Link"
+    ],
+    "name": "LA_Detent0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     5.9,
+     4.795,
+     -28.30000000000001
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "LA_Link"
+    ],
+    "name": "LA_Detent1"
    }
   },
   {
@@ -640,17 +727,17 @@
    "params": {
     "edges": [
      [
-      -27.0,
-      5.55,
+      -29.0,
+      7.050000000000001,
       -14.000000000000014
      ],
      [
-      27.0,
-      5.55,
+      29.0,
+      7.050000000000001,
       -14.000000000000014
      ]
     ],
-    "radius": 12,
+    "radius": 10,
     "name": "LA_TabRound"
    }
   },
@@ -658,10 +745,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      -166.8
     ],
     "axis": "Y",
@@ -678,8 +765,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      -166.8
     ],
     "axis": "Y",
@@ -694,10 +781,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      -166.8
     ],
     "axis": "Y",
@@ -714,8 +801,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      -166.8
     ],
     "axis": "Y",
@@ -731,13 +818,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       -166.8
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       -166.8
      ]
     ],
@@ -763,7 +850,7 @@
      0,
      194.8
     ],
-    "width": 70.0
+    "width": 60.0
    }
   },
   {
@@ -773,7 +860,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "R0_Rack",
     "name": "R0_Plate"
@@ -792,39 +879,39 @@
     "points": [
      [
       0,
-      -214.60000000000002
+      -222.60000000000002
      ],
      [
-      3.5,
-      -214.60000000000002
+      4.5,
+      -222.60000000000002
      ],
      [
-      7.3,
-      -210.8
+      9.3,
+      -217.8
      ],
      [
-      7.3,
+      9.3,
       -157.0
      ],
      [
-      3.8,
+      4.8,
       -157.0
      ],
      [
-      3.8,
+      4.8,
       -193.8
      ],
      [
-      3.5,
+      4.5,
       -193.8
      ],
      [
-      3.5,
-      -210.79000000000002
+      4.5,
+      -217.79000000000002
      ],
      [
       0,
-      -210.79000000000002
+      -217.79000000000002
      ]
     ],
     "closed": true
@@ -837,7 +924,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 54.0,
+    "distance": 58.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -857,7 +944,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -15.0,
+     -19.5,
      176.8
     ],
     "diameter": 13.0
@@ -867,7 +954,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     15.0,
+     0.5,
      176.8
     ],
     "diameter": 13.0
@@ -893,18 +980,18 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "R0_KeySlotSketch"
+    "name": "R0_KeyDropSketch"
    }
   },
   {
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     -15.0,
+     -19.5,
      176.8
     ],
     "p1": [
-     -15.0,
+     -19.5,
      166.8
     ],
     "width": 7.6
@@ -914,11 +1001,11 @@
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     15.0,
+     0.5,
      176.8
     ],
     "p1": [
-     15.0,
+     0.5,
      166.8
     ],
     "width": 7.6
@@ -937,7 +1024,94 @@
     "targets": [
      "R0_Rack"
     ],
-    "name": "R0_KeySlot"
+    "name": "R0_KeyDrop"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "R0_KeySlideSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -19.5,
+     166.8
+    ],
+    "p1": [
+     -10.0,
+     166.8
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0.5,
+     166.8
+    ],
+    "p1": [
+     10.0,
+     166.8
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "R0_Rack"
+    ],
+    "name": "R0_KeySlide"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     -14.100000000000001,
+     4.795,
+     -171.3
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R0_Rack"
+    ],
+    "name": "R0_Detent0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     5.9,
+     4.795,
+     -171.3
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R0_Rack"
+    ],
+    "name": "R0_Detent1"
    }
   },
   {
@@ -945,17 +1119,17 @@
    "params": {
     "edges": [
      [
-      -27.0,
-      5.55,
+      -29.0,
+      7.050000000000001,
       -157.0
      ],
      [
-      27.0,
-      5.55,
+      29.0,
+      7.050000000000001,
       -157.0
      ]
     ],
-    "radius": 12,
+    "radius": 10,
     "name": "R0_TabRound"
    }
   },
@@ -963,10 +1137,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      -308.8
     ],
     "axis": "Y",
@@ -983,8 +1157,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      -308.8
     ],
     "axis": "Y",
@@ -999,10 +1173,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      -308.8
     ],
     "axis": "Y",
@@ -1019,8 +1193,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      -308.8
     ],
     "axis": "Y",
@@ -1036,13 +1210,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       -308.8
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       -308.8
      ]
     ],
@@ -1054,7 +1228,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "63.1",
+    "offset": "65.1",
     "name": "R0_HookSketch"
    }
   },
@@ -1063,35 +1237,35 @@
    "params": {
     "points": [
      [
-      33.0,
+      29.0,
       213.8
      ],
      [
-      33.0,
+      29.0,
       293.8
      ],
      [
-      -33.0,
+      -29.0,
       293.8
      ],
      [
-      -33.0,
+      -29.0,
       213.8
      ],
      [
-      -23.0,
+      -19.0,
       213.8
      ],
      [
-      -23.0,
+      -19.0,
       283.8
      ],
      [
-      23.0,
+      19.0,
       283.8
      ],
      [
-      23.0,
+      19.0,
       213.8
      ]
     ],
@@ -1180,8 +1354,8 @@
    "params": {
     "edges": [
      [
-      28.0,
-      71.1,
+      24.0,
+      73.1,
       -213.8
      ]
     ],
@@ -1192,12 +1366,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 26.0,
+    "diameter": 18.0,
     "height": 8.0,
     "base": [
      0,
-     63.1,
-     -274.8
+     65.1,
+     -278.8
     ],
     "axis": "Y",
     "operation": "new",
@@ -1211,8 +1385,8 @@
     "edges": [
      [
       0,
-      71.1,
-      -261.8
+      73.1,
+      -269.8
      ]
     ],
     "radius": 1.5,
@@ -1222,12 +1396,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 20.0,
-    "height": 60.6,
+    "diameter": 16.0,
+    "height": 61.599999999999994,
     "base": [
      0,
-     3.49,
-     -274.8
+     4.49,
+     -278.8
     ],
     "axis": "Y",
     "operation": "join",
@@ -1261,19 +1435,19 @@
    "params": {
     "points": [
      [
-      -35.0,
+      -30.0,
       467.8
      ],
      [
-      35.0,
+      30.0,
       467.8
      ],
      [
-      35.0,
+      30.0,
       336.8
      ],
      [
-      -35.0,
+      -30.0,
       336.8
      ]
     ],
@@ -1319,7 +1493,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "L0_Link",
     "name": "L0_Plate"
@@ -1338,34 +1512,34 @@
     "points": [
      [
       0,
-      -346.6
+      -347.6
      ],
      [
-      3.5,
-      -346.6
+      4.5,
+      -347.6
      ],
      [
-      7.3,
+      9.3,
       -342.8
      ],
      [
-      7.3,
+      9.3,
       -299.0
      ],
      [
-      3.8,
+      4.8,
       -299.0
      ],
      [
-      3.8,
+      4.8,
       -335.8
      ],
      [
-      3.5,
+      4.5,
       -335.8
      ],
      [
-      3.5,
+      4.5,
       -342.79
      ],
      [
@@ -1383,7 +1557,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 54.0,
+    "distance": 58.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -1403,7 +1577,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -15.0,
+     -19.5,
      318.8
     ],
     "diameter": 13.0
@@ -1413,7 +1587,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     15.0,
+     0.5,
      318.8
     ],
     "diameter": 13.0
@@ -1439,18 +1613,18 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "L0_KeySlotSketch"
+    "name": "L0_KeyDropSketch"
    }
   },
   {
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     -15.0,
+     -19.5,
      318.8
     ],
     "p1": [
-     -15.0,
+     -19.5,
      308.8
     ],
     "width": 7.6
@@ -1460,11 +1634,11 @@
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     15.0,
+     0.5,
      318.8
     ],
     "p1": [
-     15.0,
+     0.5,
      308.8
     ],
     "width": 7.6
@@ -1483,7 +1657,94 @@
     "targets": [
      "L0_Link"
     ],
-    "name": "L0_KeySlot"
+    "name": "L0_KeyDrop"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "L0_KeySlideSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -19.5,
+     308.8
+    ],
+    "p1": [
+     -10.0,
+     308.8
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0.5,
+     308.8
+    ],
+    "p1": [
+     10.0,
+     308.8
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_KeySlide"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     -14.100000000000001,
+     4.795,
+     -313.3
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_Detent0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     5.9,
+     4.795,
+     -313.3
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "L0_Link"
+    ],
+    "name": "L0_Detent1"
    }
   },
   {
@@ -1491,17 +1752,17 @@
    "params": {
     "edges": [
      [
-      -27.0,
-      5.55,
+      -29.0,
+      7.050000000000001,
       -299.0
      ],
      [
-      27.0,
-      5.55,
+      29.0,
+      7.050000000000001,
       -299.0
      ]
     ],
-    "radius": 12,
+    "radius": 10,
     "name": "L0_TabRound"
    }
   },
@@ -1509,10 +1770,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      -451.8
     ],
     "axis": "Y",
@@ -1529,8 +1790,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      -451.8
     ],
     "axis": "Y",
@@ -1545,10 +1806,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      -451.8
     ],
     "axis": "Y",
@@ -1565,8 +1826,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      -451.8
     ],
     "axis": "Y",
@@ -1582,13 +1843,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       -451.8
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       -451.8
      ]
     ],
@@ -1614,7 +1875,7 @@
      0,
      479.79999999999995
     ],
-    "width": 70.0
+    "width": 60.0
    }
   },
   {
@@ -1624,7 +1885,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 3.5,
+    "distance": 4.5,
     "operation": "new",
     "body_name": "R1_Rack",
     "name": "R1_Plate"
@@ -1643,39 +1904,39 @@
     "points": [
      [
       0,
-      -499.59999999999997
+      -507.59999999999997
      ],
      [
-      3.5,
-      -499.59999999999997
+      4.5,
+      -507.59999999999997
      ],
      [
-      7.3,
-      -495.79999999999995
+      9.3,
+      -502.79999999999995
      ],
      [
-      7.3,
+      9.3,
       -441.99999999999994
      ],
      [
-      3.8,
+      4.8,
       -441.99999999999994
      ],
      [
-      3.8,
+      4.8,
       -478.79999999999995
      ],
      [
-      3.5,
+      4.5,
       -478.79999999999995
      ],
      [
-      3.5,
-      -495.78999999999996
+      4.5,
+      -502.78999999999996
      ],
      [
       0,
-      -495.78999999999996
+      -502.78999999999996
      ]
     ],
     "closed": true
@@ -1688,7 +1949,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 54.0,
+    "distance": 58.0,
     "direction": "symmetric",
     "operation": "join",
     "targets": [
@@ -1708,7 +1969,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     -15.0,
+     -19.5,
      461.79999999999995
     ],
     "diameter": 13.0
@@ -1718,7 +1979,7 @@
    "command": "sketch.circle.center",
    "params": {
     "center": [
-     15.0,
+     0.5,
      461.79999999999995
     ],
     "diameter": 13.0
@@ -1744,18 +2005,18 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "name": "R1_KeySlotSketch"
+    "name": "R1_KeyDropSketch"
    }
   },
   {
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     -15.0,
+     -19.5,
      461.79999999999995
     ],
     "p1": [
-     -15.0,
+     -19.5,
      451.79999999999995
     ],
     "width": 7.6
@@ -1765,11 +2026,11 @@
    "command": "sketch.slot.center_to_center",
    "params": {
     "p0": [
-     15.0,
+     0.5,
      461.79999999999995
     ],
     "p1": [
-     15.0,
+     0.5,
      451.79999999999995
     ],
     "width": 7.6
@@ -1788,7 +2049,94 @@
     "targets": [
      "R1_Rack"
     ],
-    "name": "R1_KeySlot"
+    "name": "R1_KeyDrop"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "R1_KeySlideSketch"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     -19.5,
+     451.79999999999995
+    ],
+    "p1": [
+     -10.0,
+     451.79999999999995
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     0.5,
+     451.79999999999995
+    ],
+    "p1": [
+     10.0,
+     451.79999999999995
+    ],
+    "width": 7.6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "through_all": true,
+    "direction": "symmetric",
+    "operation": "cut",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_KeySlide"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     -14.100000000000001,
+     4.795,
+     -456.29999999999995
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_Detent0"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 2.0,
+    "height": 4.51,
+    "base": [
+     5.9,
+     4.795,
+     -456.29999999999995
+    ],
+    "axis": "Y",
+    "operation": "join",
+    "targets": [
+     "R1_Rack"
+    ],
+    "name": "R1_Detent1"
    }
   },
   {
@@ -1796,17 +2144,17 @@
    "params": {
     "edges": [
      [
-      -27.0,
-      5.55,
+      -29.0,
+      7.050000000000001,
       -441.99999999999994
      ],
      [
-      27.0,
-      5.55,
+      29.0,
+      7.050000000000001,
       -441.99999999999994
      ]
     ],
-    "radius": 12,
+    "radius": 10,
     "name": "R1_TabRound"
    }
   },
@@ -1814,10 +2162,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     -15.0,
-     3.5,
+     -10.0,
+     4.5,
      -593.8
     ],
     "axis": "Y",
@@ -1834,8 +2182,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     -15.0,
-     7.6,
+     -10.0,
+     9.6,
      -593.8
     ],
     "axis": "Y",
@@ -1850,10 +2198,10 @@
    "command": "solid.cylinder",
    "params": {
     "diameter": 7.0,
-    "height": 4.1,
+    "height": 5.1,
     "base": [
-     15.0,
-     3.5,
+     10.0,
+     4.5,
      -593.8
     ],
     "axis": "Y",
@@ -1870,8 +2218,8 @@
     "diameter": 12.0,
     "height": 3.0,
     "base": [
-     15.0,
-     7.6,
+     10.0,
+     9.6,
      -593.8
     ],
     "axis": "Y",
@@ -1887,13 +2235,13 @@
    "params": {
     "edges": [
      [
-      -9.0,
-      10.6,
+      -4.0,
+      12.6,
       -593.8
      ],
      [
-      21.0,
-      10.6,
+      16.0,
+      12.6,
       -593.8
      ]
     ],
@@ -1905,7 +2253,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "63.1",
+    "offset": "65.1",
     "name": "R1_HookSketch"
    }
   },
@@ -1914,35 +2262,35 @@
    "params": {
     "points": [
      [
-      33.0,
+      29.0,
       498.79999999999995
      ],
      [
-      33.0,
+      29.0,
       578.8
      ],
      [
-      -33.0,
+      -29.0,
       578.8
      ],
      [
-      -33.0,
+      -29.0,
       498.79999999999995
      ],
      [
-      -23.0,
+      -19.0,
       498.79999999999995
      ],
      [
-      -23.0,
+      -19.0,
       568.8
      ],
      [
-      23.0,
+      19.0,
       568.8
      ],
      [
-      23.0,
+      19.0,
       498.79999999999995
      ]
     ],
@@ -2031,8 +2379,8 @@
    "params": {
     "edges": [
      [
-      28.0,
-      71.1,
+      24.0,
+      73.1,
       -498.79999999999995
      ]
     ],
@@ -2043,12 +2391,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 26.0,
+    "diameter": 18.0,
     "height": 8.0,
     "base": [
      0,
-     63.1,
-     -559.8
+     65.1,
+     -563.8
     ],
     "axis": "Y",
     "operation": "new",
@@ -2062,8 +2410,8 @@
     "edges": [
      [
       0,
-      71.1,
-      -546.8
+      73.1,
+      -554.8
      ]
     ],
     "radius": 1.5,
@@ -2073,12 +2421,12 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": 20.0,
-    "height": 60.6,
+    "diameter": 16.0,
+    "height": 61.599999999999994,
     "base": [
      0,
-     3.49,
-     -559.8
+     4.49,
+     -563.8
     ],
     "axis": "Y",
     "operation": "join",
