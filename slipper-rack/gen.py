@@ -29,17 +29,19 @@ insert_clear の空きをとる。"""
 import json, sys
 
 P = dict(
-    t=3.5,          # 背板の厚さ。3mm だとラックの背板の曲げの余裕が 1.47 倍で 1.5 倍を切る (strength.py)
-    plate_w=70.0,   # 背板の幅 (上下は半円)。70mm より狭いとラックの背板の曲げの余裕が 1.5 倍を切る
+    t=4.5,          # 背板の厚さ。幅 60mm でラックの背板の曲げの余裕を 1.5 倍より大きく保つ (strength.py)
+    plate_w=60.0,   # 背板の幅 (上下は半円)。U (爪 ±24、外側 58mm) が収まる幅
     gap=12.0,       # 下の部品の背板の上端と、上の部品の下端の隙間 (真ん中で)
     drop=10.0,      # 掛けるときに落とし込む量
-    pin_x=15.0,     # ピンとキーホールの X (±)
+    slide=9.5,      # 落とし込んだ後に横へずらす量 (L 字の溝)。溝の幅より長くして、ピンの下を溝の壁でふさぐ
+    detent=0.3,     # 横の溝の終わりの手前の小さな出っ張り (カチッと止まる)
+    pin_x=10.0,     # ピンの X (±)。L 字の溝で上下を押さえるので、間隔は安定には効かない
     pin_z=16.0,     # ピン中心の、部品下端からの高さ
     neck_d=7.0, head_d=12.0, head_len=3.0,
     clr=0.3,        # はめあいの隙間
     hole_d=13.0,    # キーホールの大きい穴
-    tab_w=54.0,     # 連結タブの幅
-    tab_drop=16.0,  # タブが背板から前に出る位置 (背板の上端から下へ)。楕円の上で幅が足りる高さ
+    tab_w=58.0,     # 連結タブの幅 (L 字の溝が収まる幅)
+    tab_drop=23.0,  # タブが背板から前に出る位置 (背板の上端から下へ)。楕円の上で幅が足りる高さ
     link_tab_drop=6.0,  # 繋ぎ (四角い背板) のタブが前に出る位置
     # ラック
     rack_hp=130.0,  # ラックの背板の高さ。繋ぎと分け合って、どちらも 175 mm 以内に収める
@@ -49,11 +51,11 @@ P = dict(
     hook_t=8.0,     # U 字フックの厚さ (Y)。爪を前後に押されても折れない太さ (strength.py)
     rod_w=10.0,     # U 字フックの棒の幅
     rack_build="X", # ラックを刷る向き: 横に寝かせる (積層が X)。爪と背板の曲げが層に沿う
-    prong_x=28.0,   # 爪の中心 X (±)
+    prong_x=24.0,   # 爪の中心 X (±)。円板 (軸の外に 1mm 以上) と、甲の側面を挟む隙間で決まる下限
     hook_top=111.0, # 爪の先の高さ (つま先の奥が乗る)
     hook_bottom=31.0,  # U の底 (外側) の高さ。円柱が下の部品のタブに当たらない高さ
     corner_r=16.0,  # U の底の外側の角の丸み (内側は rod_w だけ小さい)
-    stem_d=20.0,    # 背板と円板をつなぐ軸の直径 (底の厚いスリッパに合わせて軸が長いので太め)
+    stem_d=16.0,    # 背板と円板をつなぐ軸の直径
     clamp_gap=10.0, # 真ん中の円板と爪の内側の隙間 (スリッパの甲の内側の側面をここに挟む。冬用の厚いスリッパで約 1cm)
     disc_overlap=4.0,  # 円板を U の底に食い込ませる量 (つなぎ目の幅が広がり、強くなる)
     # スリッパを掛けるのに要る、爪の先から上の空き = つま先から甲の入り口までの長さ + 余裕
@@ -78,11 +80,11 @@ P = dict(
     upper_h=14.0,   # 上のバーの高さ
     upper_rise=45.0,  # 下のバーの上端から上のバーの上端まで
     spacer_over=3.0,  # 下のバーの裏の当てを、バーの上下にはみ出させる量
-    spacer_w=46.0,    # 当ての幅 (X)。フックと当ては 1 段目のスリッパより 20cm 以上上にあるので、スリッパの間に収めなくてよい
+    spacer_w=44.0,    # 当ての幅 (X)。フックと当ては 1 段目のスリッパより 20cm 以上上にあるので、スリッパの間に収めなくてよい
     spacer_roof=2.0,  # 当ての溝の上のふた (これがレールの上端に乗る)
     rail_neck=6.0, rail_head=14.0, rail_d=6.0,  # 背板の前の蟻溝のレール: 根元の幅、先の幅、出っ張り (45 度の斜面)
     slot_clr=0.3,     # レールと当ての溝の隙間
-    hanger_w=56.0,  # バーに掛けるフックの幅。上のバーには何も掛けないので背板の幅いっぱい近くまで広くとり、傾きやねじれを抑える
+    hanger_w=52.0,  # バーに掛けるフックの幅。上のバーには何も掛けないので背板の幅近くまで広くとり、傾きやねじれを抑える
     hanger_r=20.0,  # hanger の背板 (角を丸めた四角) の角の丸み
     lip=8.0,        # 棒の前に下ろす返しの長さ
 )
@@ -228,17 +230,25 @@ def tab(kind, z0, hp, p, n, body):
           dict(command="sketch.line", params=dict(points=prof, closed=True)),
           dict(command="sketch.finish", params={}),
           dict(command="solid.extrude", params=dict(distance=p["tab_w"], direction="symmetric", operation="join", targets=[body], name=n("Tab")))]
-    # キーホール
-    zf = z0 + hp + p["gap"] + p["pin_z"]
+    # L 字のキーホール: 大きい穴にピンを通し、drop だけ下げ、slide だけ横にずらして掛ける。
+    # 横にずらした後はピンが溝の壁で上下から押さえられ、片側だけにスリッパを掛けても回らず、抜けない。
+    zf = z0 + hp + p["gap"] + p["pin_z"]               # 掛け終わったときのピン中心
     zi = zf - p["drop"]
     sw = p["neck_d"] + 2*p["clr"]
-    for nm, draw in (("Keyhole", lambda x: dict(command="sketch.circle.center", params=dict(center=[x, -zi], diameter=p["hole_d"]))),
-                     ("KeySlot", lambda x: dict(command="sketch.slot.center_to_center", params=dict(p0=[x, -zi], p1=[x, -zf], width=sw)))):
+    s = p["slide"]
+    for nm, draw in (("Keyhole", lambda x: dict(command="sketch.circle.center", params=dict(center=[x - s, -zi], diameter=p["hole_d"]))),
+                     ("KeyDrop", lambda x: dict(command="sketch.slot.center_to_center", params=dict(p0=[x - s, -zi], p1=[x - s, -zf], width=sw))),
+                     ("KeySlide", lambda x: dict(command="sketch.slot.center_to_center", params=dict(p0=[x - s, -zf], p1=[x, -zf], width=sw)))):
         c.append(dict(command="sketch.create", params=dict(plane="XZ", name=n(nm+"Sketch"))))
         c += [draw(x) for x in (-p["pin_x"], p["pin_x"])]
         c += [dict(command="sketch.finish", params={}),
               dict(command="solid.extrude", params=dict(through_all=True, direction="symmetric", operation="cut", targets=[body], name=n(nm)))]
-    c.append(dict(command="solid.fillet", params=dict(edges=[[d*p["tab_w"]/2, (ty0+ty1)/2, top] for d in (-1, 1)], radius=12, name=n("TabRound"))))
+    # 横の溝の下の壁に、終わりの手前で小さな出っ張り (ピンが乗り越えて止まる)
+    r_b = 1.0
+    for i, x in enumerate((-p["pin_x"], p["pin_x"])):
+        c.append(dict(command="solid.cylinder", params=dict(diameter=2*r_b, height=t + 0.01, base=[x - sw/2 - 0.3, t + p["clr"] - 0.005, zf - sw/2 - r_b + p["detent"]],
+                                                            axis="Y", operation="join", targets=[body], name=n(f"Detent{i}"))))
+    c.append(dict(command="solid.fillet", params=dict(edges=[[d*p["tab_w"]/2, (ty0+ty1)/2, top] for d in (-1, 1)], radius=10, name=n("TabRound"))))
     return c
 
 def pins(z0, p, n, body):
@@ -326,6 +336,15 @@ def spacer_window(p):
     return rail_top - h["lower_top"], (h["upper_bot"] - (h["s1"] - h["s0"])) - h["lower_top"]
 
 def check_params(p):
+    half = p["pin_x"] + p["slide"] + p["hole_d"]/2 + 3     # L 字の溝の一番外 + 壁 3mm
+    if half > p["tab_w"]/2:
+        raise SystemExit(f"the tab ({p['tab_w']} mm) is too narrow for the L-shaped keyholes ({2*half} mm)")
+    r = p["plate_w"]/2
+    if p["tab_drop"] < r and (r*r - (r - p["tab_drop"])**2) ** 0.5 < p["tab_w"]/2:
+        raise SystemExit("the tab is wider than the oval plate where it leaves it (raise tab_drop)")
+    sw = p["neck_d"] + 2*p["clr"]
+    if 2*p["pin_x"] - p["hole_d"] < 2 or 2*p["pin_x"] - p["slide"] - sw < 2:
+        raise SystemExit("the two L-shaped keyholes are too close (raise pin_x)")
     if p["insert_clear"] < p["toe_box"] + p["toe_up"] + 5:
         raise SystemExit("insert_clear must leave room for the toe box above the prong")
     if not p["sole_front_of_bar"] and first_prong(p) < p["insert_clear"]:
