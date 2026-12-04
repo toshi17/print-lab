@@ -3,11 +3,11 @@
   {
    "command": "solid.box",
    "params": {
-    "length": 50.0,
+    "length": 46.0,
     "width": 57.2,
     "height": 21.0,
     "corner": [
-     -25.0,
+     -23.0,
      3.8,
      36.8
     ],
