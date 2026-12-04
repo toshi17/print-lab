@@ -86,7 +86,7 @@ P = dict(
     slot_clr=0.3,     # レールと当ての溝の隙間
     hanger_w=52.0,  # バーに掛けるフックの幅。上のバーには何も掛けないので背板の幅近くまで広くとり、傾きやねじれを抑える
     hanger_r=20.0,  # hanger の背板 (角を丸めた四角) の角の丸み
-    lip=8.0,        # 棒の前に下ろす返しの長さ
+    lip=14.0,       # 上のバーの前に下ろす返しの長さ。バーの下端より下に出すと、当てを差し込む通り道をふさぐ
 )
 
 def pin_front(p):
@@ -349,6 +349,8 @@ def check_params(p):
         raise SystemExit("insert_clear must leave room for the toe box above the prong")
     if not p["sole_front_of_bar"] and first_prong(p) < p["insert_clear"]:
         raise SystemExit("the first prong is too close under the lower bar to hang a slipper")
+    if p["lip"] > p["upper_h"] + p["bar_clr"]:
+        raise SystemExit("the lip reaches below the upper bar and blocks the way the spacer slides in")
     lo, hi = spacer_window(p)
     if not 0 < lo < hi:
         raise SystemExit(f"the spacer cannot be slid in between the bars onto its rail: window {lo}..{hi} mm above the lower bar")
