@@ -62,7 +62,7 @@ def rows():
     above = 6.0
     add("キーホールの溝の上 (1 本)", (F / 2) / (2 * above * p["t"]), strength("rack", "Z"), f"溝の上 {above:.0f} mm")
     # 7. バー用フック: バーの上の天井の付け根 (引っ張りは Y)
-    ceil_arm = (p["upper_gap"] + p["upper_d"]/2) - (p["upper_gap"] - p["bar_clr"])
+    ceil_arm = (p["upper_gap"] + p["upper_d"]/2) - (p["upper_gap"] - p["upper_depth_clr"])
     add("フックの天井 (上のバーの上)", F * ceil_arm / rect_z(p["hanger_w"], 5.0), strength("hanger", "Y"), f"幅 {p['hanger_w']:.0f} mm, 腕 {ceil_arm:.0f} mm")
     # 8. フックの背板の曲げ: ラックの上が壁から離れようとする力 H がフックの下のピンを引き、
     #    下のバーの裏の当てがそれを受ける。ピンから当てまでの背板が曲がる (引っ張りは Z)

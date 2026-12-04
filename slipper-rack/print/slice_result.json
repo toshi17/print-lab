@@ -4,7 +4,7 @@
  "filament": "Bambu PLA Basic @BBL A1M",
  "parts": {
   "hanger": {
-   "minutes": 56,
+   "minutes": 55,
    "grams": 32.6,
    "support_grams": 0.0,
    "support": false

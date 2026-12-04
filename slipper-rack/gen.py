@@ -73,12 +73,13 @@ P = dict(
     bar_gap=63.0,   # 下のバーの裏と壁の隙間
     bar_d=20.0,     # 下のバーの太さ (手前から奥)
     bar_h=15.0,     # 下のバーの高さ (上下)
-    bar_clr=2.0,    # バーの周りの余裕
+    bar_clr=2.0,    # 下のバーの余裕と、上のバーの天井側の余裕
     # 上の段のバー (測った値)
     upper_gap=25.0, # 上のバーの裏と壁の隙間
     upper_d=19.0,   # 上のバーの太さ
     upper_h=14.0,   # 上のバーの高さ
     upper_rise=45.0,  # 下のバーの上端から上のバーの上端まで
+    upper_depth_clr=1.0,  # 上のバーとフックの前後の余裕 (片側)
     spacer_over=3.0,  # 下のバーの裏の当てを、バーの上下にはみ出させる量
     spacer_w=44.0,    # 当ての幅 (X)。フックと当ては 1 段目のスリッパより 20cm 以上上にあるので、スリッパの間に収めなくてよい
     spacer_roof=2.0,  # 当ての溝の上のふた (これがレールの上端に乗る)
@@ -172,8 +173,8 @@ def hanger(z0, p, n, body):
     Z = lambda z: z0 + z
     c = []
     # フック (上のバー)
-    yb0 = p["upper_gap"] - p["bar_clr"]
-    yf = p["upper_gap"] + p["upper_d"] + p["bar_clr"]
+    yb0 = p["upper_gap"] - p["upper_depth_clr"]
+    yf = p["upper_gap"] + p["upper_d"] + p["upper_depth_clr"]
     yl = yf + 5
     zt, ztop = h["zt"], h["top"]
     prof = [[0, Z(h["upper_bot"] - 2)], [yb0, Z(h["upper_bot"] - 2)], [yb0, Z(zt)], [yf, Z(zt)], [yf, Z(zt - p["lip"])],
@@ -370,7 +371,7 @@ def print_pose(kind, p=P):
         y0, y1 = p["t"] + p["clr"], p["bar_gap"] - p["bar_clr"]
         return [dict(command="solid.move", params=dict(bodies=[body], axis=[1, 0, 0], angle="180 deg", origin=[0, 0, 0],
                                                          translate=[BED/2, BED/2 + (y0 + y1)/2, h["s1"]]))]
-    depth = {"hanger": max(p["upper_gap"] + p["upper_d"] + p["bar_clr"] + 5, p["bar_gap"] - p["bar_clr"]),
+    depth = {"hanger": max(p["upper_gap"] + p["upper_d"] + p["upper_depth_clr"] + 5, p["bar_gap"] - p["bar_clr"]),
              "rack": p["t"] + sole_gap(p) + p["hook_t"], "link": pin_front(p)}[kind]
     height = {"hanger": hanger_geom(p)["top"], "rack": p["rack_hp"] + tab_top(p), "link": link_hp(p)[0] + tab_top(p)}[kind]
     lay_down = kind == "hanger" or (kind == "rack" and p["rack_build"] == "X")

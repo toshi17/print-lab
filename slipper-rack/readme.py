@@ -118,7 +118,8 @@ def main():
 | 下のバー: 裏と壁の隙間 / 太さ / 高さ | {p['bar_gap']:.0f} / {p['bar_d']:.0f} / {p['bar_h']:.0f} mm (測った値) | `bar_gap`, `bar_d`, `bar_h` |
 | 上のバー: 裏と壁の隙間 / 太さ / 高さ | {p['upper_gap']:.0f} / {p['upper_d']:.0f} / {p['upper_h']:.0f} mm (測った値) | `upper_gap`, `upper_d`, `upper_h` |
 | 下のバーの上端から上のバーの上端まで | {p['upper_rise']:.0f} mm (測った値) | `upper_rise` |
-| バーの周りの余裕 | {p['bar_clr']:.0f} mm (断面が完全な四角ではなく、誤差もあるため) | `bar_clr` |
+| 上のバーを挟む前後の余裕 | 片側 {p['upper_depth_clr']:g} mm、合計 {2*p['upper_depth_clr']:g} mm (フック内寸 {p['upper_d'] + 2*p['upper_depth_clr']:g} mm) | `upper_depth_clr` |
+| 上のバーの天井側と下のバーの余裕 | {p['bar_clr']:g} mm | `bar_clr` |
 | つま先から甲の入り口まで | {p['toe_box']:.0f} mm (冬用スリッパで測った値) | `toe_box` |
 | 下のバーの下端から 1 段目の爪の先まで | {first_prong(p):.0f} mm ({p['insert_clear']:.0f} mm 以上要る) | 繋ぎの長さで決まる |
 | 2 段目より下: 爪の先から上のラックの U の底まで | {p['insert_clear']:.0f} mm 以上 | `insert_clear` |
