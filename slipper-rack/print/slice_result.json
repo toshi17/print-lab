@@ -39,12 +39,6 @@
    "support_grams": 0.0,
    "support": false
   },
-  "lift_clip": {
-   "minutes": 19,
-   "grams": 2.1,
-   "support_grams": 0.0,
-   "support": false
-  },
   "spacer_lock": {
    "minutes": 26,
    "grams": 18.4,

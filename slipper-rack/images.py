@@ -15,8 +15,6 @@ def main():
         snap(f"designs/{k}.sc", f"images/{k}.png", camera={"target": [0, 15, z], "yaw": 2.5, "pitch": 0.35, "distance": 400})
     snap("designs/tip_caps_30.sc", "images/tip_caps_30.png",
          camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
-    snap("designs/lift_clip.sc", "images/lift_clip.png",
-         camera={"target": [0, 45, 107], "yaw": 2.6, "pitch": 0.45, "distance": 100})
     snap("designs/hanger_with_spacer_lock.sc", "images/spacer_lock.png",
          camera={"target": [0, 48, 6], "yaw": 0.9, "pitch": -0.25, "distance": 245})
     # 全体: バー、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形

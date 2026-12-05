@@ -367,45 +367,6 @@ def tip_caps(p=RACK_TILTED_10, *, mounted=False, lift=0.0):
     return cmds
 
 
-LIFT_CLIP_WIDTH = 18.0
-LIFT_CLIP_PLAY = 1.0     # hanger がバーに乗ったときの、下の爪とバーの間
-LIFT_CLIP_TOP_CLEAR = 0.4 # 上の爪と hanger の天面の間
-
-
-def lift_clip(p=P, *, z0=0.0, flexed=False):
-    """バーの下から上げ、上の爪を hanger の天面に掛ける抜け止め。"""
-    h = hanger_geom(p)
-    bar_front = p["upper_gap"] + p["upper_d"]
-    front = bar_front + p["upper_depth_clr"] + 5
-    # hanger がバーに乗ると、設計上の天井のすき間だけ下へ下がる。
-    toe_top = h["upper_bot"] + p["bar_clr"] - LIFT_CLIP_PLAY
-    toe_bottom = toe_top - 4
-    toe_y = bar_front - p["upper_d"]/2
-    latch = h["top"] + LIFT_CLIP_TOP_CLEAR
-    arm_in, arm_out = front + 0.35, front + 1.95
-    catch_y = front - 5.5
-    pts = [
-        [toe_y, toe_top - 0.7], [toe_y + 0.7, toe_top],
-        [arm_in - 1, toe_top], [arm_in, toe_top + 1], [arm_in, latch],
-        [catch_y, latch], [catch_y, latch + 1.2],
-        [arm_in, latch + 3], [arm_out + 2, latch + 3],
-        [arm_out + 2, latch + 1.5], [arm_out, latch + 0.5],
-        [arm_out, toe_bottom + 1], [arm_out - 1, toe_bottom],
-        [toe_y, toe_bottom],
-    ]
-    if flexed:
-        # 取り付け時、上端を手前に引いた状態の近似。下の爪はそのまま。
-        pts = [[y + 6.2 * (max(0.0, z - toe_top) / (latch - toe_top))**2, z]
-               for y, z in pts]
-    return [
-        dict(command="sketch.create", params=dict(plane="YZ", name="LiftClipSketch")),
-        dict(command="sketch.line", params=dict(points=[[y, z + z0] for y, z in pts], closed=True)),
-        dict(command="sketch.finish", params={}),
-        dict(command="solid.extrude", params=dict(
-            distance=LIFT_CLIP_WIDTH, direction="symmetric", operation="new", body_name="LiftClip")),
-    ]
-
-
 SPACER_KEY_PLAY = 1.0
 SPACER_KEY_CLEAR = 0.25
 
@@ -600,16 +561,7 @@ if __name__ == "__main__":
         ("rack_tilted_10_caps", piece("rack", p=RACK_TILTED_10) + tip_caps(mounted=True)),
     ):
         json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
-    clip_hanger_z = -hanger_geom(P)["lower_bot"] - P["bar_clr"]
-    clip_print = [dict(command="solid.move", params=dict(
-        bodies=["LiftClip"], axis=[0, 1, 0], angle="90 deg",
-        translate=[BED/2 - hanger_geom(P)["upper_bot"], BED/2 - P["upper_gap"] - P["upper_d"], LIFT_CLIP_WIDTH/2]))]
-    for name, commands in (
-        ("lift_clip", lift_clip()),
-        ("lift_clip_print", clip_print),
-        ("hanger_with_lift_clip", piece("hanger", clip_hanger_z) + lift_clip(z0=clip_hanger_z) + handle_proxy(0, P)),
-    ):
-        json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
+    seated_hanger_z = -hanger_geom(P)["lower_bot"] - P["bar_clr"]
     key_top, key_back, _, _, key_reach = spacer_key_geom(0, P)
     key_print = [dict(command="solid.move", params=dict(
         bodies=["SpacerKey"], axis=[1, 0, 0], angle="180 deg",
@@ -627,8 +579,8 @@ if __name__ == "__main__":
         ("spacer_key", key),
         ("spacer_lock_kit_print", kit_print),
         ("spacer_key_print", key_print),
-        ("hanger_with_spacer_lock", piece("hanger", clip_hanger_z)
-         + spacer(clip_hanger_z, P, str) + spacer_key(clip_hanger_z) + handle_proxy(0, P)
+        ("hanger_with_spacer_lock", piece("hanger", seated_hanger_z)
+         + spacer(seated_hanger_z, P, str) + spacer_key(seated_hanger_z) + handle_proxy(0, P)
          + [dict(command="appearance.assign", params=dict(bodies=["SpacerKey"], color="#dc783d"))]),
     ):
         json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
