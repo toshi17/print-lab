@@ -56,6 +56,12 @@
    "grams": 6.0,
    "support_grams": 0.0,
    "support": false
+  },
+  "lift_clip": {
+   "minutes": 19,
+   "grams": 2.1,
+   "support_grams": 0.0,
+   "support": false
   }
  },
  "process_overrides": {

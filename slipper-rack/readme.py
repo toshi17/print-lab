@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, RACK_TILTED, RACK_TILTED_10, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
+from gen import P, LIFT_CLIP_PLAY, LIFT_CLIP_TOP_CLEAR, RACK_TILTED, RACK_TILTED_10, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 PAIRS = 2       # 掛ける段の数 (バーの下は床まで十分に空いている)
@@ -42,6 +42,8 @@ def main():
     for k in ("tip_caps_30", "tip_caps_30_upright"):
         if caps := sr["parts"].get(k):
             lines.append(f"| `{k}` (左右一組) | 穴を上に向ける | なし | {caps['minutes']} 分 | {caps['grams']} g |")
+    if clip := sr["parts"].get("lift_clip"):
+        lines.append(f"| `lift_clip` (PETG) | 側面を下にする | なし | {clip['minutes']} 分 | {clip['grams']} g |")
     print_table = "\n".join(lines)
     text = f"""# スリッパラック
 
@@ -136,6 +138,20 @@ def main():
   3. 当ての溝をフックの背板のレールに上からはめて、下ろす。溝は上がふさがっていて、レールの上端に乗って止まる。
   4. 繋ぎ、ラックの順に掛ける。
 - フックを上のバーまで伸ばすと、スリッパを掛ける空きをとって 175 mm を超えるので、フックと 1 段目のラックの間に繋ぎを 1 つ入れる。
+
+### 上のバーの抜け止め（試作）
+
+![抜け止めクリップ](images/lift_clip.png)
+
+`lift_clip` は上段バーの前を覆う着脱式クリップ。下の爪がバーの下面に当たり、上の爪が `hanger` の天面を押さえる。
+設計上は、バーに乗った位置から約 {LIFT_CLIP_PLAY + LIFT_CLIP_TOP_CLEAR:g} mm 上がると止まる。
+A1 mini 用のスライス済みデータは Generic PETG を使用。クリップの保持力と着脱時のしなりは実物で確認する。
+
+1. `hanger` と `spacer` を取り付けてから、クリップの下の爪を上段バーの下に差し込む。
+2. クリップの上端を手前に引きながら持ち上げ、上の爪が `hanger` の天面を越えたら手を離す。
+3. 外すときは上端を手前に引いて上の爪を外し、下へ抜く。
+
+[抜け止めクリップのモデル]({app('lift_clip')}) · [上段バーに装着した状態]({app('hanger_with_lift_clip')})
 
 ## 下のバーからの位置 (下のバーの上端から下へ)
 

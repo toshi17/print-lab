@@ -1,0 +1,23 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "LiftClip"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg",
+    "translate": [
+     -9.799999999999997,
+     46.0,
+     9.0
+    ]
+   }
+  }
+ ]
+}

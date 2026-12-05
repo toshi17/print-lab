@@ -92,6 +92,20 @@
   4. 繋ぎ、ラックの順に掛ける。
 - フックを上のバーまで伸ばすと、スリッパを掛ける空きをとって 175 mm を超えるので、フックと 1 段目のラックの間に繋ぎを 1 つ入れる。
 
+### 上のバーの抜け止め（試作）
+
+![抜け止めクリップ](images/lift_clip.png)
+
+`lift_clip` は上段バーの前を覆う着脱式クリップ。下の爪がバーの下面に当たり、上の爪が `hanger` の天面を押さえる。
+設計上は、バーに乗った位置から約 1.4 mm 上がると止まる。
+A1 mini 用のスライス済みデータは Generic PETG を使用。クリップの保持力と着脱時のしなりは実物で確認する。
+
+1. `hanger` と `spacer` を取り付けてから、クリップの下の爪を上段バーの下に差し込む。
+2. クリップの上端を手前に引きながら持ち上げ、上の爪が `hanger` の天面を越えたら手を離す。
+3. 外すときは上端を手前に引いて上の爪を外し、下へ抜く。
+
+[抜け止めクリップのモデル](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flift_clip.sc) · [上段バーに装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger_with_lift_clip.sc)
+
 ## 下のバーからの位置 (下のバーの上端から下へ)
 
 | | 1 足 | 2 足 |
@@ -135,6 +149,7 @@
 | `rack_tilted_10` | 横に寝かせる | ツリー (自動) | 2 時間 4 分 | 50.2 g (サポート 8.2 g) |
 | `tip_caps_30` (左右一組) | 穴を上に向ける | なし | 14 分 | 5.4 g |
 | `tip_caps_30_upright` (左右一組) | 穴を上に向ける | なし | 14 分 | 6.0 g |
+| `lift_clip` (PETG) | 側面を下にする | なし | 19 分 | 2.1 g |
 
 改訂したフックと当てのはまり具合は、実物での確認が必要。
 

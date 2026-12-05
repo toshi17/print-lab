@@ -16,6 +16,8 @@ def main():
     for k in ("tip_caps_30", "tip_caps_30_upright"):
         snap(f"designs/{k}.sc", f"images/{k}.png",
              camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
+    snap("designs/lift_clip.sc", "images/lift_clip.png",
+         camera={"target": [0, 45, 107], "yaw": 2.6, "pitch": 0.45, "distance": 100})
     # 全体: バー、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形
     c = stack(P, 2) + handle_proxy(0, P)
     prongs = [z + P["hook_top"] for k, t, z in layout(P, 2) if k == "rack"]
