@@ -32,6 +32,12 @@
    "grams": 24.8,
    "support_grams": 0.0,
    "support": false
+  },
+  "rack_tilted": {
+   "minutes": 125,
+   "grams": 50.7,
+   "support_grams": 8.2,
+   "support": true
   }
  },
  "process_overrides": {

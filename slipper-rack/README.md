@@ -13,7 +13,9 @@
 [ラック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack.sc) ·
 [繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink.sc) ·
 [短い繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink_short.sc) ·
-[短い繋ぎで組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_short.sc)
+[短い繋ぎで組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_short.sc) ·
+[傾斜爪の試作](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack_tilted.sc) ·
+[傾斜爪の試作を組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_tilted.sc)
 
 ## 部品
 
@@ -22,6 +24,7 @@
 | <img src="images/hanger.png" width="160"> | `hanger` バー用フック | 120.8 mm | 67.0 cm³ (約 83 g) | 上のバーに掛ける。下のピンで繋ぎを吊る |
 | <img src="images/spacer.png" width="160"> | `spacer` 当て | 17.0 mm | 43.4 cm³ (約 54 g) | フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける |
 | <img src="images/rack.png" width="160"> | `rack` ラック | 167.8 mm | 75.6 cm³ (約 94 g) | スリッパ 1 足を掛ける |
+| <img src="images/rack_tilted.png" width="160"> | `rack_tilted` 傾斜爪の試作 | 167.8 mm | 75.7 cm³ (約 94 g) | つま先を壁側に寄せて掛ける比較用ラック |
 | <img src="images/link.png" width="160"> | `link` 繋ぎ | 168.8 mm | 45.8 cm³ (約 57 g) | フックと 1 段目の間、ラックの間を空ける |
 | <img src="images/link_short.png" width="160"> | `link_short` 短い繋ぎ | 133.8 mm | 36.3 cm³ (約 45 g) | フックの直下に使い、1 段目を高くする |
 
@@ -29,6 +32,9 @@
 
 1 段目を高くしたいときは、`hanger` の直下だけ `link_short` に交換する。標準より 35 mm 短く、
 下のバーの下端から 1 段目の爪の先までが 177 mm になる。段間には標準の `link` を使い、段の間隔は 28.5 cm を確保する。
+
+`rack_tilted` は U 字フックを底の内側から壁側へ 5° 傾けた試作。差し込み時に連結タブを避けるため、U 字フックだけを 2 mm 手前に寄せ、標準に比べて爪先が約 4 mm 壁側へ寄る。
+標準の `rack` と入れ替えて使い、スリッパを少し壁側に傾けて差し込む。厚さ 50 mm の硬い底を模した CAD モデルでは、まっすぐ持ち上げる途中で爪への干渉が出る。掛け外しと回り込みへの効果は実物で比較する。
 
 ## 掛け方
 
@@ -106,6 +112,7 @@
 | `rack` | 横に寝かせる | ツリー (自動) | 2 時間 7 分 | 51.6 g (サポート 8.3 g) |
 | `link` | 立てる | なし | 1 時間 40 分 | 31.0 g |
 | `link_short` | 立てる | なし | 1 時間 21 分 | 24.8 g |
+| `rack_tilted` | 横に寝かせる | ツリー (自動) | 2 時間 5 分 | 50.7 g (サポート 8.2 g) |
 
 改訂したフックと当てのはまり具合は、実物での確認が必要。
 

@@ -92,6 +92,8 @@ P = dict(
     lip=14.0,       # 上のバーの前に下ろす返しの長さ。バーの下端より下に出すと、当てを差し込む通り道をふさぐ
 )
 
+RACK_TILTED = dict(P, hook_back_tilt=5.0, tilted_hook_offset=2.0)
+
 def pin_front(p):
     """ピンの頭の前面 (壁から)。スリッパの底はこの前を通る。"""
     return p["t"] + (p["t"] + 2*p["clr"]) + p["head_len"]
@@ -291,6 +293,14 @@ def u_hook(z0, p, n, body):
     c += [dict(command="sketch.finish", params={}),
           dict(command="solid.extrude", params=dict(distance=ht, operation="new", body_name=n("HookBody"), name=n("Hook")))]
     c.append(dict(command="solid.fillet", params=dict(edges=[[px, yb + ht, top_z]], radius=2, name=n("HookRound"))))
+    if angle := p.get("hook_back_tilt", 0):
+        # U の内側の底を軸に傾け、爪の先端を壁に寄せる。
+        c.append(dict(command="solid.move", params=dict(
+            bodies=[n("HookBody")], axis=[1, 0, 0], angle=f"{angle} deg",
+            origin=[0, yb, zb + rw])))
+        # 傾けて差し込んだ底が連結タブに当たらないように前へ逃がす。
+        c.append(dict(command="solid.move", params=dict(
+            bodies=[n("HookBody")], translate=[0, p["tilted_hook_offset"], 0])))
     # 真ん中の円板: U と同じ面に置き、U の底の内側に乗せてつなぐ。爪との隙間にスリッパの甲の内側の側面を挟む
     R = ri - p["clamp_gap"]
     zc = zb + rw - p["disc_overlap"] + R
@@ -407,6 +417,9 @@ if __name__ == "__main__":
         json.dump(script(piece(k)), open(f"{out}/{k}.json", "w"), indent=1)
     json.dump(script(stack() + handle_proxy(0, P)), open(f"{out}/assembly.json", "w"), indent=1)
     json.dump(script(stack(short_top=True) + handle_proxy(0, P)), open(f"{out}/assembly_short.json", "w"), indent=1)
+    json.dump(script(piece("rack", p=RACK_TILTED)), open(f"{out}/rack_tilted.json", "w"), indent=1)
+    json.dump(script(print_pose("rack", RACK_TILTED)), open(f"{out}/rack_tilted_print.json", "w"), indent=1)
+    json.dump(script(stack(RACK_TILTED) + handle_proxy(0, P)), open(f"{out}/assembly_tilted.json", "w"), indent=1)
     lh, pitch = link_hp(P)
     ztop = hanger_geom(P)["top"]
     first = -first_prong(P)

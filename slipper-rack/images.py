@@ -11,7 +11,7 @@ def snap(design, out, camera=None, view=None, w=600, h=640):
 
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    for k, z in (("hanger", 55), ("spacer", 55), ("rack", 85), ("link", 85), ("link_short", 67.5)):
+    for k, z in (("hanger", 55), ("spacer", 55), ("rack", 85), ("rack_tilted", 85), ("link", 85), ("link_short", 67.5)):
         snap(f"designs/{k}.sc", f"images/{k}.png", camera={"target": [0, 15, z], "yaw": 2.5, "pitch": 0.35, "distance": 400})
     # 全体: バー、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形
     c = stack(P, 2) + handle_proxy(0, P)
