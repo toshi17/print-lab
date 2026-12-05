@@ -13,9 +13,8 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     for k, z in (("hanger", 55), ("rack", 85), ("rack_tilted_10", 85), ("link", 85), ("link_short", 67.5)):
         snap(f"designs/{k}.sc", f"images/{k}.png", camera={"target": [0, 15, z], "yaw": 2.5, "pitch": 0.35, "distance": 400})
-    for k in ("tip_caps_30", "tip_caps_30_upright"):
-        snap(f"designs/{k}.sc", f"images/{k}.png",
-             camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
+    snap("designs/tip_caps_30.sc", "images/tip_caps_30.png",
+         camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
     snap("designs/lift_clip.sc", "images/lift_clip.png",
          camera={"target": [0, 45, 107], "yaw": 2.6, "pitch": 0.45, "distance": 100})
     snap("designs/hanger_with_spacer_lock.sc", "images/spacer_lock.png",

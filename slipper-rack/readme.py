@@ -38,9 +38,8 @@ def main():
         tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
         gr = f"{v['grams']} g" + (f" (サポート {v['support_grams']} g)" if v and v["support_grams"] else "") if v else "-"
         lines.append(f"| `{k}` | {pose[k]} | {sup} | {tm} | {gr} |")
-    for k in ("tip_caps_30", "tip_caps_30_upright"):
-        if caps := sr["parts"].get(k):
-            lines.append(f"| `{k}` (左右一組) | 穴を上に向ける | なし | {caps['minutes']} 分 | {caps['grams']} g |")
+    if caps := sr["parts"].get("tip_caps_30"):
+        lines.append(f"| `tip_caps_30` (左右一組) | 穴を上に向ける | なし | {caps['minutes']} 分 | {caps['grams']} g |")
     if clip := sr["parts"].get("lift_clip"):
         lines.append(f"| `lift_clip` (PETG) | 側面を下にする | なし | {clip['minutes']} 分 | {clip['grams']} g |")
     for k, pose_label in (("spacer_lock", "溝のふたを下にする"), ("spacer_key", "上面を下にする")):
@@ -94,9 +93,6 @@ def main():
 はめ合いのきつさと、スリッパの回転を抑える効果は実物で確認する。
 
 [キャップ左右一組]({app('tip_caps_30')}) · [10° 版に装着した状態]({app('rack_tilted_10_caps')})
-
-`tip_caps_30_upright` は同じ張り出し量と差し込み穴で、横腕を縦 10 mm × 前後 8 mm にした比較用モデル。横腕は元の試作より前後に 4 mm 薄く、縦に 7 mm 高い。
-[縦長の横腕のキャップ]({app('tip_caps_30_upright')}) · [10° 版への装着状態]({app('rack_tilted_10_caps_upright')})
 
 ## 掛け方
 
