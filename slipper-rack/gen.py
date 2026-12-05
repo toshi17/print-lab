@@ -68,6 +68,7 @@ P = dict(
     toe_up=4.0,         # 爪の先から、掛けたスリッパの上端まで
     stack_margin=10.0,
     # 繋ぎ
+    short_link_reduction=35.0, # 最上段の繋ぎを短くする量（段間には使わない）
     link_r=10.0,    # 繋ぎの四角い背板の角の丸み
     # タオル掛けの下の段のバー
     bar_gap=65.0,   # 旧当ての先端 (61 mm) + 実物で空いていた約 4 mm
@@ -115,6 +116,11 @@ def link_hp(p):
     pitch = max(p["insert_clear"] + p["hook_top"] - p["hook_bottom"], p["slipper_len"] + p["stack_margin"])
     return pitch - 2*p["gap"] - p["rack_hp"], pitch
 
+def link_plate_height(kind, p):
+    height, _ = link_hp(p)
+    return height - p["short_link_reduction"] if kind == "link_short" else height
+
+
 def tab_top(p): return p["gap"] + p["pin_z"] + (p["neck_d"] + p["clr"]*2)/2 + 6  # 背板上端からタブ上端まで
 
 def hanger_geom(p):
@@ -136,12 +142,17 @@ def piece(kind, z0=0.0, p=P, tag=""):
     if kind == "spacer":
         return spacer(z0, p, lambda s: f"{tag}{s}")
     t, c = p["t"], []
-    hp = {"hanger": lambda: hanger_geom(p)["top"], "link": lambda: link_hp(p)[0], "rack": lambda: p["rack_hp"]}[kind]()
+    hp = {
+        "hanger": lambda: hanger_geom(p)["top"],
+        "rack": lambda: p["rack_hp"],
+        "link": lambda: link_plate_height(kind, p),
+        "link_short": lambda: link_plate_height(kind, p),
+    }[kind]()
     n = lambda s: f"{tag}{s}"
     body = n(kind.capitalize())
     W = p["plate_w"]
     c.append(dict(command="sketch.create", params=dict(plane="XZ", name=n("PlateSketch"))))
-    if kind == "link":
+    if kind in ("link", "link_short"):
         # 繋ぎ: 角を丸めた四角
         c += [dict(command="sketch.line", params=dict(points=[[-W/2, -z0], [W/2, -z0], [W/2, -(z0+hp)], [-W/2, -(z0+hp)]], closed=True))]
         c += [dict(command="sketch.fillet", params=dict(a=a_, b=b_, radius=p["link_r"])) for a_, b_ in (("l1", "l2"), ("l2", "l3"), ("l3", "l4"), ("l4", "l1"))]
@@ -225,7 +236,7 @@ def tab(kind, z0, hp, p, n, body):
     # 連結タブ: 背板の上の方から前に出て、上の部品の背板の前に立ち上がる
     ty0, ty1 = t + p["clr"], t + p["clr"] + t
     top = z0 + hp + tab_top(p)
-    hj = z0 + hp - (p["link_tab_drop"] if kind == "link" else p["tab_drop"])
+    hj = z0 + hp - (p["link_tab_drop"] if kind in ("link", "link_short") else p["tab_drop"])
     hb = hj - (ty1 - t)
     prof = [[0, hb], [t, hb], [ty1, hj], [ty1, top], [ty0, top], [ty0, z0+hp+1], [t, z0+hp+1], [t, hj+0.01], [0, hj+0.01]]
     c += [dict(command="sketch.create", params=dict(plane="YZ", name=n("TabSketch"))),
@@ -303,14 +314,15 @@ def handle_proxy(z_bar_bot, p, tag="H_"):
               dict(command="solid.box", params=dict(length=12, width=y0, height=hh, corner=[85, 0, z], operation="new", body_name=f"{tag}{nm}LegR"))]
     return c
 
-def layout(p=P, racks=2):
+def layout(p=P, racks=2, *, short_top=False):
     """下のバーの下端を基準に、各部品の下端の高さを返す: [(kind, tag, z0), ...]。
     hanger → link → rack → link → rack …"""
-    lh, pitch = link_hp(p)
+    lh, _ = link_hp(p)
+    top_link = "link_short" if short_top else "link"
     z = -hanger_geom(p)["lower_bot"]
     out = [("hanger", "A_", z), ("spacer", "A_", z)]
-    z -= lh + p["gap"]
-    out.append(("link", "LA_", z))
+    z -= link_plate_height(top_link, p) + p["gap"]
+    out.append((top_link, "LA_", z))
     z -= p["rack_hp"] + p["gap"]
     for i in range(racks):
         out.append(("rack", f"R{i}_", z))
@@ -320,14 +332,14 @@ def layout(p=P, racks=2):
             z -= p["rack_hp"] + p["gap"]
     return out
 
-def first_prong(p=P):
+def first_prong(p=P, *, short_top=False):
     """下のバーの下端から 1 段目の爪の先まで (下向きを正)。"""
-    z0 = [z for k, t, z in layout(p, 1) if k == "rack"][0]
+    z0 = [z for k, t, z in layout(p, 1, short_top=short_top) if k == "rack"][0]
     return -(z0 + p["hook_top"])
 
-def stack(p=P, racks=2):
+def stack(p=P, racks=2, *, short_top=False):
     cmds = []
-    for kind, tag, z0 in layout(p, racks):
+    for kind, tag, z0 in layout(p, racks, short_top=short_top):
         cmds += piece(kind, z0, p, tag)
     return cmds
 
@@ -350,7 +362,7 @@ def check_params(p):
         raise SystemExit("the two L-shaped keyholes are too close (raise pin_x)")
     if p["insert_clear"] < p["toe_box"] + p["toe_up"] + 5:
         raise SystemExit("insert_clear must leave room for the toe box above the prong")
-    if not p["sole_front_of_bar"] and first_prong(p) < p["insert_clear"]:
+    if not p["sole_front_of_bar"] and first_prong(p, short_top=True) < p["insert_clear"]:
         raise SystemExit("the first prong is too close under the lower bar to hang a slipper")
     if p["lip"] > p["upper_h"] + p["bar_clr"]:
         raise SystemExit("the lip reaches below the upper bar and blocks the way the spacer slides in")
@@ -374,8 +386,8 @@ def print_pose(kind, p=P):
         return [dict(command="solid.move", params=dict(bodies=[body], axis=[1, 0, 0], angle="180 deg", origin=[0, 0, 0],
                                                          translate=[BED/2, BED/2 + (y0 + y1)/2, h["s1"]]))]
     depth = {"hanger": max(p["upper_gap"] + p["upper_d"] + p["upper_depth_clr"] + 5, p["bar_gap"] - p["bar_clr"]),
-             "rack": p["t"] + sole_gap(p) + p["hook_t"], "link": pin_front(p)}[kind]
-    height = {"hanger": hanger_geom(p)["top"], "rack": p["rack_hp"] + tab_top(p), "link": link_hp(p)[0] + tab_top(p)}[kind]
+             "rack": p["t"] + sole_gap(p) + p["hook_t"], "link": pin_front(p), "link_short": pin_front(p)}[kind]
+    height = {"hanger": hanger_geom(p)["top"], "rack": p["rack_hp"] + tab_top(p), "link": link_plate_height("link", p) + tab_top(p), "link_short": link_plate_height("link_short", p) + tab_top(p)}[kind]
     lay_down = kind == "hanger" or (kind == "rack" and p["rack_build"] == "X")
     if lay_down:   # 回した後: X は 0..height、Y は 0..depth、Z は -W/2..W/2
         return [dict(command="solid.move", params=dict(bodies=[body], axis=[0, 1, 0], angle="90 deg", origin=[0, 0, 0],
@@ -384,16 +396,17 @@ def print_pose(kind, p=P):
 
 if __name__ == "__main__":
     out = sys.argv[1]
-    for k in ("hanger", "spacer", "rack", "link"):
+    for k in ("hanger", "spacer", "rack", "link", "link_short"):
         json.dump(script(print_pose(k)), open(f"{out}/{k}_print.json", "w"), indent=1)
     check_params(P)
-    heights = {"hanger": hanger_geom(P)["top"], "rack": P["rack_hp"] + tab_top(P), "link": link_hp(P)[0] + tab_top(P)}
+    heights = {"hanger": hanger_geom(P)["top"], "rack": P["rack_hp"] + tab_top(P), "link": link_plate_height("link", P) + tab_top(P), "link_short": link_plate_height("link_short", P) + tab_top(P)}
     too_tall = {k: v for k, v in heights.items() if v > MAX_PART}
     if too_tall:
         raise SystemExit(f"parts taller than {MAX_PART} mm: {too_tall}")
-    for k in ("hanger", "spacer", "rack", "link"):
+    for k in ("hanger", "spacer", "rack", "link", "link_short"):
         json.dump(script(piece(k)), open(f"{out}/{k}.json", "w"), indent=1)
     json.dump(script(stack() + handle_proxy(0, P)), open(f"{out}/assembly.json", "w"), indent=1)
+    json.dump(script(stack(short_top=True) + handle_proxy(0, P)), open(f"{out}/assembly_short.json", "w"), indent=1)
     lh, pitch = link_hp(P)
     ztop = hanger_geom(P)["top"]
     first = -first_prong(P)

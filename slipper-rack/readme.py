@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, link_hp, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
+from gen import P, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 PAIRS = 2       # 掛ける段の数 (バーの下は床まで十分に空いている)
@@ -18,9 +18,9 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     p = P
     lh, pitch = link_hp(p)
-    vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link")}
+    vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link", "link_short")}
     hg = hanger_geom(p)
-    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p)}
+    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p), "link_short": link_plate_height("link_short", p) + tab_top(p)}
     first = p["bar_h"] + first_prong(p)                       # 下のバーの上端から 1 段目の爪の先
     bottom = lambda n: first + (n - 1) * pitch - p["toe_up"] + p["slipper_len"]
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
@@ -30,9 +30,9 @@ def main():
     srows, sF = strength.rows()
     strength_table = "\n".join(f"| {n} | {s:.1f} MPa | {st:.1f} MPa | {st/s:.1f} 倍 |" for n, s, st, note in srows)
     sr = json.load(open("print/slice_result.json")) if os.path.exists("print/slice_result.json") else {"parts": {}}
-    pose = {"hanger": "横に寝かせる", "spacer": "溝のふたを下にする", "rack": "横に寝かせる" if p["rack_build"] == "X" else "立てる", "link": "立てる"}
+    pose = {"hanger": "横に寝かせる", "spacer": "溝のふたを下にする", "rack": "横に寝かせる" if p["rack_build"] == "X" else "立てる", "link": "立てる", "link_short": "立てる"}
     lines = ["| 部品 | 向き | サポート | 印刷時間 | フィラメント |", "|---|---|---|---|---|"]
-    for k in ("hanger", "spacer", "rack", "link"):
+    for k in ("hanger", "spacer", "rack", "link", "link_short"):
         v = sr["parts"].get(k)
         sup = "ツリー (自動)" if v and v["support"] else "なし"
         tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
@@ -52,7 +52,9 @@ def main():
 [全体]({app('assembly')}) ·
 [バー用フック]({app('hanger')}) ·
 [ラック]({app('rack')}) ·
-[繋ぎ]({app('link')})
+[繋ぎ]({app('link')}) ·
+[短い繋ぎ]({app('link_short')}) ·
+[短い繋ぎで組んだ全体]({app('assembly_short')})
 
 ## 部品
 
@@ -62,8 +64,12 @@ def main():
 {row('spacer', '当て', 'フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける')}
 {row('rack', 'ラック', 'スリッパ 1 足を掛ける')}
 {row('link', '繋ぎ', 'フックと 1 段目の間、ラックの間を空ける')}
+{row('link_short', '短い繋ぎ', 'フックの直下に使い、1 段目を高くする')}
 
 組み方: `hanger` (+ `spacer`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
+
+1 段目を高くしたいときは、`hanger` の直下だけ `link_short` に交換する。標準より {p['short_link_reduction']:g} mm 短く、
+下のバーの下端から 1 段目の爪の先までが {first_prong(p, short_top=True):.0f} mm になる。段間には標準の `link` を使い、段の間隔は {cm(pitch)} を確保する。
 
 ## 掛け方
 

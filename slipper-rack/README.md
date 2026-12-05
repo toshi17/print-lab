@@ -11,7 +11,9 @@
 [全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly.sc) ·
 [バー用フック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger.sc) ·
 [ラック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack.sc) ·
-[繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink.sc)
+[繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink.sc) ·
+[短い繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink_short.sc) ·
+[短い繋ぎで組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_short.sc)
 
 ## 部品
 
@@ -21,8 +23,12 @@
 | <img src="images/spacer.png" width="160"> | `spacer` 当て | 17.0 mm | 43.4 cm³ (約 54 g) | フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける |
 | <img src="images/rack.png" width="160"> | `rack` ラック | 167.8 mm | 75.6 cm³ (約 94 g) | スリッパ 1 足を掛ける |
 | <img src="images/link.png" width="160"> | `link` 繋ぎ | 168.8 mm | 45.8 cm³ (約 57 g) | フックと 1 段目の間、ラックの間を空ける |
+| <img src="images/link_short.png" width="160"> | `link_short` 短い繋ぎ | 133.8 mm | 36.3 cm³ (約 45 g) | フックの直下に使い、1 段目を高くする |
 
 組み方: `hanger` (+ `spacer`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
+
+1 段目を高くしたいときは、`hanger` の直下だけ `link_short` に交換する。標準より 35 mm 短く、
+下のバーの下端から 1 段目の爪の先までが 177 mm になる。段間には標準の `link` を使い、段の間隔は 28.5 cm を確保する。
 
 ## 掛け方
 
@@ -99,6 +105,7 @@
 | `spacer` | 溝のふたを下にする | なし | 0 時間 20 分 | 16.3 g |
 | `rack` | 横に寝かせる | ツリー (自動) | 2 時間 7 分 | 51.6 g (サポート 8.3 g) |
 | `link` | 立てる | なし | 1 時間 40 分 | 31.0 g |
+| `link_short` | 立てる | なし | 1 時間 21 分 | 24.8 g |
 
 改訂したフックと当てのはまり具合は、実物での確認が必要。
 

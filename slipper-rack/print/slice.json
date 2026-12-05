@@ -9,5 +9,6 @@
  "rack": {
   "support": true
  },
- "link": {}
+ "link": {},
+ "link_short": {}
 }

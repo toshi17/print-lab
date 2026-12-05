@@ -54,19 +54,19 @@ def run(cmds):
     r = d[-1] if isinstance(d, list) else d["results"][-1]
     return r["interferences"]
 
-def main(racks=2):
+def main(racks=2, *, short_top=False):
     parts = []
-    for kind, tag, z0 in layout(P, racks):
+    for kind, tag, z0 in layout(P, racks, short_top=short_top):
         parts += piece(kind, z0, P, tag)
     parts += handle_proxy(0, P)
-    prongs = [(tag, z0 + P["hook_top"]) for kind, tag, z0 in layout(P, racks) if kind == "rack"]
+    prongs = [(tag, z0 + P["hook_top"]) for kind, tag, z0 in layout(P, racks, short_top=short_top) if kind == "rack"]
     bad = 0
     # 組んだだけ (スリッパなし)
     hits = run(parts)
     print(f"parts only: {'ok' if not hits else hits}")
     bad += len(hits)
     # 取り付け: hanger をタオル掛けの上からバーの裏に沿って下ろす途中 (当てなし)
-    lay = layout(P, racks)
+    lay = layout(P, racks, short_top=short_top)
     (hk, htag, hz), (sk, stag, sz) = lay[0], lay[1]
     for up in (120.0, 60.0, 20.0):
         hits = run(piece(hk, hz + up, P, htag) + handle_proxy(0, P))
@@ -117,4 +117,10 @@ def main(racks=2):
     return bad
 
 if __name__ == "__main__":
-    sys.exit(1 if main(int(sys.argv[1]) if len(sys.argv) > 1 else 2) else 0)
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("racks", type=int, nargs="?", default=2)
+    parser.add_argument("--short-top", action="store_true")
+    args = parser.parse_args()
+    sys.exit(1 if main(args.racks, short_top=args.short_top) else 0)
