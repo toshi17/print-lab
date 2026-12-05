@@ -75,7 +75,7 @@ def main(racks=2):
     # 当てを上下のバーの間から差し込み (壁から離した位置から寄せる途中)、レールにはめて下ろす途中
     lo, hi = spacer_window(P)
     hg = hanger_geom(P)
-    start = (hg["lower_top"] + (lo + hi) / 2) - hg["foot"]        # 当てを持ち上げる量 (差し込む高さ)
+    start = (hg["lower_top"] + (lo + hi) / 2) - hg["s0"]          # 当てを持ち上げる量 (差し込む高さ)
     for up, dy in ((start, 80.0), (start, 30.0), (start, 0.0), (start / 2, 0.0)):
         cmds = piece(hk, hz, P, htag) + piece(sk, sz + up, P, stag) + handle_proxy(0, P)
         if dy:

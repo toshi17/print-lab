@@ -5,7 +5,7 @@
    "params": {
     "length": 44.0,
     "width": 59.7,
-    "height": 21.0,
+    "height": 17.0,
     "corner": [
      -22.0,
      4.8,
@@ -14,24 +14,6 @@
     "operation": "new",
     "body_name": "Spacer",
     "name": "SpacerBlock"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "length": 44.0,
-    "width": 51.6,
-    "height": 16.01,
-    "corner": [
-     -22.0,
-     12.9,
-     20.799999999999997
-    ],
-    "operation": "join",
-    "targets": [
-     "Spacer"
-    ],
-    "name": "SpacerFoot"
    }
   },
   {
@@ -81,7 +63,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 20.0,
+    "distance": 16.0,
     "operation": "cut",
     "targets": [
      "Spacer"
@@ -96,7 +78,7 @@
      [
       0,
       64.5,
-      57.8
+      53.8
      ]
     ],
     "radius": 3,

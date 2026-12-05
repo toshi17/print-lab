@@ -20,7 +20,7 @@ def main():
     lh, pitch = link_hp(p)
     vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link")}
     hg = hanger_geom(p)
-    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["foot"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p)}
+    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p)}
     first = p["bar_h"] + first_prong(p)                       # 下のバーの上端から 1 段目の爪の先
     bottom = lambda n: first + (n - 1) * pitch - p["toe_up"] + p["slipper_len"]
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
@@ -92,8 +92,8 @@ def main():
 - 上のバーに上から掛けて、重さを支える。
 - 下のバーの裏に当て (`spacer`、壁から {cm(p['bar_gap'] - p['spacer_clear'])} まで届く塊) が入る。スリッパは壁から前に出ているので、
   その重さでラックの上が壁から離れようとし、フックの下を手前に引く。当てが下のバーの裏に当たってそれを止める。
-  実物に合わせて当てを既存のレールから {p['spacer_drop']:g} mm 下まで延ばし、バーの裏に {p['spacer_clear']:g} mm の差し込み余裕を残す。
-  下に延びる部分の背面には、ピンと連結タブが通る切り欠きがある。
+  レールの高さは実物の下のバーに合わせ、当てはバーの上下に各 {p['spacer_over']:g} mm ずつはみ出す。
+  バーの裏には {p['spacer_clear']:g} mm の差し込み余裕を残す。
 - 当ては別の部品にしている。フックの背板は上下のバーの裏を通るので、上のバーの裏の隙間 ({p['upper_gap']:.0f} mm) を通れない大きな当ては付けられない。
 - 付け方:
   1. フックをタオル掛けの上から、バーの裏に沿って下ろし、上のバーに掛ける。
@@ -136,7 +136,7 @@ def main():
 
 {print_table}
 
-改訂した当てのはまり具合は、実物での確認が必要。
+改訂したフックと当てのはまり具合は、実物での確認が必要。
 
 ## 強さの見積もり
 
