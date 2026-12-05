@@ -93,6 +93,7 @@ P = dict(
 )
 
 RACK_TILTED = dict(P, hook_back_tilt=5.0, tilted_hook_offset=2.0)
+RACK_TILTED_10 = dict(RACK_TILTED, hook_back_tilt=10.0)
 
 def pin_front(p):
     """ピンの頭の前面 (壁から)。スリッパの底はこの前を通る。"""
@@ -417,9 +418,10 @@ if __name__ == "__main__":
         json.dump(script(piece(k)), open(f"{out}/{k}.json", "w"), indent=1)
     json.dump(script(stack() + handle_proxy(0, P)), open(f"{out}/assembly.json", "w"), indent=1)
     json.dump(script(stack(short_top=True) + handle_proxy(0, P)), open(f"{out}/assembly_short.json", "w"), indent=1)
-    json.dump(script(piece("rack", p=RACK_TILTED)), open(f"{out}/rack_tilted.json", "w"), indent=1)
-    json.dump(script(print_pose("rack", RACK_TILTED)), open(f"{out}/rack_tilted_print.json", "w"), indent=1)
-    json.dump(script(stack(RACK_TILTED) + handle_proxy(0, P)), open(f"{out}/assembly_tilted.json", "w"), indent=1)
+    for suffix, params in (("tilted", RACK_TILTED), ("tilted_10", RACK_TILTED_10)):
+        json.dump(script(piece("rack", p=params)), open(f"{out}/rack_{suffix}.json", "w"), indent=1)
+        json.dump(script(print_pose("rack", params)), open(f"{out}/rack_{suffix}_print.json", "w"), indent=1)
+        json.dump(script(stack(params) + handle_proxy(0, P)), open(f"{out}/assembly_{suffix}.json", "w"), indent=1)
     lh, pitch = link_hp(P)
     ztop = hanger_geom(P)["top"]
     first = -first_prong(P)

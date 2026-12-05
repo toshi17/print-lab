@@ -13,5 +13,8 @@
  "link_short": {},
  "rack_tilted": {
   "support": true
+ },
+ "rack_tilted_10": {
+  "support": true
  }
 }

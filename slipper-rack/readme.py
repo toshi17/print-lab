@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, RACK_TILTED, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
+from gen import P, RACK_TILTED, RACK_TILTED_10, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 PAIRS = 2       # 掛ける段の数 (バーの下は床まで十分に空いている)
@@ -18,9 +18,9 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     p = P
     lh, pitch = link_hp(p)
-    vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link", "link_short", "rack_tilted")}
+    vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link", "link_short", "rack_tilted", "rack_tilted_10")}
     hg = hanger_geom(p)
-    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p), "link_short": link_plate_height("link_short", p) + tab_top(p), "rack_tilted": p["rack_hp"] + tab_top(p)}
+    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p), "link_short": link_plate_height("link_short", p) + tab_top(p), "rack_tilted": p["rack_hp"] + tab_top(p), "rack_tilted_10": p["rack_hp"] + tab_top(p)}
     first = p["bar_h"] + first_prong(p)                       # 下のバーの上端から 1 段目の爪の先
     bottom = lambda n: first + (n - 1) * pitch - p["toe_up"] + p["slipper_len"]
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
@@ -31,8 +31,9 @@ def main():
     strength_table = "\n".join(f"| {n} | {s:.1f} MPa | {st:.1f} MPa | {st/s:.1f} 倍 |" for n, s, st, note in srows)
     sr = json.load(open("print/slice_result.json")) if os.path.exists("print/slice_result.json") else {"parts": {}}
     pose = {"hanger": "横に寝かせる", "spacer": "溝のふたを下にする", "rack": "横に寝かせる" if p["rack_build"] == "X" else "立てる", "link": "立てる", "link_short": "立てる", "rack_tilted": "横に寝かせる" if p["rack_build"] == "X" else "立てる"}
+    pose["rack_tilted_10"] = pose["rack_tilted"]
     lines = ["| 部品 | 向き | サポート | 印刷時間 | フィラメント |", "|---|---|---|---|---|"]
-    for k in ("hanger", "spacer", "rack", "link", "link_short", "rack_tilted"):
+    for k in ("hanger", "spacer", "rack", "link", "link_short", "rack_tilted", "rack_tilted_10"):
         v = sr["parts"].get(k)
         sup = "ツリー (自動)" if v and v["support"] else "なし"
         tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
@@ -56,7 +57,9 @@ def main():
 [短い繋ぎ]({app('link_short')}) ·
 [短い繋ぎで組んだ全体]({app('assembly_short')}) ·
 [傾斜爪の試作]({app('rack_tilted')}) ·
-[傾斜爪の試作を組んだ全体]({app('assembly_tilted')})
+[傾斜爪の試作を組んだ全体]({app('assembly_tilted')}) ·
+[傾斜爪 10°]({app('rack_tilted_10')}) ·
+[傾斜爪 10°で組んだ全体]({app('assembly_tilted_10')})
 
 ## 部品
 
@@ -66,6 +69,7 @@ def main():
 {row('spacer', '当て', 'フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける')}
 {row('rack', 'ラック', 'スリッパ 1 足を掛ける')}
 {row('rack_tilted', '傾斜爪の試作', 'つま先を壁側に寄せて掛ける比較用ラック')}
+{row('rack_tilted_10', '傾斜爪 10°', '5°版と同じ連結部で傾きだけを増やした比較用ラック')}
 {row('link', '繋ぎ', 'フックと 1 段目の間、ラックの間を空ける')}
 {row('link_short', '短い繋ぎ', 'フックの直下に使い、1 段目を高くする')}
 
@@ -76,6 +80,8 @@ def main():
 
 `rack_tilted` は U 字フックを底の内側から壁側へ {RACK_TILTED['hook_back_tilt']:g}° 傾けた試作。差し込み時に連結タブを避けるため、U 字フックだけを 2 mm 手前に寄せ、標準に比べて爪先が約 4 mm 壁側へ寄る。
 標準の `rack` と入れ替えて使い、スリッパを少し壁側に傾けて差し込む。厚さ 50 mm の硬い底を模した CAD モデルでは、まっすぐ持ち上げる途中で爪への干渉が出る。掛け外しと回り込みへの効果は実物で比較する。
+
+`rack_tilted_10` は前後位置を 5° 版に合わせ、爪を壁側へ {RACK_TILTED_10['hook_back_tilt']:g}° 傾けた比較用モデル。爪先は標準より約 10 mm、5° 版より約 6 mm 壁に近い。
 
 ## 掛け方
 
