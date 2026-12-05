@@ -11,7 +11,7 @@ def snap(design, out, camera=None, view=None, w=600, h=640):
 
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    for k, z in (("hanger", 55), ("spacer", 55), ("rack", 85), ("rack_tilted", 85), ("rack_tilted_10", 85), ("link", 85), ("link_short", 67.5)):
+    for k, z in (("hanger", 55), ("rack", 85), ("rack_tilted_10", 85), ("link", 85), ("link_short", 67.5)):
         snap(f"designs/{k}.sc", f"images/{k}.png", camera={"target": [0, 15, z], "yaw": 2.5, "pitch": 0.35, "distance": 400})
     for k in ("tip_caps_30", "tip_caps_30_upright"):
         snap(f"designs/{k}.sc", f"images/{k}.png",

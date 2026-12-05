@@ -14,8 +14,6 @@
 [繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink.sc) ·
 [短い繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink_short.sc) ·
 [短い繋ぎで組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_short.sc) ·
-[傾斜爪の試作](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack_tilted.sc) ·
-[傾斜爪の試作を組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_tilted.sc) ·
 [傾斜爪 10°](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack_tilted_10.sc) ·
 [傾斜爪 10°で組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_tilted_10.sc)
 
@@ -24,29 +22,25 @@
 | | 部品 | 高さ | 体積 (PLA で中まで埋めた場合) | 役割 |
 |---|---|---|---|---|
 | <img src="images/hanger.png" width="160"> | `hanger` バー用フック | 120.8 mm | 67.0 cm³ (約 83 g) | 上のバーに掛ける。下のピンで繋ぎを吊る |
-| <img src="images/spacer.png" width="160"> | `spacer` 当て | 17.0 mm | 43.4 cm³ (約 54 g) | フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける |
+| <img src="images/spacer_lock.png" width="160"> | `spacer_lock` 当て | 24.2 mm | 45.9 cm³ (約 57 g) | フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける |
 | <img src="images/rack.png" width="160"> | `rack` ラック | 167.8 mm | 75.6 cm³ (約 94 g) | スリッパ 1 足を掛ける |
-| <img src="images/rack_tilted.png" width="160"> | `rack_tilted` 傾斜爪の試作 | 167.8 mm | 75.7 cm³ (約 94 g) | つま先を壁側に寄せて掛ける比較用ラック |
-| <img src="images/rack_tilted_10.png" width="160"> | `rack_tilted_10` 傾斜爪 10° | 167.8 mm | 75.7 cm³ (約 94 g) | 5°版と同じ連結部で傾きだけを増やした比較用ラック |
+| <img src="images/rack_tilted_10.png" width="160"> | `rack_tilted_10` 傾斜爪 10° | 167.8 mm | 75.7 cm³ (約 94 g) | 爪を壁側に傾けた比較用ラック |
 | <img src="images/link.png" width="160"> | `link` 繋ぎ | 168.8 mm | 45.8 cm³ (約 57 g) | フックと 1 段目の間、ラックの間を空ける |
 | <img src="images/link_short.png" width="160"> | `link_short` 短い繋ぎ | 133.8 mm | 36.3 cm³ (約 45 g) | フックの直下に使い、1 段目を高くする |
 
-組み方: `hanger` (+ `spacer`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
+組み方: `hanger` (+ `spacer_lock`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
 
 1 段目を高くしたいときは、`hanger` の直下だけ `link_short` に交換する。標準より 35 mm 短く、
 下のバーの下端から 1 段目の爪の先までが 177 mm になる。段間には標準の `link` を使い、段の間隔は 28.5 cm を確保する。
 
-`rack_tilted` は U 字フックを底の内側から壁側へ 5° 傾けた試作。差し込み時に連結タブを避けるため、U 字フックだけを 2 mm 手前に寄せ、標準に比べて爪先が約 4 mm 壁側へ寄る。
-標準の `rack` と入れ替えて使い、スリッパを少し壁側に傾けて差し込む。厚さ 50 mm の硬い底を模した CAD モデルでは、まっすぐ持ち上げる途中で爪への干渉が出る。掛け外しと回り込みへの効果は実物で比較する。
-
-`rack_tilted_10` は前後位置を 5° 版に合わせ、爪を壁側へ 10° 傾けた比較用モデル。爪先は標準より約 10 mm、5° 版より約 6 mm 壁に近い。
+`rack_tilted_10` は爪を壁側へ 10° 傾けた比較用モデル。爪先は標準より約 10 mm 壁に近い。掛け外しと回り込みへの効果は実物で比較する。
 
 ### 爪先の回り止めキャップ（試作）
 
 ![左右のキャップ](images/tip_caps_30.png)
 
 `tip_caps_30` は爪先にかぶせる左右一組のキャップ。左は左、右は右へ、爪の外縁から 30 mm 張り出す。
-標準、5° 版、10° 版の爪は幅 10 mm × 厚さ 8 mm で共通。
+標準と 10° 版の爪は幅 10 mm × 厚さ 8 mm で共通。
 キャップの差し込み穴は深さ 14 mm、横と前後のすき間は各面 0.15 mm。
 はめ合いのきつさと、スリッパの回転を抑える効果は実物で確認する。
 
@@ -80,16 +74,17 @@
 フックはタオル掛けの上下 2 本のバーで押さえる。
 
 - 上のバーに上から掛けて、重さを支える。
-- 下のバーの裏に当て (`spacer`、壁から 6.5 cm まで届く塊) が入る。スリッパは壁から前に出ているので、
+- 下のバーの裏に当て (`spacer_lock`、壁から 6.5 cm まで届く塊) が入る。スリッパは壁から前に出ているので、
   その重さでラックの上が壁から離れようとし、フックの下を手前に引く。当てが下のバーの裏に当たってそれを止める。
-  レールの高さは実物の下のバーに合わせ、当てはバーの上下に各 1 mm ずつはみ出す。
+  レールの高さは実物の下のバーに合わせ、当ての下側には横差しキー用の溝を設ける。
   バーの裏には 0.5 mm の差し込み余裕を残す。
 - 当ては別の部品にしている。フックの背板は上下のバーの裏を通るので、上のバーの裏の隙間 (25 mm) を通れない大きな当ては付けられない。
 - 付け方:
   1. フックをタオル掛けの上から、バーの裏に沿って下ろし、上のバーに掛ける。
-  2. 当てを上下のバーの間から、下のバーの上端より 0〜30 mm 上の高さで差し込み、壁に寄せる。
+  2. 当てを上下のバーの間から、当ての最下部が下のバーの上端より 約 7 mm 上に来る高さで差し込み、壁に寄せる。
   3. 当ての溝をフックの背板のレールに上からはめて、下ろす。溝は上がふさがっていて、レールの上端に乗って止まる。
-  4. 繋ぎ、ラックの順に掛ける。
+  4. 下のバーの抜け止めを使う場合は、横差しキーを取り付ける。
+  5. 繋ぎ、ラックの順に掛ける。
 - フックを上のバーまで伸ばすと、スリッパを掛ける空きをとって 175 mm を超えるので、フックと 1 段目のラックの間に繋ぎを 1 つ入れる。
 
 ### 上のバーの抜け止め（試作）
@@ -100,7 +95,7 @@
 設計上は、バーに乗った位置から約 1.4 mm 上がると止まる。
 A1 mini 用のスライス済みデータは Generic PETG を使用。クリップの保持力と着脱時のしなりは実物で確認する。
 
-1. `hanger` と `spacer` を取り付けてから、クリップの下の爪を上段バーの下に差し込む。
+1. `hanger` と `spacer_lock` を取り付けてから、クリップの下の爪を上段バーの下に差し込む。
 2. クリップの上端を手前に引きながら持ち上げ、上の爪が `hanger` の天面を越えたら手を離す。
 3. 外すときは上端を手前に引いて上の爪を外し、下へ抜く。
 
@@ -157,11 +152,9 @@ A1 mini 用のスライス済みデータは Generic PETG を使用。クリッ�
 | 部品 | 向き | サポート | 印刷時間 | フィラメント |
 |---|---|---|---|---|
 | `hanger` | 横に寝かせる | なし | 0 時間 57 分 | 35.0 g |
-| `spacer` | 溝のふたを下にする | なし | 0 時間 20 分 | 16.3 g |
 | `rack` | 横に寝かせる | ツリー (自動) | 2 時間 7 分 | 51.6 g (サポート 8.3 g) |
 | `link` | 立てる | なし | 1 時間 40 分 | 31.0 g |
 | `link_short` | 立てる | なし | 1 時間 21 分 | 24.8 g |
-| `rack_tilted` | 横に寝かせる | ツリー (自動) | 2 時間 5 分 | 50.7 g (サポート 8.2 g) |
 | `rack_tilted_10` | 横に寝かせる | ツリー (自動) | 2 時間 4 分 | 50.2 g (サポート 8.2 g) |
 | `tip_caps_30` (左右一組) | 穴を上に向ける | なし | 14 分 | 5.4 g |
 | `tip_caps_30_upright` (左右一組) | 穴を上に向ける | なし | 14 分 | 6.0 g |

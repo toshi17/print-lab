@@ -8,7 +8,7 @@
 使い方: python3 check.py   (solidcraft-cli が要る)"""
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, RACK_TILTED, piece, script, handle_proxy, layout, sole_back, sole_gap, spacer_window, hanger_geom
+from gen import P, RACK_TILTED_10, piece, script, handle_proxy, layout, sole_back, sole_gap, spacer_window, spacer_lock_bottom, hanger_geom
 
 SOLE_T = P["sole_t"]               # 底の厚さ (冬用)
 LENGTH = P["slipper_len"]          # スリッパの長さ (26cm 用)
@@ -82,7 +82,7 @@ def main(racks=2, *, short_top=False, p=P):
     # 当てを上下のバーの間から差し込み (壁から離した位置から寄せる途中)、レールにはめて下ろす途中
     lo, hi = spacer_window(P)
     hg = hanger_geom(P)
-    start = (hg["lower_top"] + (lo + hi) / 2) - hg["s0"]          # 当てを持ち上げる量 (差し込む高さ)
+    start = (hg["lower_top"] + (lo + hi) / 2) - spacer_lock_bottom(P)          # 当てを持ち上げる量 (差し込む高さ)
     for up, dy in ((start, 80.0), (start, 30.0), (start, 0.0), (start / 2, 0.0)):
         cmds = piece(hk, hz, P, htag) + piece(sk, sz + up, P, stag) + handle_proxy(0, P)
         if dy:
@@ -129,6 +129,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("racks", type=int, nargs="?", default=2)
     parser.add_argument("--short-top", action="store_true")
-    parser.add_argument("--tilted", action="store_true")
+    parser.add_argument("--tilted", action="store_true", help="check the 10-degree rack")
     args = parser.parse_args()
-    sys.exit(1 if main(args.racks, short_top=args.short_top, p=RACK_TILTED if args.tilted else P) else 0)
+    sys.exit(1 if main(args.racks, short_top=args.short_top, p=RACK_TILTED_10 if args.tilted else P) else 0)

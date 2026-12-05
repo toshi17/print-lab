@@ -9,12 +9,6 @@
    "support_grams": 0.0,
    "support": false
   },
-  "spacer": {
-   "minutes": 20,
-   "grams": 16.3,
-   "support_grams": 0.0,
-   "support": false
-  },
   "rack": {
    "minutes": 127,
    "grams": 51.6,
@@ -32,12 +26,6 @@
    "grams": 24.8,
    "support_grams": 0.0,
    "support": false
-  },
-  "rack_tilted": {
-   "minutes": 125,
-   "grams": 50.7,
-   "support_grams": 8.2,
-   "support": true
   },
   "rack_tilted_10": {
    "minutes": 124,

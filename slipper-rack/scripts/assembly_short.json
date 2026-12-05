@@ -399,6 +399,57 @@
    }
   },
   {
+   "command": "solid.box",
+   "params": {
+    "length": 44.0,
+    "width": 15.5,
+    "height": 7.35,
+    "corner": [
+     -22.0,
+     49.0,
+     -8.25
+    ],
+    "operation": "join",
+    "targets": [
+     "A_Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 46.0,
+    "width": 7.0,
+    "height": 6.5,
+    "corner": [
+     -23.0,
+     54.75,
+     -5.25
+    ],
+    "operation": "cut",
+    "targets": [
+     "A_Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 46.0,
+    "width": 4.25,
+    "height": 4.0,
+    "corner": [
+     -23.0,
+     61.25,
+     -2.75
+    ],
+    "operation": "cut",
+    "targets": [
+     "A_Spacer"
+    ]
+   }
+  },
+  {
    "command": "sketch.create",
    "params": {
     "plane": "XZ",

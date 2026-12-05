@@ -10,7 +10,7 @@
 部品: hanger = 洗面所のタオル掛けに掛けるフック、rack = スリッパ 1 足を掛けるラック、link = 繋ぎ。
 組み方: hanger → link → rack → link → rack …
 
-hanger はタオル掛けの上下 2 本のバーで押さえる。上のバーに上から掛けて重さを支え、下のバーの裏には当て (spacer) を入れる。
+hanger はタオル掛けの上下 2 本のバーで押さえる。上のバーに上から掛けて重さを支え、下のバーの裏には当て (spacer_lock) を入れる。
 スリッパは壁から前に出ているので、その重さでラックの上が壁から離れようとし、hanger の下を手前に引く。
 当てが下のバーの裏に当たってそれを止める。当てが受けるのは縦の面なので、hanger が少し浮いても効く。
 当ては別の部品にする。hanger の背板は両方のバーの裏を通るので、上のバーの裏 (25mm) を通れない大きな当ては付けられない。
@@ -92,8 +92,7 @@ P = dict(
     lip=14.0,       # 上のバーの前に下ろす返しの長さ。バーの下端より下に出すと、当てを差し込む通り道をふさぐ
 )
 
-RACK_TILTED = dict(P, hook_back_tilt=5.0, tilted_hook_offset=2.0)
-RACK_TILTED_10 = dict(RACK_TILTED, hook_back_tilt=10.0)
+RACK_TILTED_10 = dict(P, hook_back_tilt=10.0, tilted_hook_offset=2.0)
 
 def pin_front(p):
     """ピンの頭の前面 (壁から)。スリッパの底はこの前を通る。"""
@@ -217,7 +216,7 @@ def rail(za, zb, p, n, body, name):
             dict(command="sketch.finish", params={}),
             dict(command="solid.extrude", params=dict(distance=zb - za, operation="join", targets=[body], name=n(name)))]
 
-def spacer(z0, p, n, *, key_slot=False):
+def spacer(z0, p, n):
     """下のバーの裏に入る当て。背板のレールに上からはめる。溝は下が開き、上はふさがっている。
     hanger の下端を z0 とした高さで置く (取り付けた位置)。"""
     h = hanger_geom(p)
@@ -232,8 +231,7 @@ def spacer(z0, p, n, *, key_slot=False):
           dict(command="sketch.finish", params={}),
           dict(command="solid.extrude", params=dict(distance=(zb - p["spacer_roof"]) - (za - 1), operation="cut", targets=[body], name=n("Slot")))]
     c.append(dict(command="solid.fillet", params=dict(edges=[[0, y1, zb]], radius=3, name=n("SpacerRound"))))
-    if key_slot:
-        c += spacer_key_slot(z0, p, body)
+    c += spacer_key_slot(z0, p, body)
     return c
 
 def tab(kind, z0, hp, p, n, body):
@@ -422,11 +420,15 @@ def spacer_key_geom(z0, p):
     return top, front - 9.5, front - 3, front, p["bar_gap"] + p["bar_d"]/2
 
 
+def spacer_lock_bottom(p):
+    return spacer_key_geom(0, p)[0] - 6 - SPACER_KEY_CLEAR - 3
+
+
 def spacer_key_slot(z0, p, body):
     top, back, step, front, _ = spacer_key_geom(z0, p)
     w, clr = p["spacer_w"], SPACER_KEY_CLEAR
     # 溝の下に 3 mm の受けを残す。壁側のタブを避けるため当ての前端だけを延ばす。
-    foot_bottom = top - 6 - clr - 3
+    foot_bottom = z0 + spacer_lock_bottom(p)
     foot_back = back - 6
     return [
         dict(command="solid.box", params=dict(
@@ -523,9 +525,10 @@ def stack(p=P, racks=2, *, short_top=False):
 def spacer_window(p):
     """当てを差し込む高さの範囲 (当ての下端、下のバーの上端から): (レールの上端を越える高さ, 上のバーの下をくぐれる上限)。"""
     h = hanger_geom(p)
+    bottom = spacer_lock_bottom(p)
     rail_top = h["s1"] - p["spacer_roof"]
-    return (max(0.0, rail_top - h["lower_top"]),
-            h["upper_bot"] - (h["s1"] - h["s0"]) - h["lower_top"])
+    return (max(0.0, rail_top - (h["s0"] - bottom) - h["lower_top"]),
+            h["upper_bot"] - (h["s1"] - bottom) - h["lower_top"])
 
 def check_params(p):
     half = p["pin_x"] + p["slide"] + p["hole_d"]/2 + 3     # L 字の溝の一番外 + 壁 3mm
@@ -573,21 +576,23 @@ def print_pose(kind, p=P):
 
 if __name__ == "__main__":
     out = sys.argv[1]
-    for k in ("hanger", "spacer", "rack", "link", "link_short"):
+    for k in ("hanger", "rack", "link", "link_short"):
         json.dump(script(print_pose(k)), open(f"{out}/{k}_print.json", "w"), indent=1)
     check_params(P)
     heights = {"hanger": hanger_geom(P)["top"], "rack": P["rack_hp"] + tab_top(P), "link": link_plate_height("link", P) + tab_top(P), "link_short": link_plate_height("link_short", P) + tab_top(P)}
     too_tall = {k: v for k, v in heights.items() if v > MAX_PART}
     if too_tall:
         raise SystemExit(f"parts taller than {MAX_PART} mm: {too_tall}")
-    for k in ("hanger", "spacer", "rack", "link", "link_short"):
+    for k in ("hanger", "rack", "link", "link_short"):
         json.dump(script(piece(k)), open(f"{out}/{k}.json", "w"), indent=1)
     json.dump(script(stack() + handle_proxy(0, P)), open(f"{out}/assembly.json", "w"), indent=1)
     json.dump(script(stack(short_top=True) + handle_proxy(0, P)), open(f"{out}/assembly_short.json", "w"), indent=1)
-    for suffix, params in (("tilted", RACK_TILTED), ("tilted_10", RACK_TILTED_10)):
-        json.dump(script(piece("rack", p=params)), open(f"{out}/rack_{suffix}.json", "w"), indent=1)
-        json.dump(script(print_pose("rack", params)), open(f"{out}/rack_{suffix}_print.json", "w"), indent=1)
-        json.dump(script(stack(params) + handle_proxy(0, P)), open(f"{out}/assembly_{suffix}.json", "w"), indent=1)
+    for name, commands in (
+        ("rack_tilted_10", piece("rack", p=RACK_TILTED_10)),
+        ("rack_tilted_10_print", print_pose("rack", RACK_TILTED_10)),
+        ("assembly_tilted_10", stack(RACK_TILTED_10) + handle_proxy(0, P)),
+    ):
+        json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
     caps_print = [dict(command="solid.move", params=dict(
         bodies=["TipCapLeft", "TipCapRight"], axis=[1, 0, 0], angle="180 deg",
         translate=[BED/2, BED/2, TIP_CAP_HEIGHT]))]
@@ -614,7 +619,7 @@ if __name__ == "__main__":
     key_print = [dict(command="solid.move", params=dict(
         bodies=["SpacerKey"], axis=[1, 0, 0], angle="180 deg",
         translate=[BED/2, BED/2 + (key_back + key_reach)/2, key_top]))]
-    lock = spacer(0, P, str, key_slot=True)
+    lock = spacer(0, P, str)
     lock_print = print_pose("spacer")
     key = spacer_key()
     kit_print = lock + key + lock_print + key_print + [
@@ -628,7 +633,7 @@ if __name__ == "__main__":
         ("spacer_lock_kit_print", kit_print),
         ("spacer_key_print", key_print),
         ("hanger_with_spacer_lock", piece("hanger", clip_hanger_z)
-         + spacer(clip_hanger_z, P, str, key_slot=True) + spacer_key(clip_hanger_z) + handle_proxy(0, P)
+         + spacer(clip_hanger_z, P, str) + spacer_key(clip_hanger_z) + handle_proxy(0, P)
          + [dict(command="appearance.assign", params=dict(bodies=["SpacerKey"], color="#dc783d"))]),
     ):
         json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)

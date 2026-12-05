@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, LIFT_CLIP_PLAY, LIFT_CLIP_TOP_CLEAR, SPACER_KEY_PLAY, SPACER_KEY_CLEAR, RACK_TILTED, RACK_TILTED_10, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
+from gen import P, LIFT_CLIP_PLAY, LIFT_CLIP_TOP_CLEAR, SPACER_KEY_PLAY, SPACER_KEY_CLEAR, RACK_TILTED_10, spacer_lock_bottom, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 PAIRS = 2       # 掛ける段の数 (バーの下は床まで十分に空いている)
@@ -18,9 +18,9 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     p = P
     lh, pitch = link_hp(p)
-    vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link", "link_short", "rack_tilted", "rack_tilted_10")}
+    vol = {k: volume(k) for k in ("hanger", "spacer_lock", "rack", "link", "link_short", "rack_tilted_10")}
     hg = hanger_geom(p)
-    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p), "link_short": link_plate_height("link_short", p) + tab_top(p), "rack_tilted": p["rack_hp"] + tab_top(p), "rack_tilted_10": p["rack_hp"] + tab_top(p)}
+    h = {"hanger": hg["top"], "spacer_lock": hg["s1"] - spacer_lock_bottom(p), "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p), "link_short": link_plate_height("link_short", p) + tab_top(p), "rack_tilted_10": p["rack_hp"] + tab_top(p)}
     first = p["bar_h"] + first_prong(p)                       # 下のバーの上端から 1 段目の爪の先
     bottom = lambda n: first + (n - 1) * pitch - p["toe_up"] + p["slipper_len"]
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
@@ -30,10 +30,9 @@ def main():
     srows, sF = strength.rows()
     strength_table = "\n".join(f"| {n} | {s:.1f} MPa | {st:.1f} MPa | {st/s:.1f} 倍 |" for n, s, st, note in srows)
     sr = json.load(open("print/slice_result.json")) if os.path.exists("print/slice_result.json") else {"parts": {}}
-    pose = {"hanger": "横に寝かせる", "spacer": "溝のふたを下にする", "rack": "横に寝かせる" if p["rack_build"] == "X" else "立てる", "link": "立てる", "link_short": "立てる", "rack_tilted": "横に寝かせる" if p["rack_build"] == "X" else "立てる"}
-    pose["rack_tilted_10"] = pose["rack_tilted"]
+    pose = {"hanger": "横に寝かせる", "rack": "横に寝かせる" if p["rack_build"] == "X" else "立てる", "link": "立てる", "link_short": "立てる", "rack_tilted_10": "横に寝かせる" if p["rack_build"] == "X" else "立てる"}
     lines = ["| 部品 | 向き | サポート | 印刷時間 | フィラメント |", "|---|---|---|---|---|"]
-    for k in ("hanger", "spacer", "rack", "link", "link_short", "rack_tilted", "rack_tilted_10"):
+    for k in ("hanger", "rack", "link", "link_short", "rack_tilted_10"):
         v = sr["parts"].get(k)
         sup = "ツリー (自動)" if v and v["support"] else "なし"
         tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
@@ -64,8 +63,6 @@ def main():
 [繋ぎ]({app('link')}) ·
 [短い繋ぎ]({app('link_short')}) ·
 [短い繋ぎで組んだ全体]({app('assembly_short')}) ·
-[傾斜爪の試作]({app('rack_tilted')}) ·
-[傾斜爪の試作を組んだ全体]({app('assembly_tilted')}) ·
 [傾斜爪 10°]({app('rack_tilted_10')}) ·
 [傾斜爪 10°で組んだ全体]({app('assembly_tilted_10')})
 
@@ -74,29 +71,25 @@ def main():
 | | 部品 | 高さ | 体積 (PLA で中まで埋めた場合) | 役割 |
 |---|---|---|---|---|
 {row('hanger', 'バー用フック', '上のバーに掛ける。下のピンで繋ぎを吊る')}
-{row('spacer', '当て', 'フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける')}
+{row('spacer_lock', '当て', 'フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける')}
 {row('rack', 'ラック', 'スリッパ 1 足を掛ける')}
-{row('rack_tilted', '傾斜爪の試作', 'つま先を壁側に寄せて掛ける比較用ラック')}
-{row('rack_tilted_10', '傾斜爪 10°', '5°版と同じ連結部で傾きだけを増やした比較用ラック')}
+{row('rack_tilted_10', '傾斜爪 10°', '爪を壁側に傾けた比較用ラック')}
 {row('link', '繋ぎ', 'フックと 1 段目の間、ラックの間を空ける')}
 {row('link_short', '短い繋ぎ', 'フックの直下に使い、1 段目を高くする')}
 
-組み方: `hanger` (+ `spacer`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
+組み方: `hanger` (+ `spacer_lock`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
 
 1 段目を高くしたいときは、`hanger` の直下だけ `link_short` に交換する。標準より {p['short_link_reduction']:g} mm 短く、
 下のバーの下端から 1 段目の爪の先までが {first_prong(p, short_top=True):.0f} mm になる。段間には標準の `link` を使い、段の間隔は {cm(pitch)} を確保する。
 
-`rack_tilted` は U 字フックを底の内側から壁側へ {RACK_TILTED['hook_back_tilt']:g}° 傾けた試作。差し込み時に連結タブを避けるため、U 字フックだけを 2 mm 手前に寄せ、標準に比べて爪先が約 4 mm 壁側へ寄る。
-標準の `rack` と入れ替えて使い、スリッパを少し壁側に傾けて差し込む。厚さ 50 mm の硬い底を模した CAD モデルでは、まっすぐ持ち上げる途中で爪への干渉が出る。掛け外しと回り込みへの効果は実物で比較する。
-
-`rack_tilted_10` は前後位置を 5° 版に合わせ、爪を壁側へ {RACK_TILTED_10['hook_back_tilt']:g}° 傾けた比較用モデル。爪先は標準より約 10 mm、5° 版より約 6 mm 壁に近い。
+`rack_tilted_10` は爪を壁側へ {RACK_TILTED_10['hook_back_tilt']:g}° 傾けた比較用モデル。爪先は標準より約 10 mm 壁に近い。掛け外しと回り込みへの効果は実物で比較する。
 
 ### 爪先の回り止めキャップ（試作）
 
 ![左右のキャップ](images/tip_caps_30.png)
 
 `tip_caps_30` は爪先にかぶせる左右一組のキャップ。左は左、右は右へ、爪の外縁から {TIP_CAP_OVERHANG:g} mm 張り出す。
-標準、5° 版、10° 版の爪は幅 {p['rod_w']:g} mm × 厚さ {p['hook_t']:g} mm で共通。
+標準と 10° 版の爪は幅 {p['rod_w']:g} mm × 厚さ {p['hook_t']:g} mm で共通。
 キャップの差し込み穴は深さ {TIP_CAP_DEPTH:g} mm、横と前後のすき間は各面 {TIP_CAP_CLEARANCE:g} mm。
 はめ合いのきつさと、スリッパの回転を抑える効果は実物で確認する。
 
@@ -130,16 +123,17 @@ def main():
 フックはタオル掛けの上下 2 本のバーで押さえる。
 
 - 上のバーに上から掛けて、重さを支える。
-- 下のバーの裏に当て (`spacer`、壁から {cm(p['bar_gap'] - p['spacer_clear'])} まで届く塊) が入る。スリッパは壁から前に出ているので、
+- 下のバーの裏に当て (`spacer_lock`、壁から {cm(p['bar_gap'] - p['spacer_clear'])} まで届く塊) が入る。スリッパは壁から前に出ているので、
   その重さでラックの上が壁から離れようとし、フックの下を手前に引く。当てが下のバーの裏に当たってそれを止める。
-  レールの高さは実物の下のバーに合わせ、当てはバーの上下に各 {p['spacer_over']:g} mm ずつはみ出す。
+  レールの高さは実物の下のバーに合わせ、当ての下側には横差しキー用の溝を設ける。
   バーの裏には {p['spacer_clear']:g} mm の差し込み余裕を残す。
 - 当ては別の部品にしている。フックの背板は上下のバーの裏を通るので、上のバーの裏の隙間 ({p['upper_gap']:.0f} mm) を通れない大きな当ては付けられない。
 - 付け方:
   1. フックをタオル掛けの上から、バーの裏に沿って下ろし、上のバーに掛ける。
-  2. 当てを上下のバーの間から、下のバーの上端より {spacer_window(p)[0]:.0f}〜{spacer_window(p)[1]:.0f} mm 上の高さで差し込み、壁に寄せる。
+  2. 当てを上下のバーの間から、当ての最下部が下のバーの上端より 約 7 mm 上に来る高さで差し込み、壁に寄せる。
   3. 当ての溝をフックの背板のレールに上からはめて、下ろす。溝は上がふさがっていて、レールの上端に乗って止まる。
-  4. 繋ぎ、ラックの順に掛ける。
+  4. 下のバーの抜け止めを使う場合は、横差しキーを取り付ける。
+  5. 繋ぎ、ラックの順に掛ける。
 - フックを上のバーまで伸ばすと、スリッパを掛ける空きをとって 175 mm を超えるので、フックと 1 段目のラックの間に繋ぎを 1 つ入れる。
 
 ### 上のバーの抜け止め（試作）
@@ -150,7 +144,7 @@ def main():
 設計上は、バーに乗った位置から約 {LIFT_CLIP_PLAY + LIFT_CLIP_TOP_CLEAR:g} mm 上がると止まる。
 A1 mini 用のスライス済みデータは Generic PETG を使用。クリップの保持力と着脱時のしなりは実物で確認する。
 
-1. `hanger` と `spacer` を取り付けてから、クリップの下の爪を上段バーの下に差し込む。
+1. `hanger` と `spacer_lock` を取り付けてから、クリップの下の爪を上段バーの下に差し込む。
 2. クリップの上端を手前に引きながら持ち上げ、上の爪が `hanger` の天面を越えたら手を離す。
 3. 外すときは上端を手前に引いて上の爪を外し、下へ抜く。
 
