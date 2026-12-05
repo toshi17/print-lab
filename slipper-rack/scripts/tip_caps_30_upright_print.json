@@ -1,0 +1,24 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TipCapLeft",
+     "TipCapRight"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "translate": [
+     90.0,
+     90.0,
+     16.0
+    ]
+   }
+  }
+ ]
+}

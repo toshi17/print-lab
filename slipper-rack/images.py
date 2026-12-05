@@ -13,8 +13,9 @@ def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     for k, z in (("hanger", 55), ("spacer", 55), ("rack", 85), ("rack_tilted", 85), ("rack_tilted_10", 85), ("link", 85), ("link_short", 67.5)):
         snap(f"designs/{k}.sc", f"images/{k}.png", camera={"target": [0, 15, z], "yaw": 2.5, "pitch": 0.35, "distance": 400})
-    snap("designs/tip_caps_30.sc", "images/tip_caps_30.png",
-         camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
+    for k in ("tip_caps_30", "tip_caps_30_upright"):
+        snap(f"designs/{k}.sc", f"images/{k}.png",
+             camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
     # 全体: バー、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形
     c = stack(P, 2) + handle_proxy(0, P)
     prongs = [z + P["hook_top"] for k, t, z in layout(P, 2) if k == "rack"]
