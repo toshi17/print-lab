@@ -18,6 +18,8 @@ def main():
              camera={"target": [0, 0, 8], "yaw": 2.6, "pitch": 0.45, "distance": 255})
     snap("designs/lift_clip.sc", "images/lift_clip.png",
          camera={"target": [0, 45, 107], "yaw": 2.6, "pitch": 0.45, "distance": 100})
+    snap("designs/hanger_with_spacer_lock.sc", "images/spacer_lock.png",
+         camera={"target": [0, 48, 6], "yaw": 0.9, "pitch": -0.25, "distance": 245})
     # 全体: バー、フック、ラック、繋ぎ、ラックと、両方の段のスリッパの代わりの形
     c = stack(P, 2) + handle_proxy(0, P)
     prongs = [z + P["hook_top"] for k, t, z in layout(P, 2) if k == "rack"]

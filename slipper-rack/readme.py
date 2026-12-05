@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, LIFT_CLIP_PLAY, LIFT_CLIP_TOP_CLEAR, RACK_TILTED, RACK_TILTED_10, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
+from gen import P, LIFT_CLIP_PLAY, LIFT_CLIP_TOP_CLEAR, SPACER_KEY_PLAY, SPACER_KEY_CLEAR, RACK_TILTED, RACK_TILTED_10, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 PAIRS = 2       # 掛ける段の数 (バーの下は床まで十分に空いている)
@@ -44,6 +44,9 @@ def main():
             lines.append(f"| `{k}` (左右一組) | 穴を上に向ける | なし | {caps['minutes']} 分 | {caps['grams']} g |")
     if clip := sr["parts"].get("lift_clip"):
         lines.append(f"| `lift_clip` (PETG) | 側面を下にする | なし | {clip['minutes']} 分 | {clip['grams']} g |")
+    for k, pose_label in (("spacer_lock", "溝のふたを下にする"), ("spacer_key", "上面を下にする")):
+        if part := sr["parts"].get(k):
+            lines.append(f"| `{k}` | {pose_label} | なし | {part['minutes']} 分 | {part['grams']} g |")
     print_table = "\n".join(lines)
     text = f"""# スリッパラック
 
@@ -152,6 +155,20 @@ A1 mini 用のスライス済みデータは Generic PETG を使用。クリッ�
 3. 外すときは上端を手前に引いて上の爪を外し、下へ抜く。
 
 [抜け止めクリップのモデル]({app('lift_clip')}) · [上段バーに装着した状態]({app('hanger_with_lift_clip')})
+
+### 下のバーの抜け止め（差し替え用）
+
+![下段バーの抜け止めを取り付けた状態](images/spacer_lock.png)
+
+既存の `hanger` のレールに `spacer_lock` を付け、PETG の `spacer_key` を正面から見て右側から横に差し込む。
+キーの先が下段バーの下面まで届き、ラックを持ち上げるとキーがバーに当たる。バーに乗った状態からの設計上の遊びは約 {SPACER_KEY_PLAY + SPACER_KEY_CLEAR:g} mm。
+キーは溝で上下と前後を押さえ、左側に出るばね爪と右側のつまみで横を止める。
+
+1. `hanger` をバーに掛けて奥まで下ろす。キーを入れる前に、`spacer_lock` のいちばん下が下段バーの上端より約 7 mm 上に来る高さで手前から差し込み、レールに沿って下ろす。
+2. 右のつまみを押し、先端のばね爪が左まで抜けるところまで横に差し込む。
+3. 外すときは左のばね爪を手前に押しながら、右のつまみを引いてキーを抜く。保持力と着脱時のしなりは実物で確認する。
+
+[溝付きの当て]({app('spacer_lock')}) · [横差しキー]({app('spacer_key')}) · [下段バーに装着した状態]({app('hanger_with_spacer_lock')})
 
 ## 下のバーからの位置 (下のバーの上端から下へ)
 

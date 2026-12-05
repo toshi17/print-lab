@@ -1,0 +1,23 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "SpacerKey"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "180 deg",
+    "translate": [
+     90.0,
+     155.0,
+     38.8
+    ]
+   }
+  }
+ ]
+}

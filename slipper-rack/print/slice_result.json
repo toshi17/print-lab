@@ -62,6 +62,18 @@
    "grams": 2.1,
    "support_grams": 0.0,
    "support": false
+  },
+  "spacer_lock": {
+   "minutes": 26,
+   "grams": 18.4,
+   "support_grams": 0.0,
+   "support": false
+  },
+  "spacer_key": {
+   "minutes": 9,
+   "grams": 2.9,
+   "support_grams": 0.0,
+   "support": false
   }
  },
  "process_overrides": {

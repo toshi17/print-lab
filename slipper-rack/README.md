@@ -106,6 +106,20 @@ A1 mini 用のスライス済みデータは Generic PETG を使用。クリッ�
 
 [抜け止めクリップのモデル](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flift_clip.sc) · [上段バーに装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger_with_lift_clip.sc)
 
+### 下のバーの抜け止め（差し替え用）
+
+![下段バーの抜け止めを取り付けた状態](images/spacer_lock.png)
+
+既存の `hanger` のレールに `spacer_lock` を付け、PETG の `spacer_key` を正面から見て右側から横に差し込む。
+キーの先が下段バーの下面まで届き、ラックを持ち上げるとキーがバーに当たる。バーに乗った状態からの設計上の遊びは約 1.25 mm。
+キーは溝で上下と前後を押さえ、左側に出るばね爪と右側のつまみで横を止める。
+
+1. `hanger` をバーに掛けて奥まで下ろす。キーを入れる前に、`spacer_lock` のいちばん下が下段バーの上端より約 7 mm 上に来る高さで手前から差し込み、レールに沿って下ろす。
+2. 右のつまみを押し、先端のばね爪が左まで抜けるところまで横に差し込む。
+3. 外すときは左のばね爪を手前に押しながら、右のつまみを引いてキーを抜く。保持力と着脱時のしなりは実物で確認する。
+
+[溝付きの当て](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fspacer_lock.sc) · [横差しキー](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fspacer_key.sc) · [下段バーに装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger_with_spacer_lock.sc)
+
 ## 下のバーからの位置 (下のバーの上端から下へ)
 
 | | 1 足 | 2 足 |
@@ -150,6 +164,8 @@ A1 mini 用のスライス済みデータは Generic PETG を使用。クリッ�
 | `tip_caps_30` (左右一組) | 穴を上に向ける | なし | 14 分 | 5.4 g |
 | `tip_caps_30_upright` (左右一組) | 穴を上に向ける | なし | 14 分 | 6.0 g |
 | `lift_clip` (PETG) | 側面を下にする | なし | 19 分 | 2.1 g |
+| `spacer_lock` | 溝のふたを下にする | なし | 26 分 | 18.4 g |
+| `spacer_key` | 上面を下にする | なし | 9 分 | 2.9 g |
 
 改訂したフックと当てのはまり具合は、実物での確認が必要。
 

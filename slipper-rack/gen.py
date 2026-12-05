@@ -217,7 +217,7 @@ def rail(za, zb, p, n, body, name):
             dict(command="sketch.finish", params={}),
             dict(command="solid.extrude", params=dict(distance=zb - za, operation="join", targets=[body], name=n(name)))]
 
-def spacer(z0, p, n):
+def spacer(z0, p, n, *, key_slot=False):
     """下のバーの裏に入る当て。背板のレールに上からはめる。溝は下が開き、上はふさがっている。
     hanger の下端を z0 とした高さで置く (取り付けた位置)。"""
     h = hanger_geom(p)
@@ -232,6 +232,8 @@ def spacer(z0, p, n):
           dict(command="sketch.finish", params={}),
           dict(command="solid.extrude", params=dict(distance=(zb - p["spacer_roof"]) - (za - 1), operation="cut", targets=[body], name=n("Slot")))]
     c.append(dict(command="solid.fillet", params=dict(edges=[[0, y1, zb]], radius=3, name=n("SpacerRound"))))
+    if key_slot:
+        c += spacer_key_slot(z0, p, body)
     return c
 
 def tab(kind, z0, hp, p, n, body):
@@ -408,6 +410,74 @@ def lift_clip(p=P, *, z0=0.0, flexed=False):
     ]
 
 
+SPACER_KEY_PLAY = 1.0
+SPACER_KEY_CLEAR = 0.25
+
+
+def spacer_key_geom(z0, p):
+    """キー上面の高さと、断面の奥・段差・当て前面・バー中央の Y 座標。"""
+    h = hanger_geom(p)
+    front = p["bar_gap"] - p["spacer_clear"]
+    top = z0 + h["lower_bot"] + p["bar_clr"] - SPACER_KEY_PLAY
+    return top, front - 9.5, front - 3, front, p["bar_gap"] + p["bar_d"]/2
+
+
+def spacer_key_slot(z0, p, body):
+    top, back, step, front, _ = spacer_key_geom(z0, p)
+    w, clr = p["spacer_w"], SPACER_KEY_CLEAR
+    # 溝の下に 3 mm の受けを残す。壁側のタブを避けるため当ての前端だけを延ばす。
+    foot_bottom = top - 6 - clr - 3
+    foot_back = back - 6
+    return [
+        dict(command="solid.box", params=dict(
+            length=w, width=front - foot_back, height=z0 + hanger_geom(p)["s0"] - foot_bottom + 0.1,
+            corner=[-w/2, foot_back, foot_bottom], operation="join", targets=[body])),
+        dict(command="solid.box", params=dict(
+            length=w + 2, width=step - back + 2*clr, height=6 + 2*clr,
+            corner=[-w/2 - 1, back - clr, top - 6 - clr], operation="cut", targets=[body])),
+        dict(command="solid.box", params=dict(
+            length=w + 2, width=front - step + clr + 1, height=3.5 + 2*clr,
+            corner=[-w/2 - 1, step - clr, top - 3.5 - clr], operation="cut", targets=[body])),
+    ]
+
+
+def spacer_key(z0=0.0, p=P, *, shift=0.0, flexed=False):
+    """右から差し込むキー。先端のばね爪が反対側に出ると横抜けを止める。"""
+    top, back, step, front, reach = spacer_key_geom(z0, p)
+    edge = p["spacer_w"]/2
+    x0, handle = -edge - 4, edge + 0.25
+    left = x0 + shift
+    name = "SpacerKey"
+    cmds = [
+        dict(command="solid.box", params=dict(
+            length=handle - x0 + 0.1, width=step - back, height=6,
+            corner=[left, back, top - 6], operation="new", body_name=name)),
+        dict(command="solid.box", params=dict(
+            length=handle - x0 + 0.1, width=front - step + 0.1, height=3.5,
+            corner=[left, step - 0.1, top - 3.5], operation="join", targets=[name])),
+        dict(command="solid.box", params=dict(
+            length=24, width=reach - front + 0.1, height=3.5,
+            corner=[shift - 12, front - 0.1, top - 3.5], operation="join", targets=[name])),
+        dict(command="solid.box", params=dict(
+            length=9, width=front - back + 2, height=6,
+            corner=[handle + shift, back - 1, top - 6], operation="join", targets=[name])),
+    ]
+    if not flexed:
+        # 先端からは斜面で入り、抜く向きには肩が当ての左側に当たる。
+        cmds += [
+            dict(command="sketch.create", params=dict(plane="XY", offset=str(top - 5.5))),
+            dict(command="sketch.line", params=dict(points=[
+                [left + 0.2, back + 0.15], [-edge - 0.4 + shift, back - 1.1],
+                [-edge - 0.4 + shift, back + 0.15]], closed=True)),
+            dict(command="sketch.finish", params={}),
+            dict(command="solid.extrude", params=dict(distance=5, operation="join", targets=[name])),
+        ]
+    cmds.append(dict(command="solid.box", params=dict(
+        length=16, width=1.3, height=8,
+        corner=[left - 1, back + 1.65, top - 7], operation="cut", targets=[name])))
+    return cmds
+
+
 def script(cmds): return {"commands": cmds}
 
 def handle_proxy(z_bar_bot, p, tag="H_"):
@@ -538,6 +608,20 @@ if __name__ == "__main__":
         ("lift_clip", lift_clip()),
         ("lift_clip_print", clip_print),
         ("hanger_with_lift_clip", piece("hanger", clip_hanger_z) + lift_clip(z0=clip_hanger_z) + handle_proxy(0, P)),
+    ):
+        json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
+    key_top, key_back, _, _, key_reach = spacer_key_geom(0, P)
+    key_print = [dict(command="solid.move", params=dict(
+        bodies=["SpacerKey"], axis=[1, 0, 0], angle="180 deg",
+        translate=[BED/2, BED/2 + (key_back + key_reach)/2, key_top]))]
+    for name, commands in (
+        ("spacer_lock", spacer(0, P, str, key_slot=True)),
+        ("spacer_lock_print", print_pose("spacer")),
+        ("spacer_key", spacer_key()),
+        ("spacer_key_print", key_print),
+        ("hanger_with_spacer_lock", piece("hanger", clip_hanger_z)
+         + spacer(clip_hanger_z, P, str, key_slot=True) + spacer_key(clip_hanger_z) + handle_proxy(0, P)
+         + [dict(command="appearance.assign", params=dict(bodies=["SpacerKey"], color="#dc783d"))]),
     ):
         json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
     lh, pitch = link_hp(P)
