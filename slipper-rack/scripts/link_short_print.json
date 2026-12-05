@@ -1,0 +1,17 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Link_short"
+    ],
+    "translate": [
+     90.0,
+     83.7,
+     0
+    ]
+   }
+  }
+ ]
+}

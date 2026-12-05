@@ -5,9 +5,17 @@
   }
  },
  "hanger": {},
- "spacer": {},
  "rack": {
   "support": true
  },
- "link": {}
+ "link": {},
+ "link_short": {},
+ "rack_tilted_10": {
+  "support": true
+ },
+ "tip_caps_30": {},
+ "spacer_lock": {},
+ "spacer_key": {
+  "filament": "Generic PETG @BBL A1M"
+ }
 }

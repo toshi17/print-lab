@@ -11,18 +11,40 @@
 [全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly.sc) ·
 [バー用フック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger.sc) ·
 [ラック](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack.sc) ·
-[繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink.sc)
+[繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink.sc) ·
+[短い繋ぎ](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Flink_short.sc) ·
+[短い繋ぎで組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_short.sc) ·
+[傾斜爪 10°](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack_tilted_10.sc) ·
+[傾斜爪 10°で組んだ全体](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fassembly_tilted_10.sc)
 
 ## 部品
 
 | | 部品 | 高さ | 体積 (PLA で中まで埋めた場合) | 役割 |
 |---|---|---|---|---|
-| <img src="images/hanger.png" width="160"> | `hanger` バー用フック | 106.8 mm | 62.8 cm³ (約 78 g) | 上のバーに掛ける。下のピンで繋ぎを吊る |
-| <img src="images/spacer.png" width="160"> | `spacer` 当て | 21.0 mm | 50.4 cm³ (約 62 g) | フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける |
+| <img src="images/hanger.png" width="160"> | `hanger` バー用フック | 120.8 mm | 67.0 cm³ (約 83 g) | 上のバーに掛ける。下のピンで繋ぎを吊る |
+| <img src="images/spacer_lock.png" width="160"> | `spacer_lock` 当て | 24.2 mm | 45.9 cm³ (約 57 g) | フックの背板のレールにはめて、下のバーの裏に入れる。ラックが前に倒れようとする力を受ける |
 | <img src="images/rack.png" width="160"> | `rack` ラック | 167.8 mm | 75.6 cm³ (約 94 g) | スリッパ 1 足を掛ける |
+| <img src="images/rack_tilted_10.png" width="160"> | `rack_tilted_10` 傾斜爪 10° | 167.8 mm | 75.7 cm³ (約 94 g) | 爪を壁側に傾けた比較用ラック |
 | <img src="images/link.png" width="160"> | `link` 繋ぎ | 168.8 mm | 45.8 cm³ (約 57 g) | フックと 1 段目の間、ラックの間を空ける |
+| <img src="images/link_short.png" width="160"> | `link_short` 短い繋ぎ | 133.8 mm | 36.3 cm³ (約 45 g) | フックの直下に使い、1 段目を高くする |
 
-組み方: `hanger` (+ `spacer`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
+組み方: `hanger` (+ `spacer_lock`) → `link` → `rack` → `link` → `rack` … (2 足なら link 2 つ、rack 2 つ)
+
+1 段目を高くしたいときは、`hanger` の直下だけ `link_short` に交換する。標準より 35 mm 短く、
+下のバーの下端から 1 段目の爪の先までが 177 mm になる。段間には標準の `link` を使い、段の間隔は 28.5 cm を確保する。
+
+`rack_tilted_10` は爪を壁側へ 10° 傾けた比較用モデル。爪先は標準より約 10 mm 壁に近い。掛け外しと回り込みへの効果は実物で比較する。
+
+### 爪先の回り止めキャップ（試作）
+
+![左右のキャップ](images/tip_caps_30.png)
+
+`tip_caps_30` は爪先にかぶせる左右一組のキャップ。左は左、右は右へ、爪の外縁から 30 mm 張り出す。
+標準と 10° 版の爪は幅 10 mm × 厚さ 8 mm で共通。
+キャップの差し込み穴は深さ 14 mm、横と前後のすき間は各面 0.15 mm。
+はめ合いのきつさと、スリッパの回転を抑える効果は実物で確認する。
+
+[キャップ左右一組](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Ftip_caps_30.sc) · [10° 版に装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack_tilted_10_caps.sc)
 
 ## 掛け方
 
@@ -32,8 +54,8 @@
 
 甲を爪にかぶせ終わるまでは、足裏が背板と U の間にあってスリッパを傾けられない。
 そのため、爪の先の上に、つま先から甲の入り口までの長さ (15.0 cm) と余裕の空きが要る。
-1 段目は、下のバーの下端から爪の先までを 21.4 cm 空けて、バーが通り道にかからないようにしている
-(下のバーは壁から 8.3 cm 前まで出ているので、足裏をバーの前に通すとラックが深くなる)。
+1 段目は、下のバーの下端から爪の先までを 21.2 cm 空けて、バーが通り道にかからないようにしている
+(下のバーは壁から 8.5 cm 前まで出ているので、足裏をバーの前に通すとラックが深くなる)。
 2 段目より下は上のラックの U が通り道にかかるので、爪の先から上のラックの U の底まで 16.0 cm 以上空けている。
 
 上下のスリッパは重ねられない。上の段の足裏は U の後ろで押さえられていて、下の段の甲の前に逃げられないため。
@@ -49,24 +71,42 @@
 フックはタオル掛けの上下 2 本のバーで押さえる。
 
 - 上のバーに上から掛けて、重さを支える。
-- 下のバーの裏に当て (`spacer`、壁から 6.1 cm まで届く塊) が入る。スリッパは壁から前に出ているので、
+- 下のバーの裏に当て (`spacer_lock`、壁から 6.5 cm まで届く塊) が入る。スリッパは壁から前に出ているので、
   その重さでラックの上が壁から離れようとし、フックの下を手前に引く。当てが下のバーの裏に当たってそれを止める。
-  当てが受けるのは縦の面なので、フックが少し浮いても効く (重さに頼らない)。
+  レールの高さは実物の下のバーに合わせ、当ての下側には横差しキー用の溝を設ける。
+  バーの裏には 0.5 mm の差し込み余裕を残す。
 - 当ては別の部品にしている。フックの背板は上下のバーの裏を通るので、上のバーの裏の隙間 (25 mm) を通れない大きな当ては付けられない。
 - 付け方:
   1. フックをタオル掛けの上から、バーの裏に沿って下ろし、上のバーに掛ける。
-  2. 当てを上下のバーの間から、下のバーの上端より 1〜10 mm 上の高さで差し込み、壁に寄せる。
+  2. 当てを上下のバーの間から、当ての最下部が下のバーの上端より 約 7 mm 上に来る高さで差し込み、壁に寄せる。
   3. 当ての溝をフックの背板のレールに上からはめて、下ろす。溝は上がふさがっていて、レールの上端に乗って止まる。
-  4. 繋ぎ、ラックの順に掛ける。
+  4. 下のバーの抜け止めを使う場合は、横差しキーを取り付ける。
+  5. 繋ぎ、ラックの順に掛ける。
 - フックを上のバーまで伸ばすと、スリッパを掛ける空きをとって 175 mm を超えるので、フックと 1 段目のラックの間に繋ぎを 1 つ入れる。
+
+### 下のバーの抜け止め（差し替え用）
+
+![下段バーの抜け止めを取り付けた状態](images/spacer_lock.png)
+
+既存の `hanger` のレールに `spacer_lock` を付け、PETG の `spacer_key` を正面から見て右側から横に差し込む。
+キーの先が下段バーの下面まで届き、ラックを持ち上げるとキーがバーに当たる。バーに乗った状態からの設計上の遊びは約 1.25 mm。
+キーは溝で上下と前後を押さえ、左側に出るばね爪と右側のつまみで横を止める。
+
+1. `hanger` をバーに掛けて奥まで下ろす。キーを入れる前に、`spacer_lock` のいちばん下が下段バーの上端より約 7 mm 上に来る高さで手前から差し込み、レールに沿って下ろす。
+2. 右のつまみを押し、先端のばね爪が左まで抜けるところまで横に差し込む。
+3. 外すときは左のばね爪を手前に押しながら、右のつまみを引いてキーを抜く。保持力と着脱時のしなりは実物で確認する。
+
+[溝付きの当て](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fspacer_lock.sc) · [横差しキー](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fspacer_key.sc) · [下段バーに装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger_with_spacer_lock.sc)
+
+[2 部品を同じプレートに並べた 3MF](print/spacer_lock_kit.3mf) では、`Spacer` に PLA、`SpacerKey` に PETG を割り当ててスライスする。
 
 ## 下のバーからの位置 (下のバーの上端から下へ)
 
 | | 1 足 | 2 足 |
 |---|---|---|
-| 1 段目の爪の先 | 22.9 cm | 22.9 cm |
-| 2 段目の爪の先 | | 51.4 cm |
-| 一番下のスリッパの下端 | 50.0 cm | 78.5 cm |
+| 1 段目の爪の先 | 22.7 cm | 22.7 cm |
+| 2 段目の爪の先 | | 51.2 cm |
+| 一番下のスリッパの下端 | 49.8 cm | 78.3 cm |
 
 フックの上端は上のバーの上端から 0.7 cm 上に出る。
 
@@ -74,12 +114,13 @@
 
 | 項目 | 値 | パラメータ (`gen.py`) |
 |---|---|---|
-| 下のバー: 裏と壁の隙間 / 太さ / 高さ | 63 / 20 / 15 mm (測った値) | `bar_gap`, `bar_d`, `bar_h` |
+| 下のバー: 裏と壁の隙間 / 太さ / 高さ | 65 / 20 / 15 mm (奥行きは実物の隙間から推定) | `bar_gap`, `bar_d`, `bar_h` |
 | 上のバー: 裏と壁の隙間 / 太さ / 高さ | 25 / 19 / 14 mm (測った値) | `upper_gap`, `upper_d`, `upper_h` |
-| 下のバーの上端から上のバーの上端まで | 45 mm (測った値) | `upper_rise` |
-| バーの周りの余裕 | 2 mm (断面が完全な四角ではなく、誤差もあるため) | `bar_clr` |
+| 下のバーの上端から上のバーの上端まで | 61 mm (実物での上下のずれから推定) | `upper_rise` |
+| 上のバーを挟む前後の余裕 | 片側 1 mm、合計 2 mm (フック内寸 21 mm) | `upper_depth_clr` |
+| 上のバーの天井側の余裕 | 2 mm | `bar_clr` |
 | つま先から甲の入り口まで | 150 mm (冬用スリッパで測った値) | `toe_box` |
-| 下のバーの下端から 1 段目の爪の先まで | 214 mm (160 mm 以上要る) | 繋ぎの長さで決まる |
+| 下のバーの下端から 1 段目の爪の先まで | 212 mm (160 mm 以上要る) | 繋ぎの長さで決まる |
 | 2 段目より下: 爪の先から上のラックの U の底まで | 160 mm 以上 | `insert_clear` |
 | スリッパの長さ / 上下のスリッパの間 | 275 mm / 10 mm | `slipper_len`, `stack_margin` |
 | スリッパの底の厚さ | 50 mm (冬用で測った値) | `sole_t` |
@@ -93,12 +134,16 @@
 
 | 部品 | 向き | サポート | 印刷時間 | フィラメント |
 |---|---|---|---|---|
-| `hanger` | 横に寝かせる | なし | 0 時間 56 分 | 32.6 g |
-| `spacer` | 溝のふたを下にする | なし | 0 時間 23 分 | 17.8 g |
+| `hanger` | 横に寝かせる | なし | 0 時間 57 分 | 35.0 g |
 | `rack` | 横に寝かせる | ツリー (自動) | 2 時間 7 分 | 51.6 g (サポート 8.3 g) |
 | `link` | 立てる | なし | 1 時間 40 分 | 31.0 g |
+| `link_short` | 立てる | なし | 1 時間 21 分 | 24.8 g |
+| `rack_tilted_10` | 横に寝かせる | ツリー (自動) | 2 時間 4 分 | 50.2 g (サポート 8.2 g) |
+| `tip_caps_30` (左右一組) | 穴を上に向ける | なし | 14 分 | 5.4 g |
+| `spacer_lock` | 溝のふたを下にする | なし | 26 分 | 18.4 g |
+| `spacer_key` | 上面を下にする | なし | 9 分 | 2.9 g |
 
-まだ実物で印刷していない。挟む隙間と、バーへのフックのはまり具合は 1 つ刷ってから合わせる。
+改訂したフックと当てのはまり具合は、実物での確認が必要。
 
 ## 強さの見積もり
 
@@ -115,8 +160,8 @@ PLA の強さは、層に沿う向き 40 MPa、層をはがす向き 15 MPa の�
 | ラックの背板の曲げ (軸の上) | 9.1 MPa | 20.0 MPa | 2.2 倍 |
 | ピンの首の曲げ (1 本) | 1.1 MPa | 20.0 MPa | 17.9 倍 |
 | キーホールの溝の上 (1 本) | 0.3 MPa | 20.0 MPa | 73.4 倍 |
-| フックの天井 (上のバーの上) | 1.6 MPa | 20.0 MPa | 12.8 倍 |
-| フックの背板の曲げ | 1.9 MPa | 20.0 MPa | 10.8 倍 |
+| フックの天井 (上のバーの上) | 1.4 MPa | 20.0 MPa | 14.0 倍 |
+| フックの背板の曲げ | 1.7 MPa | 20.0 MPa | 11.5 倍 |
 | 片側だけ掛けたときのピンの首 | 4.1 MPa | 20.0 MPa | 4.9 倍 |
 | 片側だけ掛けたときの溝の壁 | 1.0 MPa | 20.0 MPa | 19.8 倍 |
 

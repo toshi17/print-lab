@@ -4,8 +4,8 @@
    "command": "solid.box",
    "params": {
     "length": 44.0,
-    "width": 56.2,
-    "height": 21.0,
+    "width": 59.7,
+    "height": 17.0,
     "corner": [
      -22.0,
      4.8,
@@ -63,7 +63,7 @@
   {
    "command": "solid.extrude",
    "params": {
-    "distance": 20.0,
+    "distance": 16.0,
     "operation": "cut",
     "targets": [
      "Spacer"
@@ -77,12 +77,63 @@
     "edges": [
      [
       0,
-      61.0,
-      57.8
+      64.5,
+      53.8
      ]
     ],
     "radius": 3,
     "name": "SpacerRound"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 44.0,
+    "width": 15.5,
+    "height": 7.35,
+    "corner": [
+     -22.0,
+     49.0,
+     29.549999999999997
+    ],
+    "operation": "join",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 46.0,
+    "width": 7.0,
+    "height": 6.5,
+    "corner": [
+     -23.0,
+     54.75,
+     32.55
+    ],
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 46.0,
+    "width": 4.25,
+    "height": 4.0,
+    "corner": [
+     -23.0,
+     61.25,
+     35.05
+    ],
+    "operation": "cut",
+    "targets": [
+     "Spacer"
+    ]
    }
   }
  ]
