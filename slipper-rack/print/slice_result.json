@@ -44,6 +44,12 @@
    "grams": 50.2,
    "support_grams": 8.2,
    "support": true
+  },
+  "tip_caps_30": {
+   "minutes": 14,
+   "grams": 5.4,
+   "support_grams": 0.0,
+   "support": false
   }
  },
  "process_overrides": {

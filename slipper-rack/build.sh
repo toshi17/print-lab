@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 gen.py scripts
-for part in hanger spacer rack link link_short rack_tilted rack_tilted_10; do
+for part in hanger spacer rack link link_short rack_tilted rack_tilted_10 tip_caps_30; do
   solidcraft-cli run "scripts/$part.json" --save "designs/$part.sc" --out "print/$part.step" --quiet
   # 印刷用の 3MF は刷る向きで書き出す (hanger と rack は横に寝かせる: gen.py の print_pose)
   solidcraft-cli run "scripts/${part}_print.json" --in "designs/$part.sc" --out "print/$part.3mf" --quiet
@@ -13,6 +13,7 @@ solidcraft-cli run scripts/assembly.json --save designs/assembly.sc --quiet
 solidcraft-cli run scripts/assembly_short.json --save designs/assembly_short.sc --quiet
 solidcraft-cli run scripts/assembly_tilted.json --save designs/assembly_tilted.sc --quiet
 solidcraft-cli run scripts/assembly_tilted_10.json --save designs/assembly_tilted_10.sc --quiet
+solidcraft-cli run scripts/rack_tilted_10_caps.json --save designs/rack_tilted_10_caps.sc --quiet
 python3 strength.py   # 弱いところの余裕が 1.5 倍を切ったら止まる
 if command -v bambu-studio >/dev/null; then python3 ../tools/slice.py .; else echo "bambu-studio がないのでスライスは飛ばす"; fi
 python3 images.py

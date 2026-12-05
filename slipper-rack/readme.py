@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen import P, RACK_TILTED, RACK_TILTED_10, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
+from gen import P, RACK_TILTED, RACK_TILTED_10, TIP_CAP_OVERHANG, TIP_CAP_DEPTH, TIP_CAP_CLEARANCE, link_hp, link_plate_height, hanger_geom, tab_top, pin_front, sole_gap, sole_back, bar_front, first_prong, spacer_window
 
 RAW = "https://raw.githubusercontent.com/toshi17/print-lab/main/slipper-rack/designs"
 PAIRS = 2       # 掛ける段の数 (バーの下は床まで十分に空いている)
@@ -39,6 +39,9 @@ def main():
         tm = f"{v['minutes']//60} 時間 {v['minutes']%60} 分" if v else "-"
         gr = f"{v['grams']} g" + (f" (サポート {v['support_grams']} g)" if v and v["support_grams"] else "") if v else "-"
         lines.append(f"| `{k}` | {pose[k]} | {sup} | {tm} | {gr} |")
+    caps = sr["parts"].get("tip_caps_30")
+    if caps:
+        lines.append(f"| `tip_caps_30` (左右一組) | 穴を上に向ける | なし | {caps['minutes']} 分 | {caps['grams']} g |")
     print_table = "\n".join(lines)
     text = f"""# スリッパラック
 
@@ -82,6 +85,17 @@ def main():
 標準の `rack` と入れ替えて使い、スリッパを少し壁側に傾けて差し込む。厚さ 50 mm の硬い底を模した CAD モデルでは、まっすぐ持ち上げる途中で爪への干渉が出る。掛け外しと回り込みへの効果は実物で比較する。
 
 `rack_tilted_10` は前後位置を 5° 版に合わせ、爪を壁側へ {RACK_TILTED_10['hook_back_tilt']:g}° 傾けた比較用モデル。爪先は標準より約 10 mm、5° 版より約 6 mm 壁に近い。
+
+### 爪先の回り止めキャップ（試作）
+
+![左右のキャップ](images/tip_caps_30.png)
+
+`tip_caps_30` は爪先にかぶせる左右一組のキャップ。左は左、右は右へ、爪の外縁から {TIP_CAP_OVERHANG:g} mm 張り出す。
+標準、5° 版、10° 版の爪は幅 {p['rod_w']:g} mm × 厚さ {p['hook_t']:g} mm で共通。
+キャップの差し込み穴は深さ {TIP_CAP_DEPTH:g} mm、横と前後のすき間は各面 {TIP_CAP_CLEARANCE:g} mm。
+はめ合いのきつさと、スリッパの回転を抑える効果は実物で確認する。
+
+[キャップ左右一組]({app('tip_caps_30')}) · [10° 版に装着した状態]({app('rack_tilted_10_caps')})
 
 ## 掛け方
 

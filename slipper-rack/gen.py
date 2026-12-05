@@ -312,6 +312,60 @@ def u_hook(z0, p, n, body):
     c.append(dict(command="solid.combine", params=dict(target=body, tools=[n("HookBody"), n("DiscBody")], operation="join", name=n("JoinHook"))))
     return c
 
+TIP_CAP_OVERHANG = 30.0
+TIP_CAP_DEPTH = 14.0
+TIP_CAP_HEIGHT = 16.0
+TIP_CAP_CLEARANCE = 0.15  # 爪の各側のすき間 (mm)
+
+
+def tip_caps(p=RACK_TILTED_10, *, mounted=False, lift=0.0):
+    """左右の爪先に上からかぶせるキャップ。左右とも外側にだけ張り出す。"""
+    half_w, half_d = p["rod_w"] / 2, p["hook_t"] / 2
+    wall = 2.0
+    pocket_w = half_w + TIP_CAP_CLEARANCE
+    pocket_d = half_d + TIP_CAP_CLEARANCE
+    outer_w, outer_d = half_w + wall, half_d + wall
+    cmds = []
+    for side, sign in (("Left", -1), ("Right", 1)):
+        name = f"TipCap{side}"
+        x = sign * p["prong_x"]
+        inner = x - sign * outer_w
+        outer = x + sign * (half_w + TIP_CAP_OVERHANG)
+        x_min, x_max = sorted((inner, outer))
+        cmds.append(dict(command="solid.box", params=dict(
+            length=2 * outer_w, width=2 * outer_d, height=TIP_CAP_DEPTH,
+            corner=[x - outer_w, -outer_d, 0], operation="new", body_name=name)))
+        cmds += [
+            dict(command="sketch.create", params=dict(plane="XY", offset=str(TIP_CAP_DEPTH - 1))),
+            dict(command="sketch.line", params=dict(
+                points=[[x_min, -outer_d], [x_max, -outer_d], [x_max, outer_d], [x_min, outer_d]], closed=True)),
+        ]
+        cmds += [dict(command="sketch.fillet", params=dict(a=a, b=b, radius=2.5))
+                 for a, b in (("l1", "l2"), ("l2", "l3"), ("l3", "l4"), ("l4", "l1"))]
+        cmds += [
+            dict(command="sketch.finish", params={}),
+            dict(command="solid.extrude", params=dict(
+                distance=TIP_CAP_HEIGHT - TIP_CAP_DEPTH + 1, operation="join", targets=[name])),
+            dict(command="solid.box", params=dict(
+                length=2 * pocket_w, width=2 * pocket_d, height=TIP_CAP_DEPTH + 1,
+                corner=[x - pocket_w, -pocket_d, -1], operation="cut", targets=[name])),
+        ]
+        if mounted:
+            hook_y = p["t"] + sole_gap(p)
+            seat = p["hook_top"] - TIP_CAP_DEPTH + 0.25 + lift
+            cmds.append(dict(command="solid.move", params=dict(
+                bodies=[name], translate=[0, hook_y + half_d, seat])))
+            if angle := p.get("hook_back_tilt", 0):
+                cmds += [
+                    dict(command="solid.move", params=dict(
+                        bodies=[name], axis=[1, 0, 0], angle=f"{angle} deg",
+                        origin=[0, hook_y, p["hook_bottom"] + p["rod_w"]])),
+                    dict(command="solid.move", params=dict(
+                        bodies=[name], translate=[0, p["tilted_hook_offset"], 0])),
+                ]
+    return cmds
+
+
 def script(cmds): return {"commands": cmds}
 
 def handle_proxy(z_bar_bot, p, tag="H_"):
@@ -422,6 +476,15 @@ if __name__ == "__main__":
         json.dump(script(piece("rack", p=params)), open(f"{out}/rack_{suffix}.json", "w"), indent=1)
         json.dump(script(print_pose("rack", params)), open(f"{out}/rack_{suffix}_print.json", "w"), indent=1)
         json.dump(script(stack(params) + handle_proxy(0, P)), open(f"{out}/assembly_{suffix}.json", "w"), indent=1)
+    caps_print = [dict(command="solid.move", params=dict(
+        bodies=["TipCapLeft", "TipCapRight"], axis=[1, 0, 0], angle="180 deg",
+        translate=[BED/2, BED/2, TIP_CAP_HEIGHT]))]
+    for name, commands in (
+        ("tip_caps_30", tip_caps()),
+        ("tip_caps_30_print", caps_print),
+        ("rack_tilted_10_caps", piece("rack", p=RACK_TILTED_10) + tip_caps(mounted=True)),
+    ):
+        json.dump(script(commands), open(f"{out}/{name}.json", "w"), indent=1)
     lh, pitch = link_hp(P)
     ztop = hanger_geom(P)["top"]
     first = -first_prong(P)

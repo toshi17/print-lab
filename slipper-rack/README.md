@@ -41,6 +41,17 @@
 
 `rack_tilted_10` は前後位置を 5° 版に合わせ、爪を壁側へ 10° 傾けた比較用モデル。爪先は標準より約 10 mm、5° 版より約 6 mm 壁に近い。
 
+### 爪先の回り止めキャップ（試作）
+
+![左右のキャップ](images/tip_caps_30.png)
+
+`tip_caps_30` は爪先にかぶせる左右一組のキャップ。左は左、右は右へ、爪の外縁から 30 mm 張り出す。
+標準、5° 版、10° 版の爪は幅 10 mm × 厚さ 8 mm で共通。
+キャップの差し込み穴は深さ 14 mm、横と前後のすき間は各面 0.15 mm。
+はめ合いのきつさと、スリッパの回転を抑える効果は実物で確認する。
+
+[キャップ左右一組](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Ftip_caps_30.sc) · [10° 版に装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Frack_tilted_10_caps.sc)
+
 ## 掛け方
 
 1. 背板と U 字フックの間 (61 mm) に、スリッパをかかとから上から差し込む。
@@ -119,6 +130,7 @@
 | `link_short` | 立てる | なし | 1 時間 21 分 | 24.8 g |
 | `rack_tilted` | 横に寝かせる | ツリー (自動) | 2 時間 5 分 | 50.7 g (サポート 8.2 g) |
 | `rack_tilted_10` | 横に寝かせる | ツリー (自動) | 2 時間 4 分 | 50.2 g (サポート 8.2 g) |
+| `tip_caps_30` (左右一組) | 穴を上に向ける | なし | 14 分 | 5.4 g |
 
 改訂したフックと当てのはまり具合は、実物での確認が必要。
 
