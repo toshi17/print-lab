@@ -120,6 +120,8 @@ A1 mini 用のスライス済みデータは Generic PETG を使用。クリッ�
 
 [溝付きの当て](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fspacer_lock.sc) · [横差しキー](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fspacer_key.sc) · [下段バーに装着した状態](https://solidcraft.io/app/?open=https%3A%2F%2Fraw.githubusercontent.com%2Ftoshi17%2Fprint-lab%2Fmain%2Fslipper-rack%2Fdesigns%2Fhanger_with_spacer_lock.sc)
 
+[2 部品を同じプレートに並べた 3MF](print/spacer_lock_kit.3mf) では、`Spacer` に PLA、`SpacerKey` に PETG を割り当ててスライスする。
+
 ## 下のバーからの位置 (下のバーの上端から下へ)
 
 | | 1 足 | 2 足 |

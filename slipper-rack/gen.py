@@ -614,10 +614,18 @@ if __name__ == "__main__":
     key_print = [dict(command="solid.move", params=dict(
         bodies=["SpacerKey"], axis=[1, 0, 0], angle="180 deg",
         translate=[BED/2, BED/2 + (key_back + key_reach)/2, key_top]))]
+    lock = spacer(0, P, str, key_slot=True)
+    lock_print = print_pose("spacer")
+    key = spacer_key()
+    kit_print = lock + key + lock_print + key_print + [
+        dict(command="solid.move", params=dict(bodies=["Spacer"], translate=[-40, 0, 0])),
+        dict(command="solid.move", params=dict(bodies=["SpacerKey"], translate=[40, 0, 0])),
+    ]
     for name, commands in (
-        ("spacer_lock", spacer(0, P, str, key_slot=True)),
-        ("spacer_lock_print", print_pose("spacer")),
-        ("spacer_key", spacer_key()),
+        ("spacer_lock", lock),
+        ("spacer_lock_print", lock_print),
+        ("spacer_key", key),
+        ("spacer_lock_kit_print", kit_print),
         ("spacer_key_print", key_print),
         ("hanger_with_spacer_lock", piece("hanger", clip_hanger_z)
          + spacer(clip_hanger_z, P, str, key_slot=True) + spacer_key(clip_hanger_z) + handle_proxy(0, P)

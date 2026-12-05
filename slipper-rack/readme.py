@@ -170,6 +170,8 @@ A1 mini 用のスライス済みデータは Generic PETG を使用。クリッ�
 
 [溝付きの当て]({app('spacer_lock')}) · [横差しキー]({app('spacer_key')}) · [下段バーに装着した状態]({app('hanger_with_spacer_lock')})
 
+[2 部品を同じプレートに並べた 3MF](print/spacer_lock_kit.3mf) では、`Spacer` に PLA、`SpacerKey` に PETG を割り当ててスライスする。
+
 ## 下のバーからの位置 (下のバーの上端から下へ)
 
 | | 1 足 | 2 足 |

@@ -9,6 +9,7 @@ for part in hanger spacer rack link link_short rack_tilted rack_tilted_10 tip_ca
   # 印刷用の 3MF は刷る向きで書き出す (hanger と rack は横に寝かせる: gen.py の print_pose)
   solidcraft-cli run "scripts/${part}_print.json" --in "designs/$part.sc" --out "print/$part.3mf" --quiet
 done
+solidcraft-cli run scripts/spacer_lock_kit_print.json --out print/spacer_lock_kit.3mf --quiet
 solidcraft-cli run scripts/assembly.json --save designs/assembly.sc --quiet
 solidcraft-cli run scripts/assembly_short.json --save designs/assembly_short.sc --quiet
 solidcraft-cli run scripts/assembly_tilted.json --save designs/assembly_tilted.sc --quiet
