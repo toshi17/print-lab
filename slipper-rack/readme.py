@@ -20,7 +20,7 @@ def main():
     lh, pitch = link_hp(p)
     vol = {k: volume(k) for k in ("hanger", "spacer", "rack", "link")}
     hg = hanger_geom(p)
-    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["s0"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p)}
+    h = {"hanger": hg["top"], "spacer": hg["s1"] - hg["foot"], "rack": p["rack_hp"] + tab_top(p), "link": lh + tab_top(p)}
     first = p["bar_h"] + first_prong(p)                       # 下のバーの上端から 1 段目の爪の先
     bottom = lambda n: first + (n - 1) * pitch - p["toe_up"] + p["slipper_len"]
     row = lambda k, name, role: (f"| <img src=\"images/{k}.png\" width=\"160\"> | `{k}` {name} | {h[k]:.1f} mm | "
@@ -90,9 +90,10 @@ def main():
 フックはタオル掛けの上下 2 本のバーで押さえる。
 
 - 上のバーに上から掛けて、重さを支える。
-- 下のバーの裏に当て (`spacer`、壁から {cm(p['bar_gap'] - p['bar_clr'])} まで届く塊) が入る。スリッパは壁から前に出ているので、
+- 下のバーの裏に当て (`spacer`、壁から {cm(p['bar_gap'] - p['spacer_clear'])} まで届く塊) が入る。スリッパは壁から前に出ているので、
   その重さでラックの上が壁から離れようとし、フックの下を手前に引く。当てが下のバーの裏に当たってそれを止める。
-  当てが受けるのは縦の面なので、フックが少し浮いても効く (重さに頼らない)。
+  実物に合わせて当てを既存のレールから {p['spacer_drop']:g} mm 下まで延ばし、バーの裏に {p['spacer_clear']:g} mm の差し込み余裕を残す。
+  下に延びる部分の背面には、ピンと連結タブが通る切り欠きがある。
 - 当ては別の部品にしている。フックの背板は上下のバーの裏を通るので、上のバーの裏の隙間 ({p['upper_gap']:.0f} mm) を通れない大きな当ては付けられない。
 - 付け方:
   1. フックをタオル掛けの上から、バーの裏に沿って下ろし、上のバーに掛ける。
@@ -115,11 +116,11 @@ def main():
 
 | 項目 | 値 | パラメータ (`gen.py`) |
 |---|---|---|
-| 下のバー: 裏と壁の隙間 / 太さ / 高さ | {p['bar_gap']:.0f} / {p['bar_d']:.0f} / {p['bar_h']:.0f} mm (測った値) | `bar_gap`, `bar_d`, `bar_h` |
+| 下のバー: 裏と壁の隙間 / 太さ / 高さ | {p['bar_gap']:.0f} / {p['bar_d']:.0f} / {p['bar_h']:.0f} mm (奥行きは実物の隙間から推定) | `bar_gap`, `bar_d`, `bar_h` |
 | 上のバー: 裏と壁の隙間 / 太さ / 高さ | {p['upper_gap']:.0f} / {p['upper_d']:.0f} / {p['upper_h']:.0f} mm (測った値) | `upper_gap`, `upper_d`, `upper_h` |
-| 下のバーの上端から上のバーの上端まで | {p['upper_rise']:.0f} mm (測った値) | `upper_rise` |
+| 下のバーの上端から上のバーの上端まで | {p['upper_rise']:.0f} mm (実物での上下のずれから推定) | `upper_rise` |
 | 上のバーを挟む前後の余裕 | 片側 {p['upper_depth_clr']:g} mm、合計 {2*p['upper_depth_clr']:g} mm (フック内寸 {p['upper_d'] + 2*p['upper_depth_clr']:g} mm) | `upper_depth_clr` |
-| 上のバーの天井側と下のバーの余裕 | {p['bar_clr']:g} mm | `bar_clr` |
+| 上のバーの天井側の余裕 | {p['bar_clr']:g} mm | `bar_clr` |
 | つま先から甲の入り口まで | {p['toe_box']:.0f} mm (冬用スリッパで測った値) | `toe_box` |
 | 下のバーの下端から 1 段目の爪の先まで | {first_prong(p):.0f} mm ({p['insert_clear']:.0f} mm 以上要る) | 繋ぎの長さで決まる |
 | 2 段目より下: 爪の先から上のラックの U の底まで | {p['insert_clear']:.0f} mm 以上 | `insert_clear` |
@@ -135,7 +136,7 @@ def main():
 
 {print_table}
 
-まだ実物で印刷していない。挟む隙間と、バーへのフックのはまり具合は 1 つ刷ってから合わせる。
+改訂した当てのはまり具合は、実物での確認が必要。
 
 ## 強さの見積もり
 

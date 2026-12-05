@@ -69,18 +69,20 @@ P = dict(
     stack_margin=10.0,
     # 繋ぎ
     link_r=10.0,    # 繋ぎの四角い背板の角の丸み
-    # タオル掛けの下の段のバー (測った値。断面は完全な四角ではなく誤差もあるので、余裕を 2mm とる)
-    bar_gap=63.0,   # 下のバーの裏と壁の隙間
+    # タオル掛けの下の段のバー
+    bar_gap=65.0,   # 旧当ての先端 (61 mm) + 実物で空いていた約 4 mm
     bar_d=20.0,     # 下のバーの太さ (手前から奥)
     bar_h=15.0,     # 下のバーの高さ (上下)
-    bar_clr=2.0,    # 下のバーの余裕と、上のバーの天井側の余裕
+    bar_clr=2.0,    # 上のバーの天井側と、底を下のバーの前に通す場合の余裕
     # 上の段のバー (測った値)
     upper_gap=25.0, # 上のバーの裏と壁の隙間
     upper_d=19.0,   # 上のバーの太さ
     upper_h=14.0,   # 上のバーの高さ
-    upper_rise=45.0,  # 下のバーの上端から上のバーの上端まで
+    upper_rise=61.0,  # 旧設計の 45 mm + 実物での下方向のずれ 16 mm
     upper_depth_clr=1.0,  # 上のバーとフックの前後の余裕 (片側)
     spacer_over=3.0,  # 下のバーの裏の当てを、バーの上下にはみ出させる量
+    spacer_drop=16.0, # 既存のレールより下に当てを延ばす量
+    spacer_clear=0.5, # 下のバーの裏へ差し込むための前後の余裕
     spacer_w=44.0,    # 当ての幅 (X)。フックと当ては 1 段目のスリッパより 20cm 以上上にあるので、スリッパの間に収めなくてよい
     spacer_roof=2.0,  # 当ての溝の上のふた (これがレールの上端に乗る)
     rail_neck=6.0, rail_head=14.0, rail_d=6.0,  # 背板の前の蟻溝のレール: 根元の幅、先の幅、出っ張り (45 度の斜面)
@@ -118,17 +120,18 @@ def tab_top(p): return p["gap"] + p["pin_z"] + (p["neck_d"] + p["clr"]*2)/2 + 6 
 
 def hanger_geom(p):
     """hanger の各高さ (hanger の下端から): 下のバー、上のバー、当て、フックの天井、上端。
-    当ての下は、下に掛ける部品のタブ (掛ける途中は drop だけ高い) より上にする。"""
+    当てのレール側の下端は、取り付け途中の連結タブより上にする。"""
     tab_zone = tab_top(p) - p["gap"] + p["drop"]           # 下の部品のタブが hanger の前に来る高さ
-    s0 = tab_zone + 1                                       # 当ての下
-    lower_bot = s0 + p["spacer_over"]
+    s0 = tab_zone + 1                                       # 当てのレール側の下端
+    foot = s0 - p["spacer_drop"]                            # バーに当たる部分の下端
+    lower_bot = foot + p["spacer_over"]
     lower_top = lower_bot + p["bar_h"]
-    s1 = lower_top + p["spacer_over"]                       # 当ての上
+    s1 = s0 + p["bar_h"] + 2*p["spacer_over"]                    # 当ての上
     upper_top = lower_top + p["upper_rise"]
     upper_bot = upper_top - p["upper_h"]
     zt = upper_top + p["bar_clr"]                           # フックの内側の天井
     return dict(lower_bot=lower_bot, lower_top=lower_top, upper_bot=upper_bot, upper_top=upper_top,
-                s0=s0, s1=s1, zt=zt, top=zt + 5)
+                s0=s0, s1=s1, foot=foot, zt=zt, top=zt + 5)
 
 
 def piece(kind, z0=0.0, p=P, tag=""):
@@ -208,9 +211,16 @@ def spacer(z0, p, n):
     h = hanger_geom(p)
     body = n("Spacer")
     w, t = p["spacer_w"], p["t"]
-    y0, y1 = t + p["clr"], p["bar_gap"] - p["bar_clr"]
+    y0, y1 = t + p["clr"], p["bar_gap"] - p["spacer_clear"]
     za, zb = z0 + h["s0"], z0 + h["s1"]
     c = [dict(command="solid.box", params=dict(length=w, width=y1 - y0, height=zb - za, corner=[-w/2, y0, za], operation="new", body_name=body, name=n("SpacerBlock")))]
+    if p["spacer_drop"] > 0:
+        # 下に延びる部分の背面を逃がし、ピンと連結タブが通れるようにする。
+        front_of_pins = pin_front(p) + p["clr"]
+        c.append(dict(command="solid.box", params=dict(
+            length=w, width=y1 - front_of_pins, height=p["spacer_drop"] + 0.01,
+            corner=[-w/2, front_of_pins, z0 + h["foot"]], operation="join",
+            targets=[body], name=n("SpacerFoot"))))
     slot = dovetail(p, p["slot_clr"])
     c += [dict(command="sketch.create", params=dict(plane="XY", offset=str(za - 1), name=n("SlotSketch"))),
           dict(command="sketch.line", params=dict(points=[[x, y if y > t else t - 1] for x, y in slot], closed=True)),
@@ -334,7 +344,8 @@ def spacer_window(p):
     """当てを差し込む高さの範囲 (当ての下端、下のバーの上端から): (レールの上端を越える高さ, 上のバーの下をくぐれる上限)。"""
     h = hanger_geom(p)
     rail_top = h["s1"] - p["spacer_roof"]
-    return rail_top - h["lower_top"], (h["upper_bot"] - (h["s1"] - h["s0"])) - h["lower_top"]
+    return (max(0.0, rail_top - p["spacer_drop"] - h["lower_top"]),
+            h["upper_bot"] - (h["s1"] - h["foot"]) - h["lower_top"])
 
 def check_params(p):
     half = p["pin_x"] + p["slide"] + p["hole_d"]/2 + 3     # L 字の溝の一番外 + 壁 3mm
@@ -368,7 +379,7 @@ def print_pose(kind, p=P):
     body = kind.capitalize()
     if kind == "spacer":   # 溝のふたを下にして刷る (X 軸まわりに 180 度)
         h = hanger_geom(p)
-        y0, y1 = p["t"] + p["clr"], p["bar_gap"] - p["bar_clr"]
+        y0, y1 = p["t"] + p["clr"], p["bar_gap"] - p["spacer_clear"]
         return [dict(command="solid.move", params=dict(bodies=[body], axis=[1, 0, 0], angle="180 deg", origin=[0, 0, 0],
                                                          translate=[BED/2, BED/2 + (y0 + y1)/2, h["s1"]]))]
     depth = {"hanger": max(p["upper_gap"] + p["upper_d"] + p["upper_depth_clr"] + 5, p["bar_gap"] - p["bar_clr"]),
